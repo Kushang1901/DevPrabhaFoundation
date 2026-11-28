@@ -331,9 +331,9 @@ export default function HomePage() {
                         className={`flex items-center space-x-2.5 sm:space-x-3.5 xl:space-x-5 pt-2 pb-1 transition-all duration-700 delay-350 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                           }`}
                       >
-                        {/* Healthcare */}
+                        {/* Healthcare - Green */}
                         <div className="flex flex-col items-center group text-center min-w-[70px] sm:min-w-[80px]">
-                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center shadow-lg shadow-blue-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#15803d] text-white flex items-center justify-center shadow-lg shadow-green-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <HeartPulse size={20} className="text-white" />
                           </div>
                           <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] uppercase tracking-wider text-white drop-shadow">
@@ -343,9 +343,9 @@ export default function HomePage() {
 
                         <div className="h-8 w-[1px] bg-white/30 shrink-0" />
 
-                        {/* Education */}
+                        {/* Education - Blue */}
                         <div className="flex flex-col items-center group text-center min-w-[70px] sm:min-w-[80px]">
-                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#15803d] text-white flex items-center justify-center shadow-lg shadow-green-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center shadow-lg shadow-blue-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <BookOpen size={20} className="text-white" />
                           </div>
                           <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] uppercase tracking-wider text-white drop-shadow">
@@ -355,7 +355,7 @@ export default function HomePage() {
 
                         <div className="h-8 w-[1px] bg-white/30 shrink-0" />
 
-                        {/* Livelihood */}
+                        {/* Livelihood - Orange */}
                         <div className="flex flex-col items-center group text-center min-w-[70px] sm:min-w-[80px]">
                           <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#d97706] text-white flex items-center justify-center shadow-lg shadow-amber-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <TrendingUp size={20} className="text-white" />
@@ -367,9 +367,9 @@ export default function HomePage() {
 
                         <div className="h-8 w-[1px] bg-white/30 shrink-0" />
 
-                        {/* Partnership */}
+                        {/* Partnership - Purple */}
                         <div className="flex flex-col items-center group text-center min-w-[70px] sm:min-w-[80px]">
-                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center shadow-lg shadow-blue-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#7e22ce] text-white flex items-center justify-center shadow-lg shadow-purple-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <Handshake size={20} className="text-white" />
                           </div>
                           <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] uppercase tracking-wider text-white drop-shadow">
@@ -435,9 +435,9 @@ export default function HomePage() {
                       className={`flex items-center justify-center space-x-2 sm:space-x-3 py-1 transition-all duration-700 delay-350 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
                         }`}
                     >
-                      {/* Healthcare */}
+                      {/* Healthcare - Green */}
                       <div className="flex flex-col items-center min-w-[58px]">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center shadow ring-1 ring-white/25">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#15803d] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <HeartPulse size={14} className="text-white" />
                         </div>
                         <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-white">
@@ -447,9 +447,9 @@ export default function HomePage() {
 
                       <div className="h-5 w-[1px] bg-white/25 shrink-0" />
 
-                      {/* Education */}
+                      {/* Education - Blue */}
                       <div className="flex flex-col items-center min-w-[58px]">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#15803d] text-white flex items-center justify-center shadow ring-1 ring-white/25">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1d4ed8] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <BookOpen size={14} className="text-white" />
                         </div>
                         <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-white">
@@ -459,7 +459,7 @@ export default function HomePage() {
 
                       <div className="h-5 w-[1px] bg-white/25 shrink-0" />
 
-                      {/* Livelihood */}
+                      {/* Livelihood - Orange */}
                       <div className="flex flex-col items-center min-w-[58px]">
                         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#d97706] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <TrendingUp size={14} className="text-white" />
@@ -471,9 +471,9 @@ export default function HomePage() {
 
                       <div className="h-5 w-[1px] bg-white/25 shrink-0" />
 
-                      {/* Partnership */}
+                      {/* Partnership - Purple */}
                       <div className="flex flex-col items-center min-w-[58px]">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center shadow ring-1 ring-white/25">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#7e22ce] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <Handshake size={14} className="text-white" />
                         </div>
                         <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-white">

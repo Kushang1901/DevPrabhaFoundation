@@ -112,7 +112,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6">
           <div className="flex justify-between items-center w-full">
-            {/* Brand Identity: Respected Logo with Title (Responsively sized for Mobile & Desktop) */}
+            {/* Brand Identity: Respected Logo with Title (compensated for 3:1 PNG vertical padding) */}
             <Link
               href="/"
               className="group flex items-center shrink min-w-0 -ml-0.5 sm:-ml-1.5 lg:-ml-2.5 py-0.5 mr-1.5 sm:mr-3 transition-transform group-hover:scale-[1.01] notranslate"
@@ -122,7 +122,7 @@ export default function Navbar() {
               <img
                 src="/images/triallogo-3.png"
                 alt="DevPrabha Foundation - HELP - Healthcare, Education, Livelihood in Partnership"
-                className="h-[30px] min-[360px]:h-[34px] min-[400px]:h-[38px] sm:h-[44px] md:h-[48px] lg:h-[52px] xl:h-[56px] w-auto max-w-[165px] min-[360px]:max-w-[195px] min-[400px]:max-w-[220px] sm:max-w-[260px] md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px] object-contain shrink notranslate"
+                className="h-[58px] min-[360px]:h-[66px] min-[400px]:h-[72px] sm:h-[68px] md:h-[74px] lg:h-[84px] xl:h-[92px] -my-2.5 lg:-my-3.5 w-auto max-w-[195px] min-[360px]:max-w-[225px] min-[400px]:max-w-[245px] sm:max-w-[260px] md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px] object-contain shrink notranslate"
                 translate="no"
               />
             </Link>
@@ -211,7 +211,7 @@ export default function Navbar() {
             <img
               src="/images/triallogo-3.png"
               alt="DevPrabha Foundation"
-              className="h-9 sm:h-11 w-auto max-w-[210px] sm:max-w-[240px] object-contain shrink-0 notranslate"
+              className="h-14 sm:h-16 -my-2 w-auto max-w-[210px] sm:max-w-[240px] object-contain shrink-0 notranslate"
               translate="no"
             />
           </Link>

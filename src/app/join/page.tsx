@@ -338,11 +338,11 @@ export default function JoinPage() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="flex justify-center pt-2">
                 <button
                   type="submit"
                   disabled={isVolunteering}
-                  className="w-full bg-[#1b4332] hover:bg-[#143527] text-white py-3 px-4 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-soft active:scale-95 text-xs sm:text-sm"
+                  className="w-full sm:w-3/4 md:w-2/3 bg-[#1b4332] hover:bg-[#143527] text-white py-3.5 px-8 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-soft active:scale-95 text-xs sm:text-sm cursor-pointer"
                 >
                   {isVolunteering ? (
                     <span className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin block" />
@@ -350,8 +350,6 @@ export default function JoinPage() {
                     <span>Submit Application</span>
                   )}
                 </button>
-
-               
               </div>
             </form>
           </div>

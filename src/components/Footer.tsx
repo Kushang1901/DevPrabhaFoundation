@@ -45,7 +45,7 @@ export default function Footer() {
                 <img
                   src="/images/triallogo-3.png"
                   alt="DevPrabha Foundation"
-                  className="h-10 sm:h-12 w-auto max-w-[240px] sm:max-w-[270px] object-contain shrink-0 notranslate"
+                  className="h-16 sm:h-20 -my-2 w-auto max-w-[240px] sm:max-w-[270px] object-contain shrink-0 notranslate"
                   translate="no"
                 />
               </div>
