@@ -351,15 +351,7 @@ export default function JoinPage() {
                   )}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => executeVolunteer(true)}
-                  disabled={isVolunteering}
-                  className="w-full bg-[#25D366] hover:bg-[#1ebc59] text-white py-3 px-4 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-soft active:scale-95 text-xs sm:text-sm cursor-pointer"
-                >
-                  <MessageCircle size={16} className="fill-white" />
-                  <span>Apply via WhatsApp</span>
-                </button>
+               
               </div>
             </form>
           </div>

@@ -65,7 +65,7 @@ export default function ContactPage() {
 
         setContactStatus({
           success: true,
-          message: "Inquiry saved to database & WhatsApp chat opened with coordinator (+91 9480259311)!",
+          message: "Your message has been saved and sent successfully! Our administrative panel will contact you shortly.",
         });
       } else {
         setContactStatus({
@@ -255,8 +255,8 @@ export default function ContactPage() {
               {contactStatus && (
                 <div
                   className={`p-3.5 rounded-2xl text-xs font-bold space-y-2 ${contactStatus.success
-                      ? "bg-emerald-50 text-emerald-800 border border-emerald-100"
-                      : "bg-rose-50 text-rose-500 border border-rose-100"
+                    ? "bg-emerald-50 text-emerald-800 border border-emerald-100"
+                    : "bg-rose-50 text-rose-500 border border-rose-100"
                     }`}
                 >
                   <div className="flex items-center space-x-2">
@@ -296,15 +296,7 @@ export default function ContactPage() {
                   )}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => executeInquiry(true)}
-                  disabled={isContacting}
-                  className="w-full bg-[#25D366] hover:bg-[#1ebc59] text-white py-3 px-4 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-soft active:scale-95 cursor-pointer"
-                >
-                  <MessageCircle size={16} className="fill-white" />
-                  <span>Inquire via WhatsApp</span>
-                </button>
+               
               </div>
             </form>
           </div>
