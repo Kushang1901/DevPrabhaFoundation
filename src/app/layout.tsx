@@ -76,6 +76,9 @@ export const metadata: Metadata = {
       "80G Certified NGO in Sugauli, East Champaran, Bihar building a 200-bed Multispecialty Hospital & empowering rural families.",
     images: ["/images/Aboutus.jpeg"],
   },
+  verification: {
+    google: "4N9CJd2BWgh9u-lAR2D5ChVwk2lmg4HqNoUW9d5KLS4",
+  },
   other: {
     "geo.region": "IN-BR",
     "geo.placename": "Sugauli, East Champaran, Bihar",
