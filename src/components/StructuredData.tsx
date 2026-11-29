@@ -13,11 +13,14 @@ export default function StructuredData() {
     url: BASE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${BASE_URL}/images/triallogo-3.png`,
-      width: 1673,
-      height: 289,
+      url: `${BASE_URL}/icon-192x192.png`,
+      width: 192,
+      height: 192,
     },
-    image: `${BASE_URL}/images/Aboutus.jpeg`,
+    image: [
+      `${BASE_URL}/images/Aboutus.jpeg`,
+      `${BASE_URL}/images/triallogo-3.png`,
+    ],
     description:
       "Dev Prabha Foundation is a registered Public Charitable Trust (Reg: 2034/2017, 12A & 80G Certified) in Sugauli, East Champaran, Bihar advancing Healthcare, Education, Livelihood, and Partnership (HELP), including a 200-bed Multispecialty Hospital.",
     foundingDate: "2017-03-04",
@@ -65,12 +68,42 @@ export default function StructuredData() {
     sameAs: ["https://www.facebook.com/devprabhafoundation/"],
     knowsAbout: [
       "Rural Healthcare Camps",
-      "Multispecialty Hospital Construction",
+      "200-Bed Multispecialty Hospital Construction in Sugauli",
       "Girl-Child Education & School Retention",
       "Women Self-Help Groups (SHGs)",
       "Vocational Tailoring & Skill Training",
       "Section 80G Tax-Exempt Charitable Donations",
     ],
+    potentialAction: {
+      "@type": "DonateAction",
+      target: `${BASE_URL}/donate`,
+      recipient: { "@id": `${BASE_URL}/#organization` },
+    },
+  };
+
+  const hospitalProjectSchema = {
+    "@context": "https://schema.org",
+    "@type": "Hospital",
+    "@id": `${BASE_URL}/#hospital`,
+    name: "DevPrabha Memorial 200-Bed Multispecialty Hospital",
+    description:
+      "Upcoming 200-bed charitable multispecialty hospital providing ICU, emergency care, maternity wings, and affordable surgery for underprivileged families in Sugauli, East Champaran, Bihar.",
+    url: `${BASE_URL}/projects`,
+    parentOrganization: { "@id": `${BASE_URL}/#organization` },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Bangra, Sugauli",
+      addressLocality: "Sugauli",
+      addressRegion: "Bihar",
+      postalCode: "845456",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 26.7825,
+      longitude: 84.7418,
+    },
+    telephone: "+91-9480259311",
   };
 
   const websiteSchema = {
@@ -83,6 +116,24 @@ export default function StructuredData() {
       "Official website of Dev Prabha Foundation — Healthcare, Education, Livelihood in Partnership across Sugauli, East Champaran, Bihar.",
     publisher: { "@id": `${BASE_URL}/#organization` },
     inLanguage: "en-IN",
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "p"],
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "About Us", item: `${BASE_URL}/about` },
+      { "@type": "ListItem", position: 3, name: "Projects", item: `${BASE_URL}/projects` },
+      { "@type": "ListItem", position: 4, name: "Activities", item: `${BASE_URL}/activities` },
+      { "@type": "ListItem", position: 5, name: "Donate (80G)", item: `${BASE_URL}/donate` },
+      { "@type": "ListItem", position: 6, name: "Volunteer", item: `${BASE_URL}/join` },
+      { "@type": "ListItem", position: 7, name: "Contact", item: `${BASE_URL}/contact` },
+    ],
   };
 
   return (
@@ -93,7 +144,15 @@ export default function StructuredData() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalProjectSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
     </>
   );

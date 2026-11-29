@@ -1,29 +1,87 @@
 import type { MetadataRoute } from "next";
+import { PROJECTS, WORKING_AREAS, GALLERY_IMAGES } from "@/data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
+
+function toAbsoluteUrl(img: string): string | null {
+  if (!img) return null;
+  if (img.startsWith("http://") || img.startsWith("https://")) return img;
+  if (img.startsWith("/")) return `${BASE_URL}${img}`;
+  return `${BASE_URL}/${img}`;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  const routes: Array<{
-    path: string;
-    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-    priority: number;
-  }> = [
-    { path: "", changeFrequency: "weekly", priority: 1.0 },
-    { path: "/donate", changeFrequency: "weekly", priority: 0.95 },
-    { path: "/projects", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/about", changeFrequency: "monthly", priority: 0.85 },
-    { path: "/activities", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/join", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/gallery", changeFrequency: "weekly", priority: 0.75 },
-    { path: "/contact", changeFrequency: "monthly", priority: 0.75 },
-  ];
+  const galleryImgs = GALLERY_IMAGES.map((g) => toAbsoluteUrl(g.src)).filter(
+    (u): u is string => Boolean(u)
+  );
+  const projectImgs = PROJECTS.map((p) => toAbsoluteUrl(p.image)).filter(
+    (u): u is string => Boolean(u)
+  );
+  const activityImgs = WORKING_AREAS.map((a) => toAbsoluteUrl(a.image)).filter(
+    (u): u is string => Boolean(u)
+  );
 
-  return routes.map((route) => ({
-    url: `${BASE_URL}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  return [
+    {
+      url: `${BASE_URL}/`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1.0,
+      images: [
+        `${BASE_URL}/images/triallogo-3.png`,
+        `${BASE_URL}/images/Aboutus.jpeg`,
+        `${BASE_URL}/images/slider1.jpg`,
+        `${BASE_URL}/images/medicalcamp.jpg`,
+      ],
+    },
+    {
+      url: `${BASE_URL}/donate`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+      images: [`${BASE_URL}/images/triallogo-3.png`],
+    },
+    {
+      url: `${BASE_URL}/projects`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: projectImgs,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: [`${BASE_URL}/images/Aboutus.jpeg`],
+    },
+    {
+      url: `${BASE_URL}/activities`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+      images: activityImgs,
+    },
+    {
+      url: `${BASE_URL}/join`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/gallery`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.75,
+      images: galleryImgs,
+    },
+    {
+      url: `${BASE_URL}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+  ];
 }

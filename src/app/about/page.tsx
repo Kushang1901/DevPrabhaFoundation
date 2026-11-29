@@ -3,9 +3,10 @@ import { HeartPulse, BookOpen, Sprout, ShieldCheck, CheckCircle2 } from "lucide-
 import { FOUNDERS } from "@/data";
 
 export const metadata = {
-  title: "About Us & Biographies | Dev Prabha Foundation",
+  title: "About Us & Biographies",
   description:
-    "Learn about Dev Prabha Foundation, our founding history in 2010, executive trustees, and our tripartite mission of Health, Education, and Livelihood in rural India.",
+    "Learn about Dev Prabha Foundation (Reg: 2034/2017, 12A & 80G Certified), our founding history, trustees, and our mission of Healthcare, Education, and Livelihood in Sugauli, Bihar.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

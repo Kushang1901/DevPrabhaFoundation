@@ -4,9 +4,10 @@ import { MapPin, ArrowRight } from "lucide-react";
 import { PROJECTS } from "@/data";
 
 export const metadata = {
-  title: "Social Projects & 200-Bed Hospital | Dev Prabha Foundation",
+  title: "Social Projects & 200-Bed Hospital",
   description:
-    "Explore our flagship initiatives: DevPrabha Memorial Hospital in Sugauli, Sanjeevani Free Medical Camps, and rural women agro-cooperatives.",
+    "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, Sanjeevani Free Medical Camps, and rural women agro-cooperatives.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
