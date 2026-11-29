@@ -3,23 +3,26 @@ import { PROJECTS, WORKING_AREAS, GALLERY_IMAGES } from "@/data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
 
-function toAbsoluteUrl(img: string): string | null {
+function toLocalSitemapImage(img: string): string | null {
   if (!img) return null;
-  if (img.startsWith("http://") || img.startsWith("https://")) return img;
-  if (img.startsWith("/")) return `${BASE_URL}${img}`;
-  return `${BASE_URL}/${img}`;
+  // Exclude external third-party URLs (e.g. Unsplash URLs with unescaped '&')
+  if (img.startsWith("http://") || img.startsWith("https://")) {
+    return img.startsWith(BASE_URL) ? img.replace(/&/g, "&amp;") : null;
+  }
+  const path = img.startsWith("/") ? img : `/${img}`;
+  return `${BASE_URL}${path}`.replace(/&/g, "&amp;");
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  const galleryImgs = GALLERY_IMAGES.map((g) => toAbsoluteUrl(g.src)).filter(
+  const galleryImgs = GALLERY_IMAGES.map((g) => toLocalSitemapImage(g.src)).filter(
     (u): u is string => Boolean(u)
   );
-  const projectImgs = PROJECTS.map((p) => toAbsoluteUrl(p.image)).filter(
+  const projectImgs = PROJECTS.map((p) => toLocalSitemapImage(p.image)).filter(
     (u): u is string => Boolean(u)
   );
-  const activityImgs = WORKING_AREAS.map((a) => toAbsoluteUrl(a.image)).filter(
+  const activityImgs = WORKING_AREAS.map((a) => toLocalSitemapImage(a.image)).filter(
     (u): u is string => Boolean(u)
   );
 
