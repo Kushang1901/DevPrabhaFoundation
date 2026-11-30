@@ -1,37 +1,62 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Preloader() {
+  const pathname = usePathname();
+  const isFirstRender = useRef(true);
   const [loading, setLoading] = useState(true);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Skip preloader if already shown in this session for instant navigation
-    if (typeof window !== "undefined" && sessionStorage.getItem("dpf_preloaded")) {
-      setLoading(false);
-      setVisible(false);
-      return;
+    // Initial site open: keep fast so page opens quickly
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+
+      if (typeof window !== "undefined" && sessionStorage.getItem("dpf_preloaded")) {
+        setLoading(false);
+        setVisible(false);
+        return;
+      }
+
+      const timer = setTimeout(() => {
+        setLoading(false);
+        try {
+          sessionStorage.setItem("dpf_preloaded", "1");
+        } catch {}
+      }, 120);
+
+      const unmountTimer = setTimeout(() => {
+        setVisible(false);
+      }, 420);
+
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(unmountTimer);
+      };
     }
 
-    // Fast non-blocking reveal so content is visible immediately
-    const timer = setTimeout(() => {
-      setLoading(false);
-      try {
-        sessionStorage.setItem("dpf_preloaded", "1");
-      } catch {}
-    }, 120);
+    // Page-to-page navigation: show loader for ~1.4 seconds before revealing the new page
+    setVisible(true);
+    setLoading(true);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
-    // Unmount quickly after crisp fade transition
+    const fadeTimer = setTimeout(() => {
+      setLoading(false);
+    }, 1050);
+
     const unmountTimer = setTimeout(() => {
       setVisible(false);
-    }, 420);
+    }, 1400);
 
     return () => {
-      clearTimeout(timer);
+      clearTimeout(fadeTimer);
       clearTimeout(unmountTimer);
     };
-  }, []);
+  }, [pathname]);
 
   if (!visible) return null;
 
