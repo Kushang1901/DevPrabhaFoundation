@@ -53,11 +53,6 @@ export default function DonatePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Page Hero Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-4 py-1.5 rounded-full">
-            <Heart size={14} className="fill-[#b45309]" />
-            <span>Direct Account Contribution</span>
-          </span>
-
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight leading-tight">
             Support Dev Prabha Foundation Directly
           </h1>

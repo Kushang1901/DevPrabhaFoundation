@@ -7,15 +7,25 @@ export default function Preloader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Graceful initial reveal timer
+    // Skip preloader if already shown in this session for instant navigation
+    if (typeof window !== "undefined" && sessionStorage.getItem("dpf_preloaded")) {
+      setLoading(false);
+      setVisible(false);
+      return;
+    }
+
+    // Fast non-blocking reveal so content is visible immediately
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 750);
+      try {
+        sessionStorage.setItem("dpf_preloaded", "1");
+      } catch {}
+    }, 120);
 
-    // Completely unmount after fade transition
+    // Unmount quickly after crisp fade transition
     const unmountTimer = setTimeout(() => {
       setVisible(false);
-    }, 1450);
+    }, 420);
 
     return () => {
       clearTimeout(timer);
@@ -28,7 +38,7 @@ export default function Preloader() {
   return (
     <div
       aria-hidden={!loading}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf8f5] select-none transition-all duration-700 ease-out ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf8f5] select-none transition-all duration-300 ease-out ${
         loading
           ? "opacity-100 pointer-events-auto"
           : "opacity-0 pointer-events-none scale-105"

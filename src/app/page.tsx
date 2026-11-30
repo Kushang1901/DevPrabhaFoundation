@@ -283,6 +283,9 @@ export default function HomePage() {
                     <img
                       src={slide.image}
                       alt="Dev Prabha Foundation"
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      decoding={idx === 0 ? "sync" : "async"}
+                      fetchPriority={idx === 0 ? "high" : "low"}
                       className={`w-full h-full object-cover object-[center_12%] sm:object-center lg:object-[82%_center] transition-transform duration-[7000ms] ease-out ${isActive ? "scale-105" : "scale-100"
                         }`}
                     />
@@ -665,10 +668,7 @@ export default function HomePage() {
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-            Our Purpose & Compass
-          </span>
-          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight mt-3">
+          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight">
             Building An Inclusive & Self-Reliant Society
           </h2>
         </div>
@@ -728,66 +728,88 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          4. WELFARE WINGS (WORKING AREAS)
+          4. WELFARE WINGS (WORKING AREAS - BENTO SHOWCASE)
       ======================================================== */}
       <section className="bg-[#f5f2eb]/70 py-16 border-y border-[#e7e5e4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1b4332] bg-[#1b4332]/10 px-3.5 py-1.5 rounded-full">
-                Core Domains
-              </span>
-              <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight mt-3">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+            <div className="max-w-2xl">
+              <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight">
                 Our Welfare Wings & Initiatives
               </h2>
+              <p className="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                Five interconnected grassroots programs working across East Champaran and rural Bihar to build lasting self-reliance.
+              </p>
             </div>
 
             <Link
               href="/activities"
-              className="text-xs font-bold uppercase tracking-wider bg-white px-5 py-3 rounded-2xl border border-[#e7e5e4] shadow-soft text-stone-800 hover:bg-[#faf8f5] transition-colors flex items-center space-x-1.5"
+              className="text-xs font-bold uppercase tracking-wider bg-white px-5 py-3 rounded-2xl border border-[#e7e5e4] shadow-soft text-[#1b4332] hover:bg-[#1b4332] hover:text-white transition-all flex items-center space-x-2 shrink-0 group"
             >
               <span>Explore All Activities</span>
-              <ArrowRight size={14} className="text-[#b45309]" />
+              <ArrowRight size={14} className="text-[#b45309] group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-            {WORKING_AREAS.map((area) => (
-              <div
-                key={area.id}
-                className="bg-white rounded-3xl border border-[#e7e5e4] overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group"
-              >
-                <div className="relative h-40 overflow-hidden">
-                  <img
-                    src={area.image}
-                    alt={area.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-lg bg-white/95 flex items-center justify-center text-stone-900 shadow">
-                      {getIconWidget(area.icon, "text-[#b45309]", 18)}
-                    </div>
-                    <span className="text-xs font-bold text-white drop-shadow">
-                      {area.title}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {WORKING_AREAS.map((area, idx) => {
+              const isFeatured = idx < 2;
+              return (
+                <Link
+                  key={area.id}
+                  href="/activities"
+                  className={`bg-white rounded-3xl border border-[#e7e5e4] hover:border-[#1b4332]/35 overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group ${
+                    isFeatured ? "lg:col-span-3 sm:flex-row" : "lg:col-span-2"
+                  }`}
+                >
+                  {/* Image Container */}
+                  <div
+                    className={`relative overflow-hidden shrink-0 ${
+                      isFeatured ? "h-48 sm:h-auto sm:w-5/12" : "h-44 w-full"
+                    }`}
+                  >
+                    <img
+                      src={area.image}
+                      alt={area.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#143527]/75 via-[#143527]/15 to-transparent" />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#143527]/85 backdrop-blur-xs text-[10px] font-bold tracking-widest text-amber-300 border border-white/15">
+                      0{idx + 1}
                     </span>
                   </div>
-                </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <p className="text-stone-600 text-xs leading-relaxed">
-                    {area.description}
-                  </p>
-                  <Link
-                    href="/activities"
-                    className="text-[11px] font-bold text-[#b45309] hover:text-[#92400e] mt-3 inline-flex items-center space-x-1"
-                  >
-                    <span>Learn More</span>
-                    <ChevronRight size={12} />
-                  </Link>
-                </div>
-              </div>
-            ))}
+                  {/* Content Container */}
+                  <div className={`p-5 sm:p-6 flex-1 flex flex-col justify-between relative ${isFeatured ? "" : ""}`}>
+                    <div>
+                      <div className="flex items-center space-x-3 mb-3">
+                        <div className="w-10 h-10 rounded-xl bg-[#fef3c7] border border-[#b45309]/20 flex items-center justify-center shrink-0 group-hover:bg-[#1b4332] transition-colors">
+                          {getIconWidget(area.icon, "text-[#b45309] group-hover:text-amber-300 transition-colors", 19)}
+                        </div>
+                        <h3 className="font-display font-bold text-base sm:text-lg text-[#1b4332] leading-snug group-hover:text-[#b45309] transition-colors">
+                          {area.title}
+                        </h3>
+                      </div>
+
+                      <p className="text-stone-600 text-xs sm:text-[13px] leading-relaxed">
+                        {area.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-stone-100 flex items-center justify-between">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#b45309] group-hover:text-[#1b4332] transition-colors">
+                        {isFeatured ? "Explore Initiative" : "Learn More"}
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-[#f5f2eb] group-hover:bg-[#1b4332] text-[#1b4332] group-hover:text-white flex items-center justify-center transition-all">
+                        <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -797,10 +819,7 @@ export default function HomePage() {
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-            Direct Ground Impact
-          </span>
-          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight mt-3">
+          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight">
             Featured Social Projects
           </h2>
         </div>
@@ -815,6 +834,8 @@ export default function HomePage() {
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#1b4332] flex items-center space-x-1 shadow">
@@ -860,47 +881,88 @@ export default function HomePage() {
       <QuoteSlider />
 
       {/* ========================================================
-          7. IMPACT PHOTO GALLERY TEASER
+          7. IMPACT PHOTO GALLERY TEASER (EDITORIAL BENTO MOSAIC)
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1b4332] bg-[#1b4332]/10 px-3.5 py-1.5 rounded-full">
-              Photo Evidence
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight mt-3">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+          <div className="max-w-2xl">
+            <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight">
               Moments from Ground Drives
             </h2>
+            <p className="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+              Field snapshots from our Sugauli hospital foundation ceremony, rural medical camps, and community outreach drives.
+            </p>
           </div>
 
           <Link
             href="/gallery"
-            className="text-xs font-bold uppercase tracking-wider text-[#b45309] hover:text-[#92400e] flex items-center space-x-1"
+            className="text-xs font-bold uppercase tracking-wider bg-[#f5f2eb] hover:bg-[#1b4332] px-5 py-3 rounded-2xl border border-[#e7e5e4] shadow-soft text-[#1b4332] hover:text-white transition-all flex items-center space-x-2 shrink-0 group"
           >
             <span>View All Photos ({GALLERY_IMAGES.length})</span>
-            <ArrowRight size={14} />
+            <ArrowRight size={14} className="text-[#b45309] group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-          {GALLERY_IMAGES.slice(0, 6).map((img, index) => (
-            <Link
-              href="/gallery"
-              key={index}
-              className="relative rounded-2xl overflow-hidden aspect-square bg-[#f5f2eb] group border border-[#e7e5e4] shadow-soft"
-            >
-              <img
-                src={img.src}
-                alt={img.caption}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
-                <span className="text-[10px] text-white font-semibold line-clamp-2 leading-tight">
-                  {img.caption}
-                </span>
-              </div>
-            </Link>
-          ))}
+        <div className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3.5 sm:gap-4 lg:h-[420px]">
+          {GALLERY_IMAGES.slice(0, 5).map((img, index) => {
+            const isHeroTile = index === 0;
+            const isMoreTile = index === 4 && GALLERY_IMAGES.length > 5;
+            return (
+              <Link
+                href="/gallery"
+                key={index}
+                className={`relative rounded-3xl overflow-hidden bg-[#f5f2eb] group border border-[#e7e5e4] hover:border-[#1b4332]/40 shadow-soft hover:shadow-soft-lg transition-all duration-300 ${
+                  isHeroTile
+                    ? "col-span-2 lg:row-span-2 min-h-[240px] sm:min-h-[300px] lg:min-h-0"
+                    : "col-span-1 aspect-[4/3] lg:aspect-auto"
+                }`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.caption}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+
+                {isHeroTile ? (
+                  <>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#143527]/90 via-[#143527]/20 to-transparent" />
+                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#b45309] text-white text-[10px] font-bold uppercase tracking-wider shadow">
+                      Featured Moment
+                    </span>
+                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                      <p className="text-xs sm:text-sm text-white font-semibold leading-snug line-clamp-2 drop-shadow">
+                        {img.caption}
+                      </p>
+                      <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-[#b45309] group-hover:border-[#b45309] transition-colors">
+                        <ArrowRight size={14} />
+                      </span>
+                    </div>
+                  </>
+                ) : isMoreTile ? (
+                  <div className="absolute inset-0 bg-[#143527]/75 group-hover:bg-[#143527]/85 backdrop-blur-[1px] transition-colors flex flex-col items-center justify-center text-center p-3">
+                    <span className="font-display font-black text-2xl sm:text-3xl text-amber-300">
+                      +{GALLERY_IMAGES.length - 5}
+                    </span>
+                    <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-1">
+                      More Field Photos
+                    </span>
+                    <span className="mt-2 inline-flex items-center space-x-1 text-[10px] font-semibold text-amber-200 group-hover:translate-x-0.5 transition-transform">
+                      <span>Open Gallery</span>
+                      <ChevronRight size={12} />
+                    </span>
+                  </div>
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#143527]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
+                    <span className="text-[11px] text-white font-semibold line-clamp-2 leading-snug drop-shadow">
+                      {img.caption}
+                    </span>
+                  </div>
+                )}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -910,10 +972,7 @@ export default function HomePage() {
       <section className="bg-[#f5f2eb]/60 py-16 border-t border-[#e7e5e4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-              Steering Committee
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight mt-3">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
               Guiding Leadership of Dev Prabha Foundation
             </h2>
           </div>
@@ -928,6 +987,8 @@ export default function HomePage() {
                   <img
                     src={member.image}
                     alt={member.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>

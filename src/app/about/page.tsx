@@ -18,9 +18,7 @@ export default function AboutPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-            Our History & Identity
-          </span>
+
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
             Biography & Social Welfare Mission
           </h1>
@@ -110,9 +108,7 @@ export default function AboutPage() {
         {/* Operational Objectives */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1b4332] bg-[#1b4332]/10 px-3.5 py-1.5 rounded-full">
-              Triad of Progress
-            </span>
+
             <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
               Operational Focus Areas
             </h2>
@@ -166,9 +162,7 @@ export default function AboutPage() {
         {/* Pillars / Leadership */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-              Pillars of the Foundation
-            </span>
+
             <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
               Founders & Executive Trustees
             </h2>

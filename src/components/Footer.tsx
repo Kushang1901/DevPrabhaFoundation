@@ -217,23 +217,21 @@ export default function Footer() {
 
         {/* Bottom Copyright and Legal Bar */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-400 gap-4">
-          <p suppressHydrationWarning>
+          <p suppressHydrationWarning className="text-center sm:text-left">
             © {new Date().getFullYear()} {TRUST_DETAILS.ngoName} ®. All rights
-            reserved. Registered Indian Public Charitable Trust.
+            reserved. Designed and Developed by{" "}
+            <a
+              href="https://kushangacharya.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 transition-colors"
+            >
+              Kushang Acharya
+            </a>
           </p>
 
-          <div className="flex space-x-4 text-stone-300">
-            <Link href="/about" className="hover:text-white transition-colors">
-              Trust By-Laws
-            </Link>
-            <span>•</span>
-            <Link href="/donate" className="hover:text-white transition-colors">
-              80G Tax Exemption
-            </Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Grievance & Contact
-            </Link>
+          <div className="text-stone-300 text-center sm:text-right">
+            Registered Indian Public Charitable Trust.
           </div>
         </div>
       </div>

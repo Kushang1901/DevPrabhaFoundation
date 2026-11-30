@@ -105,6 +105,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preload" as="image" href="/images/triallogo-3.png" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/slider1.jpg" fetchPriority="high" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

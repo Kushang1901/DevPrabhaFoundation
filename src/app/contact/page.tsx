@@ -99,9 +99,6 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#b45309] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-            Get in Touch
-          </span>
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
             Contact Dev Prabha Foundation Office
           </h1>
@@ -305,10 +302,6 @@ export default function ContactPage() {
         ======================================================== */}
         <div className="mt-12 sm:mt-16 pt-8 border-t border-stone-200/80">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-2 border border-emerald-100">
-              <MapPin size={12} className="text-emerald-700" />
-              <span>Foundation Location</span>
-            </div>
             <h2 className="font-display font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
               Locate Our Foundation on Maps
             </h2>

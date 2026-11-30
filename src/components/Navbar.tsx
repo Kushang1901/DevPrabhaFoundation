@@ -122,6 +122,8 @@ export default function Navbar() {
               <img
                 src="/images/triallogo-3.png"
                 alt="DevPrabha Foundation - HELP - Healthcare, Education, Livelihood in Partnership"
+                fetchPriority="high"
+                decoding="sync"
                 className="h-[58px] min-[360px]:h-[66px] min-[400px]:h-[72px] sm:h-[68px] md:h-[74px] lg:h-[84px] xl:h-[92px] -my-2.5 lg:-my-3.5 w-auto max-w-[195px] min-[360px]:max-w-[225px] min-[400px]:max-w-[245px] sm:max-w-[260px] md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px] object-contain shrink notranslate"
                 translate="no"
               />
