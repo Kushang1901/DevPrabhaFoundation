@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   X,
   Heart,
@@ -126,7 +126,8 @@ export default function DonationModal({
 
   const handleConfirmDonation = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!utrNumber.trim()) {
+    const finalUtr = utrNumber.trim();
+    if (!finalUtr) {
       setErrorMsg("Please enter the UTR / Transaction Reference Number provided by your bank/UPI app.");
       return;
     }
@@ -153,12 +154,17 @@ export default function DonationModal({
           pan: formData.pan || "Not Provided",
           address: formData.address || "Not Provided",
           paymentMethod: "UPI / QR Code",
-          utrNumber: utrNumber.trim(),
-          paymentId: utrNumber.trim(),
+          utrNumber: finalUtr,
+          paymentId: finalUtr,
         }),
       });
 
       const data = await response.json();
+
+      if (!response.ok) {
+        setErrorMsg(data.error || "Failed to save donation in database.");
+        return;
+      }
 
       setReceipt({
         receiptId: data.receiptId || receiptId,
@@ -169,29 +175,15 @@ export default function DonationModal({
         phone: formData.phone,
         pan: formData.pan || "N/A",
         address: formData.address || "N/A",
-        utrNumber: utrNumber.trim(),
+        utrNumber: finalUtr,
         paymentMode: "Direct UPI Transfer",
       });
 
       setStep("success");
       triggerConfetti();
-    } catch (err) {
+    } catch (err: any) {
       console.error("Donation submission error:", err);
-      // Fallback: provide acknowledgment even if offline
-      setReceipt({
-        receiptId,
-        date: submissionDate,
-        amount,
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        pan: formData.pan || "N/A",
-        address: formData.address || "N/A",
-        utrNumber: utrNumber.trim(),
-        paymentMode: "Direct UPI Transfer",
-      });
-      setStep("success");
-      triggerConfetti();
+      setErrorMsg(err?.message || "Network error while saving donation to database.");
     } finally {
       setIsSubmitting(false);
     }
@@ -221,99 +213,111 @@ export default function DonationModal({
     return "Rupees " + str.trim() + " Only";
   };
 
-  const handlePrintReceipt = () => {
-    window.print();
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [isPrinting, setIsPrinting] = useState(false);
+  const receiptRef = useRef<HTMLDivElement>(null);
+
+  const captureReceiptCanvas = async () => {
+    if (!receiptRef.current) return null;
+    const html2canvas = (await import("html2canvas-pro")).default;
+    return await html2canvas(receiptRef.current, {
+      scale: 2.5,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      logging: false,
+    });
   };
 
-  const handleDownloadReceiptHtml = () => {
-    if (!receipt) return;
-    const htmlContent = `<!DOCTYPE html>
-<html lang="en">
+  const handlePrintReceipt = async () => {
+    if (!receipt || !receiptRef.current) return;
+    setIsPrinting(true);
+    try {
+      const canvas = await captureReceiptCanvas();
+      if (!canvas) return;
+      const imgData = canvas.toDataURL("image/png");
+
+      const iframe = document.createElement("iframe");
+      iframe.style.position = "fixed";
+      iframe.style.right = "0";
+      iframe.style.bottom = "0";
+      iframe.style.width = "0";
+      iframe.style.height = "0";
+      iframe.style.border = "0";
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentWindow?.document;
+      if (!doc) return;
+
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="UTF-8">
   <title>Donation Receipt - ${receipt.receiptId}</title>
   <style>
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #faf8f5; color: #1c1917; padding: 40px; margin: 0; }
-    .receipt { max-width: 700px; margin: auto; background: #ffffff; border: 2px solid #1b4332; border-radius: 16px; padding: 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    .header { text-align: center; border-bottom: 2px solid #1b4332; padding-bottom: 20px; margin-bottom: 24px; }
-    .title { color: #1b4332; font-size: 24px; font-weight: 900; margin: 0; letter-spacing: 0.5px; }
-    .subtitle { color: #b45309; font-size: 13px; font-weight: bold; margin: 4px 0; }
-    .office { color: #57534e; font-size: 11px; margin: 0; }
-    .badges { display: flex; justify-content: space-between; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 10px; padding: 12px; margin-bottom: 20px; font-size: 11px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 13px; line-height: 1.6; }
-    .amount-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center; margin: 20px 0; }
-    .amount-val { font-size: 28px; font-weight: 900; color: #166534; margin: 0; }
-    .amount-words { font-size: 12px; font-weight: bold; color: #15803d; margin-top: 4px; }
-    .footer { font-size: 10px; color: #78716c; border-top: 1px dashed #d6d3d1; padding-top: 16px; margin-top: 24px; line-height: 1.5; text-align: center; }
-    .stamp { margin-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
-    .signature { text-align: center; border-top: 1px solid #a8a29e; width: 180px; padding-top: 6px; font-size: 11px; font-weight: bold; color: #44403c; }
+    @page { size: A4 portrait; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #ffffff; display: flex; justify-content: center; align-items: flex-start; }
+    img { width: 100%; max-width: 100%; height: auto; display: block; }
   </style>
 </head>
 <body>
-  <div class="receipt">
-    <div class="header">
-      <h1 class="title">DEV PRABHA FOUNDATION</h1>
-      <p class="subtitle">OFFICIAL DONATION ACKNOWLEDGMENT & 80G E-RECEIPT</p>
-      <p class="office">Bangra, Sugauli, East Champaran, Bihar - 845456 • info@dpf.org.in • +91 9480259311</p>
-    </div>
-
-    <div class="badges">
-      <div><strong>Trust Reg:</strong> ${TRUST_DETAILS.registrationNumber}</div>
-      <div><strong>Darpan ID:</strong> ${TRUST_DETAILS.darpanId}</div>
-      <div><strong>12A:</strong> ${TRUST_DETAILS.section12A}</div>
-      <div><strong>80G(5):</strong> ${TRUST_DETAILS.section80G}</div>
-    </div>
-
-    <div class="grid">
-      <div>
-        <p><strong>Receipt No:</strong> ${receipt.receiptId}</p>
-        <p><strong>Date:</strong> ${receipt.date}</p>
-        <p><strong>Donor Name:</strong> ${receipt.name}</p>
-        <p><strong>Donor Mobile:</strong> ${receipt.phone}</p>
-        <p><strong>Donor Email:</strong> ${receipt.email}</p>
-        <p><strong>Donor PAN:</strong> ${receipt.pan}</p>
-        <p><strong>Address:</strong> ${receipt.address}</p>
-      </div>
-      <div>
-        <p><strong>Payment Mode:</strong> ${receipt.paymentMode}</p>
-        <p><strong>UTR / Ref Number:</strong> ${receipt.utrNumber}</p>
-        <p><strong>Tax Deduction:</strong> 50% under Section 80G</p>
-        <p><strong>Issuing Authority:</strong> Dev Prabha Foundation</p>
-      </div>
-    </div>
-
-    <div class="amount-box">
-      <div class="amount-val">₹${receipt.amount.toLocaleString("en-IN")}</div>
-      <div class="amount-words">${amountToWords(receipt.amount)}</div>
-    </div>
-
-    <div class="stamp">
-      <div style="font-size: 11px; color: #166534; font-weight: bold;">
-        ✓ Digitally Generated & Validated<br/>
-        ✓ 100% Direct Account Contribution
-      </div>
-      <div class="signature">
-        Authorised Signatory<br/>
-        <span style="font-size: 9px; font-weight: normal; color: #78716c;">Dev Prabha Foundation</span>
-      </div>
-    </div>
-
-    <div class="footer">
-      This is a computer-generated official acknowledgment receipt for income tax deduction under Section 80G(5)(vi) of the Income Tax Act, 1961. Form 10BE filing will reflect against your PAN in the Income Tax Portal.
-    </div>
-  </div>
+  <img id="receipt-print-img" src="${imgData}" alt="Donation Receipt" />
 </body>
-</html>`;
+</html>`);
+      doc.close();
 
-    const blob = new Blob([htmlContent], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `DevPrabha_Donation_Receipt_${receipt.receiptId}.html`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+      const imgEl = doc.getElementById("receipt-print-img") as HTMLImageElement | null;
+      const triggerPrint = () => {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+        setTimeout(() => {
+          if (document.body.contains(iframe)) {
+            document.body.removeChild(iframe);
+          }
+        }, 1500);
+      };
+
+      if (imgEl && !imgEl.complete) {
+        imgEl.onload = triggerPrint;
+      } else {
+        setTimeout(triggerPrint, 150);
+      }
+    } catch (err) {
+      console.error("Print receipt error:", err);
+      window.print();
+    } finally {
+      setIsPrinting(false);
+    }
+  };
+
+  const handleDownloadReceiptPdf = async () => {
+    if (!receipt || !receiptRef.current) return;
+    setIsGeneratingPdf(true);
+    try {
+      const canvas = await captureReceiptCanvas();
+      if (!canvas) return;
+      const imgData = canvas.toDataURL("image/png");
+
+      const { jsPDF } = await import("jspdf");
+      const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4",
+      });
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const margin = 12;
+      const imgWidth = pageWidth - margin * 2;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      pdf.addImage(imgData, "PNG", margin, 14, imgWidth, imgHeight, undefined, "FAST");
+      pdf.save(`DevPrabha_Donation_Receipt_${receipt.receiptId}.pdf`);
+    } catch (err) {
+      console.error("PDF generation error:", err);
+      setErrorMsg("Could not generate PDF. Please try Print / Save as PDF.");
+    } finally {
+      setIsGeneratingPdf(false);
+    }
   };
 
   // Live Dynamic Server-Generated QR Code (Zero Bank Account Details Exposed to Client Browser)
@@ -356,16 +360,14 @@ export default function DonationModal({
       {/* Step Tracker */}
       <div className="bg-[#f5f2eb] border-b border-[#e7e5e4] px-6 py-3 flex items-center justify-between text-xs font-semibold text-stone-500">
         <div
-          className={`flex items-center space-x-1.5 ${
-            step === "details" ? "text-[#b45309] font-bold" : "text-stone-600"
-          }`}
+          className={`flex items-center space-x-1.5 ${step === "details" ? "text-[#b45309] font-bold" : "text-stone-600"
+            }`}
         >
           <span
-            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              step === "details"
+            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === "details"
                 ? "bg-[#b45309] text-white"
                 : "bg-stone-200 text-stone-700"
-            }`}
+              }`}
           >
             1
           </span>
@@ -373,16 +375,14 @@ export default function DonationModal({
         </div>
         <ChevronRight size={14} className="text-stone-400" />
         <div
-          className={`flex items-center space-x-1.5 ${
-            step === "payment" ? "text-[#b45309] font-bold" : "text-stone-600"
-          }`}
+          className={`flex items-center space-x-1.5 ${step === "payment" ? "text-[#b45309] font-bold" : "text-stone-600"
+            }`}
         >
           <span
-            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              step === "payment"
+            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === "payment"
                 ? "bg-[#b45309] text-white"
                 : "bg-stone-200 text-stone-700"
-            }`}
+              }`}
           >
             2
           </span>
@@ -390,16 +390,14 @@ export default function DonationModal({
         </div>
         <ChevronRight size={14} className="text-stone-400" />
         <div
-          className={`flex items-center space-x-1.5 ${
-            step === "success" ? "text-emerald-600 font-bold" : "text-slate-600"
-          }`}
+          className={`flex items-center space-x-1.5 ${step === "success" ? "text-emerald-600 font-bold" : "text-slate-600"
+            }`}
         >
           <span
-            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              step === "success"
+            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === "success"
                 ? "bg-emerald-600 text-white"
                 : "bg-slate-200 text-slate-700"
-            }`}
+              }`}
           >
             3
           </span>
@@ -421,11 +419,10 @@ export default function DonationModal({
                   key={preset}
                   type="button"
                   onClick={() => handlePresetSelect(preset)}
-                  className={`py-3 px-3 rounded-2xl font-bold text-center border transition-all ${
-                    amount === preset && !customAmount
+                  className={`py-3 px-3 rounded-2xl font-bold text-center border transition-all ${amount === preset && !customAmount
                       ? "bg-[#fef3c7] border-[#b45309] text-[#b45309] shadow-soft scale-[1.02]"
                       : "bg-[#faf8f5] border-[#e7e5e4] text-stone-700 hover:bg-[#f5f2eb] hover:border-stone-300"
-                  }`}
+                    }`}
                 >
                   ₹{preset.toLocaleString("en-IN")}
                 </button>
@@ -444,11 +441,10 @@ export default function DonationModal({
                 placeholder="Or enter custom amount (e.g. 10000)"
                 value={customAmount}
                 onChange={(e) => handleCustomChange(e.target.value)}
-                className={`w-full pl-9 pr-10 py-3 bg-[#faf8f5] border rounded-2xl text-sm font-semibold focus:outline-none transition-all text-stone-800 ${
-                  customAmount && amount > 0
+                className={`w-full pl-9 pr-10 py-3 bg-[#faf8f5] border rounded-2xl text-sm font-semibold focus:outline-none transition-all text-stone-800 ${customAmount && amount > 0
                     ? "border-[#b45309] bg-[#fffbeb] ring-2 ring-amber-500/20"
                     : "border-[#e7e5e4] focus:border-[#b45309] focus:ring-2 focus:ring-amber-500/20"
-                }`}
+                  }`}
               />
               {customAmount && (
                 <button
@@ -520,41 +516,22 @@ export default function DonationModal({
                 />
               </div>
 
+
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
-                  <FileText size={13} className="text-slate-400" />
-                  <span>PAN Card (For 80G Tax Benefit)</span>
+                  <MapPin size={13} className="text-slate-400" />
+                  <span>Postal Address (Optional)</span>
                 </label>
                 <input
                   type="text"
-                  placeholder="ABCDE1234F"
-                  maxLength={10}
-                  value={formData.pan}
+                  placeholder="City, State, Pin Code"
+                  value={formData.address}
                   onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      pan: e.target.value.toUpperCase(),
-                    })
+                    setFormData({ ...formData, address: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm uppercase font-mono tracking-wider text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
-                <MapPin size={13} className="text-slate-400" />
-                <span>Postal Address (Optional, for formal 80G receipt)</span>
-              </label>
-              <input
-                type="text"
-                placeholder="City, State, Pin Code"
-                value={formData.address}
-                onChange={(e) =>
-                  setFormData({ ...formData, address: e.target.value })
-                }
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-              />
             </div>
           </div>
 
@@ -744,7 +721,7 @@ export default function DonationModal({
             <button
               type="button"
               onClick={() => setStep("details")}
-              className="text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors"
+              className="text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
             >
               ← Edit Donor Info
             </button>
@@ -769,31 +746,20 @@ export default function DonationModal({
           </div>
 
           {/* Official Printable 80G Receipt Card */}
-          <div className="receipt-printable bg-slate-50 border border-slate-300 rounded-2xl p-6 space-y-4 shadow-sm text-left">
+          <div
+            id="printable-donation-receipt"
+            ref={receiptRef}
+            className="receipt-printable bg-slate-50 border border-slate-300 rounded-2xl p-6 space-y-4 shadow-sm text-left"
+          >
             {/* Trust Header */}
-            <div className="border-b border-slate-300 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+            <div className="border-b border-slate-300 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div>
-                <div className="flex items-center space-x-2 mb-2">
+                <div className="mb-2">
                   <img
-                    src="/images/logo.png"
-                    alt="Dev Prabha Foundation Emblem"
-                    className="h-8 w-auto object-contain shrink-0"
+                    src="/images/triallogo-3.png"
+                    alt="Dev Prabha Foundation"
+                    className="h-12 sm:h-14 w-auto object-contain"
                   />
-                  <div className="flex flex-col justify-center leading-none text-left">
-                    <span className="font-display font-black text-xs tracking-tight text-[#b45309] leading-none">
-                      DevPrabha
-                    </span>
-                    <div className="relative inline-block mt-0.5">
-                      <span className="font-display font-black text-[11px] tracking-tight text-[#163352] leading-none block">
-                        Foundation
-                      </span>
-                      <img
-                        src="/images/underline.png"
-                        alt=""
-                        className="w-full h-auto max-h-[5px] object-contain select-none pointer-events-none mt-0.5"
-                      />
-                    </div>
-                  </div>
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#b45309] block">
                   Official Donation Acknowledgment
@@ -859,9 +825,6 @@ export default function DonationModal({
                 <div>
                   <strong>Email:</strong> {receipt.email}
                 </div>
-                <div>
-                  <strong>PAN:</strong> {receipt.pan}
-                </div>
                 {receipt.address && receipt.address !== "N/A" && (
                   <div>
                     <strong>Address:</strong> {receipt.address}
@@ -926,20 +889,22 @@ export default function DonationModal({
           <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
             <button
               type="button"
+              disabled={isPrinting || isGeneratingPdf}
               onClick={handlePrintReceipt}
-              className="flex-1 bg-[#1b4332] hover:bg-[#143527] text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 shadow-soft transition-all"
+              className="flex-1 bg-[#1b4332] hover:bg-[#143527] disabled:opacity-70 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 shadow-soft transition-all cursor-pointer"
             >
               <Printer size={16} />
-              <span>Print / Save as PDF</span>
+              <span>{isPrinting ? "Preparing Print..." : "Print Receipt"}</span>
             </button>
 
             <button
               type="button"
-              onClick={handleDownloadReceiptHtml}
-              className="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 shadow-soft transition-all"
+              disabled={isGeneratingPdf || isPrinting}
+              onClick={handleDownloadReceiptPdf}
+              className="flex-1 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-70 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 shadow-soft transition-all cursor-pointer"
             >
               <Download size={16} />
-              <span>Download Receipt File</span>
+              <span>{isGeneratingPdf ? "Generating PDF..." : "Download Receipt PDF"}</span>
             </button>
 
             <button
