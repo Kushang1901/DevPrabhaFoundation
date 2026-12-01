@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   description:
     "Support Dev Prabha Foundation with 0% gateway fees via direct bank or UPI transfer. Instant official Section 80G(5) tax exemption e-receipt generation.",
   alternates: { canonical: "/donate" },
+  openGraph: {
+    title: "Donate Direct (80G Tax Exempt) | Dev Prabha Foundation",
+    description:
+      "Support Dev Prabha Foundation with 0% gateway fees and instant Section 80G(5) e-receipt.",
+    url: "/donate",
+  },
 };
 
 export default function DonateLayout({ children }: { children: React.ReactNode }) {

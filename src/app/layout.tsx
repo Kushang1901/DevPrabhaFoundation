@@ -81,6 +81,7 @@ export const metadata: Metadata = {
     google: "4N9CJd2BWgh9u-lAR2D5ChVwk2lmg4HqNoUW9d5KLS4",
   },
   other: {
+    "msvalidate.01": "8CA0B8636020035C1FAD4EF19EE7540D",
     "geo.region": "IN-BR",
     "geo.placename": "Sugauli, East Champaran, Bihar",
     "geo.position": "26.7825;84.7418",

@@ -8,6 +8,12 @@ export const metadata = {
   description:
     "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, Sanjeevani Free Medical Camps, and rural women agro-cooperatives.",
   alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Social Projects & 200-Bed Hospital | Dev Prabha Foundation",
+    description:
+      "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, Sanjeevani Free Medical Camps, and rural women agro-cooperatives.",
+    url: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

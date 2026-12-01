@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   description:
     "Join Dev Prabha Foundation as a volunteer, doctor, educator, or community coordinator in Bihar and across India.",
   alternates: { canonical: "/join" },
+  openGraph: {
+    title: "Volunteer & Join Our Mission | Dev Prabha Foundation",
+    description:
+      "Join Dev Prabha Foundation as a volunteer, doctor, educator, or community coordinator.",
+    url: "/join",
+  },
 };
 
 export default function JoinLayout({ children }: { children: React.ReactNode }) {
