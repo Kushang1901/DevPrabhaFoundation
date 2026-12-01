@@ -3,14 +3,28 @@ import nodemailer from "nodemailer";
 import fs from "fs";
 import path from "path";
 import { getDb, getLastDbError } from "@/lib/mongodb";
+import { checkRateLimit, sanitizeText, isValidEmail, escapeHtml } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, message, channel } = await req.json();
-
-    if (!name || !email || !message) {
+    const rate = checkRateLimit(req, "contact", 10, 60_000);
+    if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Name, email, and message are required." },
+        { error: "Too many submissions. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
+    const body = await req.json();
+    const name = sanitizeText(body?.name, 120);
+    const email = sanitizeText(body?.email, 254).toLowerCase();
+    const phone = sanitizeText(body?.phone, 20);
+    const message = sanitizeText(body?.message, 2500);
+    const channel = sanitizeText(body?.channel, 50) || "Web Form";
+
+    if (!name || !isValidEmail(email) || !message) {
+      return NextResponse.json(
+        { error: "Valid name, email, and message are required." },
         { status: 400 }
       );
     }
@@ -100,12 +114,12 @@ export async function POST(req: Request) {
         text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nMessage:\n${message}`,
         html: `
           <h3>New DPF Contact Form Submission</h3>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone || "N/A"}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Phone:</strong> ${escapeHtml(phone || "N/A")}</p>
           <p><strong>Message:</strong></p>
           <blockquote style="border-left: 3px solid #1b4332; padding-left: 10px; margin: 10px 0;">
-            ${message.replace(/\n/g, "<br/>")}
+            ${escapeHtml(message).replace(/\n/g, "<br/>")}
           </blockquote>
         `,
       });

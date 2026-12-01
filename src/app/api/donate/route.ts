@@ -1,15 +1,32 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { getDb } from "@/lib/mongodb";
+import { checkRateLimit, sanitizeText, isValidEmail } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
-    const { amount, name, email, phone, paymentMethod, paymentId, pan, address, utrNumber } =
-      await req.json();
-
-    if (!amount || !name || !email || !phone) {
+    const rate = checkRateLimit(req, "donate", 15, 60_000);
+    if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Amount, donor name, email, and phone contact are required." },
+        { error: "Too many requests. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
+    const body = await req.json();
+    const amount = Number(body?.amount);
+    const name = sanitizeText(body?.name, 120);
+    const email = sanitizeText(body?.email, 254).toLowerCase();
+    const phone = sanitizeText(body?.phone, 20);
+    const paymentMethod = sanitizeText(body?.paymentMethod, 60) || "UPI / Direct Transfer";
+    const paymentId = sanitizeText(body?.paymentId, 80);
+    const pan = sanitizeText(body?.pan, 20);
+    const address = sanitizeText(body?.address, 250);
+    const utrNumber = sanitizeText(body?.utrNumber, 80);
+
+    if (!Number.isFinite(amount) || amount < 1 || amount > 10_000_000 || !name || !isValidEmail(email) || !phone) {
+      return NextResponse.json(
+        { error: "Valid amount, donor name, email, and phone contact are required." },
         { status: 400 }
       );
     }

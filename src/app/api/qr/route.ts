@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
+import { sanitizeText } from "@/lib/security";
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const amount = searchParams.get("amount") || "500";
-    const donorName = searchParams.get("name") || "Well-wisher";
+    const parsedAmount = Number(searchParams.get("amount") || "500");
+    const amount = Number.isFinite(parsedAmount) && parsedAmount >= 1 && parsedAmount <= 10_000_000 ? String(parsedAmount) : "500";
+    const donorName = sanitizeText(searchParams.get("name"), 80) || "Well-wisher";
 
     const accountName = process.env.DPF_ACCOUNT_NAME || "DEV PRABHA FOUNDATION";
     const upiId = process.env.DPF_UPI_ID || process.env.UPI_ID || "";

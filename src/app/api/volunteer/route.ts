@@ -1,14 +1,30 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { getDb } from "@/lib/mongodb";
+import { checkRateLimit, sanitizeText, isValidEmail } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, address, occupation, message, channel } = await req.json();
-
-    if (!name || !email || !phone || !address || !occupation) {
+    const rate = checkRateLimit(req, "volunteer", 10, 60_000);
+    if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Name, email, phone, address, and occupation are required." },
+        { error: "Too many submissions. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
+    const body = await req.json();
+    const name = sanitizeText(body?.name, 120);
+    const email = sanitizeText(body?.email, 254).toLowerCase();
+    const phone = sanitizeText(body?.phone, 20);
+    const address = sanitizeText(body?.address, 250);
+    const occupation = sanitizeText(body?.occupation, 120);
+    const message = sanitizeText(body?.message, 2000);
+    const channel = sanitizeText(body?.channel, 50) || "Web Form";
+
+    if (!name || !isValidEmail(email) || !phone || !address || !occupation) {
+      return NextResponse.json(
+        { error: "Valid name, email, phone, address, and occupation are required." },
         { status: 400 }
       );
     }

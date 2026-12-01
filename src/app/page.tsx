@@ -609,58 +609,6 @@ export default function HomePage() {
             </svg>
           </div>
         </div>
-
-        {/* Floating Overlapping Stats Card directly matching reference screenshot */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-30 -mt-6 sm:-mt-12 lg:-mt-14">
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-stone-200/90 py-5 sm:py-6 px-6 sm:px-10">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
-              {/* Stat 1: 107+ Health Camps */}
-              <div className="flex items-center space-x-4 justify-center sm:justify-start pt-2 sm:pt-0 sm:pr-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100 shadow-xs">
-                  <Users size={24} className="text-emerald-700" />
-                </div>
-                <div>
-                  <span className="block font-display font-black text-2xl sm:text-3xl text-emerald-800 leading-none">
-                    <AnimatedCounter target={107} suffix="+" duration={1800} />
-                  </span>
-                  <span className="text-xs sm:text-sm text-stone-500 font-medium">
-                    Health Camps Conducted
-                  </span>
-                </div>
-              </div>
-
-              {/* Stat 2: 8,500+ Rural Patients */}
-              <div className="flex items-center space-x-4 justify-center sm:justify-start pt-4 sm:pt-0 sm:px-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100 shadow-xs">
-                  <Stethoscope size={24} className="text-emerald-700" />
-                </div>
-                <div>
-                  <span className="block font-display font-black text-2xl sm:text-3xl text-emerald-800 leading-none">
-                    <AnimatedCounter target={8500} suffix="+" formatComma duration={2200} />
-                  </span>
-                  <span className="text-xs sm:text-sm text-stone-500 font-medium">
-                    Rural Patients Treated
-                  </span>
-                </div>
-              </div>
-
-              {/* Stat 3: 200 Beds Hospital */}
-              <div className="flex items-center space-x-4 justify-center sm:justify-start pt-4 sm:pt-0 sm:pl-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#b45309] flex items-center justify-center shrink-0 border border-amber-100 shadow-xs">
-                  <BedDouble size={24} className="text-[#b45309]" />
-                </div>
-                <div>
-                  <span className="block font-display font-black text-2xl sm:text-3xl text-[#b45309] leading-none">
-                    <AnimatedCounter target={200} suffix=" Beds" duration={1800} />
-                  </span>
-                  <span className="text-xs sm:text-sm text-stone-500 font-medium">
-                    Hospital Under Construction
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ========================================================

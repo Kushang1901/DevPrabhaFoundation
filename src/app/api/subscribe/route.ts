@@ -3,12 +3,22 @@ import nodemailer from "nodemailer";
 import fs from "fs";
 import path from "path";
 import { getDb } from "@/lib/mongodb";
+import { checkRateLimit, sanitizeText, isValidEmail } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
-    const { email } = await req.json();
+    const rate = checkRateLimit(req, "subscribe", 10, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again shortly." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
 
-    if (!email || !email.includes("@")) {
+    const body = await req.json();
+    const email = sanitizeText(body?.email, 254).toLowerCase();
+
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         { error: "A valid email address is required." },
         { status: 400 }
