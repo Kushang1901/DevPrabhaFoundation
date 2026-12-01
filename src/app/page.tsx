@@ -530,7 +530,7 @@ export default function HomePage() {
           </button>
 
           {/* Indicator Dots */}
-          <div className="absolute bottom-4 sm:bottom-8 lg:bottom-12 inset-x-0 flex justify-center items-center space-x-2 z-20">
+          <div className="absolute bottom-7 sm:bottom-8 lg:bottom-12 inset-x-0 flex justify-center items-center space-x-2 z-20">
             {heroSlides.map((_, i) => (
               <button
                 key={i}

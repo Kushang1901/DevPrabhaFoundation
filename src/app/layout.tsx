@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -105,10 +106,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/images/triallogo-3.png" fetchPriority="high" />
-        <link rel="preload" as="image" href="/images/slider1.jpg" fetchPriority="high" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -133,6 +130,7 @@ export default function RootLayout({
         {/* Hidden Google Translate Target (kept in DOM with minimal layout for proper script initialization) */}
         <div
           id="google_translate_element"
+          suppressHydrationWarning
           style={{
             position: "fixed",
             top: "-9999px",
@@ -146,10 +144,14 @@ export default function RootLayout({
           }}
           aria-hidden="true"
         />
-        <Preloader />
-        <TranslationLoader />
+        <Suspense fallback={null}>
+          <Preloader />
+          <TranslationLoader />
+        </Suspense>
         <StructuredData />
-        <Navbar />
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         <main className="flex-grow pt-[62px] sm:pt-[66px] md:pt-[88px] lg:pt-[94px]">{children}</main>
         <Footer />
         <BackToTop />
