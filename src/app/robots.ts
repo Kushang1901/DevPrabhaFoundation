@@ -10,6 +10,18 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/"],
       },
+      {
+        userAgent: ["Googlebot", "Googlebot-Image", "Bingbot"],
+        allow: [
+          "/",
+          "/favicon.ico",
+          "/icon-48x48.png",
+          "/icon-96x96.png",
+          "/icon-192x192.png",
+          "/apple-touch-icon.png",
+        ],
+        disallow: ["/api/"],
+      },
       // Explicit permissions for AI / Answer / Generative Engine crawlers (AEO & GEO)
       {
         userAgent: [

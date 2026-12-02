@@ -153,7 +153,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Navbar />
         </Suspense>
-        <main className="flex-grow pt-[62px] sm:pt-[66px] md:pt-[88px] lg:pt-[94px]">{children}</main>
+        <main className="flex-grow pt-[62px] sm:pt-[68px] md:pt-[86px] lg:pt-[90px]">{children}</main>
         <Footer />
         <BackToTop />
         <FloatingActions />

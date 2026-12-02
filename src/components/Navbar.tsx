@@ -103,28 +103,28 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Navbar with Sleek Proportions */}
+      {/* Main Navbar: Comfortable Mobile Height, Sleek Desktop Height */}
       <nav
-        className={`w-full transition-all duration-300 ${isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-soft py-1 sm:py-1.5 border-b border-[#e7e5e4]"
-            : "bg-white/95 backdrop-blur-md shadow-sm py-1.5 sm:py-2 border-b border-[#f0eee9]"
+        className={`w-full transition-all duration-300 overflow-hidden ${isScrolled
+            ? "bg-white/95 backdrop-blur-md shadow-soft py-1.5 lg:py-0.5 border-b border-[#e7e5e4]"
+            : "bg-white/95 backdrop-blur-md shadow-sm py-2 sm:py-2 lg:py-1 border-b border-[#f0eee9]"
           }`}
       >
-        <div className="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6">
           <div className="flex justify-between items-center w-full">
-            {/* Brand Identity: Respected Logo with Title (compensated for 3:1 PNG vertical padding) */}
+            {/* Brand Identity: Prominent Logo */}
             <Link
               href="/"
-              className="group flex items-center shrink min-w-0 -ml-0.5 sm:-ml-1.5 lg:-ml-2.5 py-0.5 mr-1.5 sm:mr-3 transition-transform group-hover:scale-[1.01] notranslate"
+              className="group flex items-center shrink min-w-0 -ml-0.5 sm:-ml-1.5 lg:-ml-2.5 mr-2 sm:mr-3 transition-transform group-hover:scale-[1.01] notranslate"
               translate="no"
               aria-label="DevPrabha Foundation Home"
             >
               <img
                 src="/images/triallogo-3.png"
-                alt="DevPrabha Foundation - HELP - Healthcare, Education, Livelihood in Partnership"
+                alt="DevPrabha Foundation - Empowering to Transform - HELP: Healthcare, Education, Livelihood, InPartnership"
                 fetchPriority="high"
                 decoding="sync"
-                className="h-[58px] min-[360px]:h-[66px] min-[400px]:h-[72px] sm:h-[68px] md:h-[74px] lg:h-[84px] xl:h-[92px] -my-2.5 lg:-my-3.5 w-auto max-w-[195px] min-[360px]:max-w-[225px] min-[400px]:max-w-[245px] sm:max-w-[260px] md:max-w-[300px] lg:max-w-[330px] xl:max-w-[350px] object-contain shrink notranslate"
+                className="h-[62px] min-[360px]:h-[68px] min-[400px]:h-[74px] sm:h-[76px] md:h-[78px] lg:h-[88px] xl:h-[96px] -my-2 sm:-my-2.5 lg:-my-4.5 w-auto max-w-[240px] min-[360px]:max-w-[270px] min-[400px]:max-w-[300px] sm:max-w-[320px] md:max-w-[340px] lg:max-w-[360px] xl:max-w-[390px] object-contain shrink notranslate"
                 translate="no"
               />
             </Link>
@@ -163,27 +163,15 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Mobile & Tablet Controls: Fully responsive, guaranteed never cropped or pushed off-screen */}
-            <div className="lg:hidden flex items-center space-x-1 sm:space-x-1.5 shrink-0">
-              <LanguageSelector variant="navbar" />
-
-              <Link
-                href="/donate"
-                className="h-8 w-8 min-[440px]:w-auto min-[440px]:px-2.5 rounded-full bg-[#b45309] hover:bg-[#92400e] text-white flex items-center justify-center space-x-1 shadow-soft text-[11px] font-bold uppercase tracking-wider shrink-0 transition-transform active:scale-95"
-                title="Donate Direct"
-                aria-label="Donate Direct"
-              >
-                <Heart size={13} className="fill-white" />
-                <span className="hidden min-[440px]:inline">Donate</span>
-              </Link>
-
+            {/* Mobile & Tablet Controls: Hamburger only (Language & Donate are inside Drawer) */}
+            <div className="lg:hidden flex items-center shrink-0">
               <button
                 onClick={() => setIsOpen(true)}
-                className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl hover:bg-[#f5f2eb] text-[#1b4332] transition-colors border border-stone-200/80 bg-stone-50 shrink-0 flex items-center justify-center"
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl hover:bg-[#f5f2eb] text-[#1b4332] transition-colors border border-stone-200/80 bg-stone-50 shrink-0 flex items-center justify-center cursor-pointer"
                 aria-label="Open Navigation Drawer"
               >
-                <Menu size={19} className="sm:hidden" />
-                <Menu size={21} className="hidden sm:block" />
+                <Menu size={21} className="sm:hidden" />
+                <Menu size={22} className="hidden sm:block" />
               </button>
             </div>
           </div>
