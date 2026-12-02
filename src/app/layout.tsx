@@ -63,10 +63,10 @@ export const metadata: Metadata = {
       "Registered Public Charitable Trust (80G & 12A Certified) constructing a 200-bed Multispecialty Hospital in Sugauli, Bihar and running grassroots health & education initiatives.",
     images: [
       {
-        url: "/images/Aboutus.jpeg",
+        url: "/og-logo.png",
         width: 1200,
         height: 630,
-        alt: "Dev Prabha Foundation — Healthcare, Education & Social Dignity in Bihar",
+        alt: "Dev Prabha Foundation — Healthcare, Education & Livelihood in Bihar",
       },
     ],
   },
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: "Dev Prabha Foundation | Healthcare, Education & Livelihood in Bihar",
     description:
       "80G Certified NGO in Sugauli, East Champaran, Bihar building a 200-bed Multispecialty Hospital & empowering rural families.",
-    images: ["/images/Aboutus.jpeg"],
+    images: ["/og-logo.png"],
   },
   verification: {
     google: "4N9CJd2BWgh9u-lAR2D5ChVwk2lmg4HqNoUW9d5KLS4",
