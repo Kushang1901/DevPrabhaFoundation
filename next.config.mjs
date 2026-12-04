@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  htmlLimitedBots: /.*/,
   images: {
     unoptimized: true,
   },
