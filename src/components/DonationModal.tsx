@@ -1023,7 +1023,7 @@ export default function DonationModal({
                   </div>
                 </div>
 
-                {refCode && qrTimeLeft > 0 && (
+                {process.env.NEXT_PUBLIC_AUTO_DETECT_ENABLED === "true" && refCode && qrTimeLeft > 0 && (
                   <div className="pt-1 flex items-center space-x-2 text-[11px] text-emerald-800 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                     <span>
