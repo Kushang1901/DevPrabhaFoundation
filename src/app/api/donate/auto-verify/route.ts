@@ -5,8 +5,10 @@ import { sendDonationEmails } from "@/lib/donationEmail";
 
 function parseAlertText(rawText: string) {
   const refMatch = rawText.match(/\b(DPF\d{6})\b/i);
-  // Matches INR / Rs. / ₹ amounts like "Rs. 500.00", "INR 1,100", "₹1"
-  const amtMatch = rawText.match(/(?:rs\.?|inr|₹)\s*([0-9,]+(?:\.\d{1,2})?)/i);
+  // Matches "Rs. 500.00", "INR 1,100", "₹1", or "1.00 INR"
+  const amtMatch =
+    rawText.match(/(?:rs\.?|inr|₹)\s*([0-9,]+(?:\.\d{1,2})?)/i) ||
+    rawText.match(/([0-9,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr)/i);
   // Matches 12-digit UPI UTR / RRN reference numbers
   const utrMatch = rawText.match(/\b(\d{12})\b/);
 
@@ -37,7 +39,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const rawText = sanitizeText(body?.text || body?.message || body?.sms || "", 2000);
+    const rawText = sanitizeText(body?.text || body?.message || body?.sms || "", 20000).replace(/\s+/g, " ");
     const parsed = rawText ? parseAlertText(rawText) : { refCode: "", amount: 0, utrNumber: "" };
 
     const refCode = sanitizeText(body?.refCode, 30).toUpperCase() || parsed.refCode;
