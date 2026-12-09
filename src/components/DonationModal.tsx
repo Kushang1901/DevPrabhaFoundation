@@ -93,7 +93,7 @@ export default function DonationModal({
     if (!showSuccessPopup) return;
     const timer = setTimeout(() => {
       setShowSuccessPopup(false);
-    }, 2800);
+    }, 1800);
     return () => clearTimeout(timer);
   }, [showSuccessPopup]);
 
@@ -146,7 +146,7 @@ export default function DonationModal({
     };
 
     poll();
-    const interval = setInterval(poll, 3000);
+    const interval = setInterval(poll, 1500);
     return () => {
       cancelled = true;
       clearInterval(interval);
