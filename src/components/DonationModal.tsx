@@ -21,6 +21,8 @@ import {
   Lock,
   ArrowRight,
   Sparkles,
+  Clock,
+  RefreshCw,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { BANK_DETAILS, TRUST_DETAILS } from "../data";
@@ -56,6 +58,11 @@ export default function DonationModal({
   const [customAmount, setCustomAmount] = useState<string>("");
   const [step, setStep] = useState<"details" | "payment" | "success">("details");
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [qrTimeLeft, setQrTimeLeft] = useState<number>(450); // 7 minutes 30 seconds
+  const [qrNonce, setQrNonce] = useState<number>(() => Date.now());
+  const [refCode, setRefCode] = useState<string>("");
+  const [isCreatingSession, setIsCreatingSession] = useState(false);
+  const [isRegeneratingQr, setIsRegeneratingQr] = useState(false);
   const [utrNumber, setUtrNumber] = useState<string>("");
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -78,6 +85,10 @@ export default function DonationModal({
     paymentMode: string;
   } | null>(null);
 
+  const USD_TO_INR = 85;
+  const inrAmount = currency === "USD" ? Math.round(amount * USD_TO_INR) : amount;
+  const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+
   useEffect(() => {
     if (!showSuccessPopup) return;
     const timer = setTimeout(() => {
@@ -86,9 +97,100 @@ export default function DonationModal({
     return () => clearTimeout(timer);
   }, [showSuccessPopup]);
 
-  const USD_TO_INR = 85;
-  const inrAmount = currency === "USD" ? Math.round(amount * USD_TO_INR) : amount;
-  const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+  useEffect(() => {
+    if (step !== "payment" || isRegeneratingQr || qrTimeLeft <= 0) return;
+    const interval = setInterval(() => {
+      setQrTimeLeft((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [step, isRegeneratingQr, qrTimeLeft]);
+
+  useEffect(() => {
+    if (step !== "payment" || !refCode || qrTimeLeft <= 0) return;
+
+    let cancelled = false;
+    const poll = async () => {
+      try {
+        const res = await fetch(`/api/donate/status?ref=${encodeURIComponent(refCode)}`, {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && data?.status === "verified" && data?.receipt) {
+          setReceipt({
+            receiptId: data.receipt.receiptId,
+            date: data.receipt.date,
+            amount: data.receipt.amount,
+            currency: data.receipt.currency || "INR",
+            usdAmount: data.receipt.usdAmount,
+            frequency: data.receipt.frequency || "One Time",
+            dedicateTo: data.receipt.dedicateTo || "",
+            isAnonymous: Boolean(data.receipt.isAnonymous),
+            name: data.receipt.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
+            email: formData.email,
+            phone: formData.phone,
+            pan: formData.pan || "N/A",
+            address: formData.address || "N/A",
+            utrNumber: data.receipt.utrNumber,
+            paymentMode: "Direct UPI (Auto-Verified)",
+          });
+          setStep("success");
+          setShowSuccessPopup(true);
+          triggerConfetti();
+        }
+      } catch {
+        // Ignore transient network errors during background polling
+      }
+    };
+
+    const interval = setInterval(poll, 3000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [step, refCode, qrTimeLeft, formData.email, formData.phone, formData.pan, formData.address, fullName, isAnonymous]);
+
+  const formatTimer = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  };
+
+  const createPendingSession = async (): Promise<string> => {
+    const res = await fetch("/api/donate/pending", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        amount: inrAmount,
+        name: fullName,
+        email: formData.email,
+        phone: formData.phone,
+        pan: formData.pan || "Not Provided",
+        address: formData.address || "Not Provided",
+        frequency,
+        currency,
+        ...(currency === "USD" ? { usdAmount: amount } : {}),
+        ...(dedicateChecked && dedicateTo.trim() ? { dedicateTo: dedicateTo.trim() } : {}),
+        isAnonymous,
+        receiveUpdates,
+      }),
+    });
+    if (!res.ok) return "";
+    const data = await res.json();
+    return data?.refCode || "";
+  };
+
+  const handleRegenerateQr = async () => {
+    setIsRegeneratingQr(true);
+    try {
+      const newRef = await createPendingSession();
+      if (newRef) setRefCode(newRef);
+      setQrNonce(Date.now());
+      setQrTimeLeft(450);
+    } finally {
+      setIsRegeneratingQr(false);
+    }
+  };
 
   if (!isOpen && !embedMode) return null;
 
@@ -133,14 +235,23 @@ export default function DonationModal({
     return "";
   };
 
-  const handleProceedToPayment = () => {
+  const handleProceedToPayment = async () => {
     const error = validateDetails();
     if (error) {
       setErrorMsg(error);
       return;
     }
     setErrorMsg("");
-    setStep("payment");
+    setIsCreatingSession(true);
+    try {
+      const newRef = await createPendingSession();
+      setRefCode(newRef);
+      setQrNonce(Date.now());
+      setQrTimeLeft(450);
+      setStep("payment");
+    } finally {
+      setIsCreatingSession(false);
+    }
   };
 
   const triggerConfetti = () => {
@@ -361,12 +472,13 @@ export default function DonationModal({
   };
 
   // Live Dynamic Server-Generated QR Code (Zero Bank Account Details Exposed to Client Browser)
+  const refParam = refCode ? `&ref=${encodeURIComponent(refCode)}` : "";
   const qrCodeUrl = `/api/qr?amount=${inrAmount}&name=${encodeURIComponent(
     fullName || "Well-wisher"
-  )}`;
+  )}${refParam}&t=${qrNonce}`;
   const upiIntentUri = `/api/pay?amount=${inrAmount}&name=${encodeURIComponent(
     fullName || "Well-wisher"
-  )}`;
+  )}${refParam}`;
 
   const content = (
     <div className="w-full bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xl">
@@ -746,11 +858,14 @@ export default function DonationModal({
           {/* Next Button */}
           <button
             type="button"
+            disabled={isCreatingSession}
             onClick={handleProceedToPayment}
-            className="w-full bg-[#b45309] hover:bg-[#92400e] text-white font-bold py-3.5 px-6 rounded-2xl shadow-soft-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] cursor-pointer"
+            className="w-full bg-[#b45309] hover:bg-[#92400e] disabled:opacity-75 text-white font-bold py-3.5 px-6 rounded-2xl shadow-soft-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] cursor-pointer"
           >
             <span>
-              Proceed to Pay {currency === "USD" ? `$${amount.toLocaleString("en-US")} (₹${inrAmount.toLocaleString("en-IN")})` : `₹${inrAmount.toLocaleString("en-IN")}`}
+              {isCreatingSession
+                ? "Preparing Secure QR..."
+                : `Proceed to Pay ${currency === "USD" ? `$${amount.toLocaleString("en-US")} (₹${inrAmount.toLocaleString("en-IN")})` : `₹${inrAmount.toLocaleString("en-IN")}`}`}
             </span>
             <ArrowRight size={16} />
           </button>
@@ -793,16 +908,57 @@ export default function DonationModal({
           {/* Official UPI & QR Code Scan Payment View */}
           <div className="space-y-4">
             <div className="bg-[#faf8f5] border border-[#e7e5e4] rounded-3xl p-5 flex flex-col md:flex-row items-center gap-6">
-              {/* QR Code Container */}
-              <div className="bg-white p-3 rounded-2xl border border-[#e7e5e4] shadow-soft shrink-0 text-center">
-                <img
-                  src={qrCodeUrl}
-                  alt="Dev Prabha Foundation UPI QR"
-                  className="w-48 h-48 object-contain rounded-lg mx-auto"
-                />
-                <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block mt-2">
-                  Scan with any UPI App
-                </span>
+              {/* QR Code Container with 7:30 Expiry Timer */}
+              <div className="bg-white p-4 rounded-2xl border border-[#e7e5e4] shadow-soft shrink-0 text-center w-56">
+                {isRegeneratingQr ? (
+                  <div className="w-48 h-48 mx-auto flex flex-col items-center justify-center space-y-2.5 bg-[#faf8f5] rounded-xl border border-dashed border-stone-300">
+                    <RefreshCw size={28} className="text-[#1b4332] animate-spin" />
+                    <span className="text-xs font-bold text-[#1b4332]">
+                      Generating New QR...
+                    </span>
+                  </div>
+                ) : qrTimeLeft > 0 ? (
+                  <>
+                    <img
+                      src={qrCodeUrl}
+                      alt="Dev Prabha Foundation UPI QR"
+                      className="w-48 h-48 object-contain rounded-lg mx-auto"
+                    />
+                    <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block mt-2">
+                      Scan with any UPI App
+                    </span>
+                    <div
+                      className={`mt-2 inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold ${
+                        qrTimeLeft <= 60
+                          ? "bg-rose-50 text-rose-700 border border-rose-200"
+                          : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      }`}
+                    >
+                      <Clock size={12} />
+                      <span>QR Valid: {formatTimer(qrTimeLeft)}</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="w-48 h-48 mx-auto flex flex-col items-center justify-center space-y-3 bg-rose-50/70 rounded-xl border border-rose-200 p-3">
+                    <Clock size={28} className="text-rose-600" />
+                    <div>
+                      <p className="text-xs font-extrabold text-rose-900">
+                        QR Code Expired
+                      </p>
+                      <p className="text-[10px] text-rose-700 mt-0.5">
+                        Session timed out after 7:30 min
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRegenerateQr}
+                      className="bg-[#1b4332] hover:bg-[#143527] text-white text-[11px] font-bold px-3.5 py-2 rounded-xl shadow-soft flex items-center space-x-1.5 transition-all cursor-pointer"
+                    >
+                      <RefreshCw size={12} />
+                      <span>Generate New QR</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Direct UPI Information */}
@@ -863,6 +1019,15 @@ export default function DonationModal({
                     </a>
                   </div>
                 </div>
+
+                {refCode && qrTimeLeft > 0 && (
+                  <div className="pt-1 flex items-center space-x-2 text-[11px] text-emerald-800 font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                    <span>
+                      Auto-detecting payment ({refCode}) — receipt opens automatically once confirmed
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
