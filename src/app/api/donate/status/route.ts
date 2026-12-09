@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { sanitizeText } from "@/lib/security";
-import { processBankAlertsThrottled } from "@/lib/checkAlerts";
 import { getNextInvoiceNumber } from "@/lib/donationStore";
 
 export async function GET(req: Request) {
@@ -25,36 +24,18 @@ export async function GET(req: Request) {
       return NextResponse.json({ status: "not_found" }, { status: 404 });
     }
 
-    const isAlreadyPaid = (d: typeof doc) =>
-      Boolean(
-        d &&
-          (d.status === "paid" ||
-            d.status === "verified" ||
-            d.paid === true ||
-            d.payment === true)
-      );
+    const isPaid = Boolean(
+      doc.status === "paid" ||
+        doc.status === "verified" ||
+        doc.paid === true ||
+        doc.payment === true
+    );
 
-    // If still pending and not expired, run a throttled (5s) server-side alert check
-    // so the donor sees their invoice within seconds of the bank email arriving.
-    if (
-      !isAlreadyPaid(doc) &&
-      (!doc.expiresAt || new Date(doc.expiresAt).getTime() >= Date.now())
-    ) {
-      try {
-        await processBankAlertsThrottled(db, 5000);
-        const refreshed = await donations.findOne({ _id: new ObjectId(id) });
-        if (refreshed) doc = refreshed;
-      } catch (err) {
-        console.warn("Background throttled alert check warning:", err);
-      }
-    }
-
-    if (isAlreadyPaid(doc)) {
+    if (isPaid) {
       let paidDate = doc.paidAt ? new Date(doc.paidAt) : new Date();
       let invoiceNumber = doc.invoiceNumber;
 
-      // If marked paid in MongoDB by an external sync without an invoiceNumber yet, generate one atomically
-      if (!invoiceNumber || doc.status !== "paid") {
+      if (!invoiceNumber || doc.status !== "paid" || doc.paid !== true) {
         const nextInv = invoiceNumber || (await getNextInvoiceNumber(db, paidDate));
         const updated = await donations.findOneAndUpdate(
           { _id: doc._id },

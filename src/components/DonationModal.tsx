@@ -108,60 +108,6 @@ export default function DonationModal({
     return () => clearInterval(interval);
   }, [step, isRegeneratingQr, qrTimeLeft]);
 
-  const isQrActive = step === "payment" && Boolean(donationId) && qrTimeLeft > 0;
-
-  useEffect(() => {
-    if (!isQrActive) return;
-
-    let cancelled = false;
-    const poll = async () => {
-      try {
-        const res = await fetch(`/api/donate/status?id=${encodeURIComponent(donationId)}`, {
-          cache: "no-store",
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!cancelled && data?.status === "expired") {
-          setQrTimeLeft(0);
-          return;
-        }
-        if (!cancelled && data?.status === "paid" && data?.invoice) {
-          setReceipt({
-            id: data.invoice.id,
-            receiptId: data.invoice.invoiceNumber,
-            date: data.invoice.date,
-            amount: data.invoice.payableAmount ?? data.invoice.amount,
-            currency: data.invoice.currency || "INR",
-            usdAmount: data.invoice.usdAmount,
-            frequency: data.invoice.frequency || "One Time",
-            dedicateTo: data.invoice.dedicateTo || "",
-            isAnonymous: Boolean(data.invoice.isAnonymous),
-            name: data.invoice.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
-            email: formData.email,
-            phone: formData.phone,
-            pan: formData.pan || "N/A",
-            address: formData.address || "N/A",
-            utrNumber: data.invoice.upiRef,
-            paymentMode: "Direct UPI (Auto-Verified)",
-            downloadUrl: data.invoice.downloadUrl || `/api/invoice/${encodeURIComponent(donationId)}`,
-          });
-          setStep("success");
-          setShowSuccessPopup(true);
-          triggerConfetti();
-        }
-      } catch {
-        // Ignore transient network errors during background polling
-      }
-    };
-
-    poll();
-    const interval = setInterval(poll, 3000);
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
-  }, [isQrActive, donationId, formData.email, formData.phone, formData.pan, formData.address, fullName, isAnonymous]);
-
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;

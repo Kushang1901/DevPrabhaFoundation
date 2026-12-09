@@ -100,6 +100,7 @@ export async function POST(req: Request) {
       {
         $set: {
           status: "paid",
+          paid: true,
           upiRef: selfRef,
           invoiceNumber,
           paidAt,
