@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { sanitizeText } from "@/lib/security";
 import { processBankAlertsThrottled } from "@/lib/checkAlerts";
+import { getNextInvoiceNumber } from "@/lib/donationStore";
 
 export async function GET(req: Request) {
   try {
@@ -24,10 +25,19 @@ export async function GET(req: Request) {
       return NextResponse.json({ status: "not_found" }, { status: 404 });
     }
 
+    const isAlreadyPaid = (d: typeof doc) =>
+      Boolean(
+        d &&
+          (d.status === "paid" ||
+            d.status === "verified" ||
+            d.paid === true ||
+            d.payment === true)
+      );
+
     // If still pending and not expired, run a throttled (5s) server-side alert check
     // so the donor sees their invoice within seconds of the bank email arriving.
     if (
-      doc.status === "pending" &&
+      !isAlreadyPaid(doc) &&
       (!doc.expiresAt || new Date(doc.expiresAt).getTime() >= Date.now())
     ) {
       try {
@@ -39,13 +49,39 @@ export async function GET(req: Request) {
       }
     }
 
-    if (doc.status === "paid") {
-      const paidDate = doc.paidAt ? new Date(doc.paidAt) : new Date();
+    if (isAlreadyPaid(doc)) {
+      let paidDate = doc.paidAt ? new Date(doc.paidAt) : new Date();
+      let invoiceNumber = doc.invoiceNumber;
+
+      // If marked paid in MongoDB by an external sync without an invoiceNumber yet, generate one atomically
+      if (!invoiceNumber || doc.status !== "paid") {
+        const nextInv = invoiceNumber || (await getNextInvoiceNumber(db, paidDate));
+        const updated = await donations.findOneAndUpdate(
+          { _id: doc._id },
+          {
+            $set: {
+              status: "paid",
+              paid: true,
+              paidAt: doc.paidAt || paidDate,
+              invoiceNumber: nextInv,
+            },
+          },
+          { returnDocument: "after" }
+        );
+        if (updated) {
+          doc = updated;
+          invoiceNumber = updated.invoiceNumber;
+          paidDate = updated.paidAt ? new Date(updated.paidAt) : paidDate;
+        } else {
+          invoiceNumber = nextInv;
+        }
+      }
+
       return NextResponse.json({
         status: "paid",
         invoice: {
           id,
-          invoiceNumber: doc.invoiceNumber,
+          invoiceNumber,
           date: paidDate.toLocaleDateString("en-IN", {
             day: "2-digit",
             month: "short",
@@ -59,7 +95,7 @@ export async function GET(req: Request) {
           dedicateTo: doc.dedicateTo || "",
           isAnonymous: Boolean(doc.isAnonymous),
           donorName: doc.isAnonymous ? "Anonymous Well-Wisher" : doc.name,
-          upiRef: doc.upiRef,
+          upiRef: doc.upiRef || `DPF-${id.slice(-8).toUpperCase()}`,
           downloadUrl: `/api/invoice/${encodeURIComponent(id)}`,
         },
       });

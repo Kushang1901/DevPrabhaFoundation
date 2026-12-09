@@ -21,7 +21,14 @@ export async function GET(
     }
 
     const doc = await db.collection("donations").findOne({ _id: new ObjectId(id) });
-    if (!doc || doc.status !== "paid") {
+    const isPaid = Boolean(
+      doc &&
+        (doc.status === "paid" ||
+          doc.status === "verified" ||
+          doc.paid === true ||
+          doc.payment === true)
+    );
+    if (!doc || !isPaid) {
       return NextResponse.json(
         { error: "Invoice is only available for verified paid donations." },
         { status: 404 }
