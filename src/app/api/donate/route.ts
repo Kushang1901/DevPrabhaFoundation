@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { checkRateLimit, sanitizeText, isValidEmail } from "@/lib/security";
-import { sendDonationEmails } from "@/lib/donationEmail";
+import { allocateUniquePayableAmount, ensureDonationIndexes } from "@/lib/donationStore";
+
+const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 
 export async function POST(req: Request) {
   try {
-    const rate = checkRateLimit(req, "donate", 15, 60_000);
+    const rate = checkRateLimit(req, "donate", 20, 60_000);
     if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many requests. Please wait a minute and try again." },
@@ -14,15 +16,13 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const amount = Number(body?.amount);
+    const rawAmount = Number(body?.amount);
+    const amount = Number.isFinite(rawAmount) ? Number(rawAmount.toFixed(2)) : NaN;
     const name = sanitizeText(body?.name, 120);
     const email = sanitizeText(body?.email, 254).toLowerCase();
     const phone = sanitizeText(body?.phone, 20);
-    const paymentMethod = sanitizeText(body?.paymentMethod, 60) || "UPI / Direct Transfer";
-    const paymentId = sanitizeText(body?.paymentId, 80);
     const pan = sanitizeText(body?.pan, 20);
     const address = sanitizeText(body?.address, 250);
-    const utrNumber = sanitizeText(body?.utrNumber, 80);
     const frequency = sanitizeText(body?.frequency, 30) || "One Time";
     const currency = sanitizeText(body?.currency, 10) || "INR";
     const usdAmount = body?.usdAmount ? Number(body.usdAmount) : undefined;
@@ -37,28 +37,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const verifiedId = utrNumber || paymentId || `UTR-${Date.now().toString().slice(-8)}`;
-    const receiptNo = `DPF-80G-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
-    const today = new Date().toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-
-    console.log("========================================");
-    console.log("💖 DIRECT ACCOUNT DONATION RECORDED");
-    console.log(`💰 Amount: ₹${amount}`);
-    console.log(`👤 Name: ${name}`);
-    console.log(`📧 Email: ${email}`);
-    console.log(`📞 Phone: ${phone}`);
-    console.log(`💳 Method: ${paymentMethod}`);
-    console.log(`✨ UTR / Ref ID: ${verifiedId}`);
-    console.log(`📋 PAN: ${pan || "Not provided"}`);
-    console.log(`🏠 Address: ${address || "Not provided"}`);
-    console.log(`🧾 Receipt No: ${receiptNo}`);
-    console.log("========================================");
-
-    // 1. Permanently record donation to MongoDB Atlas cloud database
     const db = await getDb();
     if (!db) {
       return NextResponse.json(
@@ -67,61 +45,46 @@ export async function POST(req: Request) {
       );
     }
 
-    await db.collection("donations").insertOne({
-      amount: Number(amount),
+    await ensureDonationIndexes(db);
+    const payableAmount = await allocateUniquePayableAmount(db, amount);
+
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + FIFTEEN_MINUTES_MS);
+
+    const insertResult = await db.collection("donations").insertOne({
+      amount,
+      payableAmount,
       name,
       email,
       phone,
-      paymentMethod: paymentMethod || "UPI / Direct Transfer",
-      paymentId: verifiedId,
-      utrNumber: utrNumber || verifiedId,
-      pan: pan || "Not provided",
-      address: address || "Not provided",
+      pan: pan || "Not Provided",
+      address: address || "Not Provided",
       frequency,
       currency,
       ...(usdAmount ? { usdAmount } : {}),
       ...(dedicateTo ? { dedicateTo } : {}),
       isAnonymous,
       receiveUpdates,
-      receiptNo,
-      createdAt: new Date(),
+      status: "pending",
+      createdAt: now,
+      expiresAt,
     });
-    console.log("✅ Donation recorded in MongoDB Atlas (donations collection)");
 
-    await sendDonationEmails({
-      amount,
-      name,
-      email,
-      phone,
-      pan: pan || "Not provided",
-      paymentMethod,
-      verifiedId,
-      receiptNo,
-      today,
-      frequency,
-      usdAmount,
-      dedicateTo,
-      isAnonymous,
-    });
+    const id = insertResult.insertedId.toString();
 
     return NextResponse.json({
       success: true,
-      message: "Direct account contribution registered successfully.",
-      receiptId: receiptNo,
+      id,
       amount,
-      donorName: isAnonymous ? "Anonymous Well-Wisher" : name,
-      date: today,
-      utrNumber: verifiedId,
-      frequency,
-      currency,
-      dedicateTo: dedicateTo || "",
-      isAnonymous,
-      taxExemption: "Section 80G(5)(vi) Approved",
+      payableAmount,
+      expiresAt: expiresAt.toISOString(),
+      qrUrl: `/api/qr?amount=${encodeURIComponent(payableAmount.toFixed(2))}&id=${encodeURIComponent(id)}`,
+      upiIntentUrl: `/api/pay?amount=${encodeURIComponent(payableAmount.toFixed(2))}&id=${encodeURIComponent(id)}`,
     });
   } catch (error: any) {
-    console.error("❌ Donation recording error:", error);
+    console.error("Donation initialization error:", error);
     return NextResponse.json(
-      { error: "Failed to record donation transaction.", details: error.message },
+      { error: error?.message || "Failed to initialize donation." },
       { status: 500 }
     );
   }

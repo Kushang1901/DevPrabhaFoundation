@@ -20,7 +20,7 @@ export default function DonatePage() {
     {
       question: "How do I get my Section 80G tax receipt?",
       answer:
-        "When you make a direct transfer and enter your UTR/Reference number along with your PAN card, an official e-receipt is generated immediately for download. We also email a copy for your income tax filings.",
+        "Once you scan the UPI QR code and complete the exact transfer, our system automatically verifies the bank credit alert and generates your official Section 80G invoice PDF for immediate download.",
     },
     {
       question: "Why direct bank / UPI transfer instead of Razorpay?",

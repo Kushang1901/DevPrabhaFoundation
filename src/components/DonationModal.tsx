@@ -58,16 +58,16 @@ export default function DonationModal({
   const [customAmount, setCustomAmount] = useState<string>("");
   const [step, setStep] = useState<"details" | "payment" | "success">("details");
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-  const [qrTimeLeft, setQrTimeLeft] = useState<number>(450); // 7 minutes 30 seconds
+  const [qrTimeLeft, setQrTimeLeft] = useState<number>(900); // 15 minutes
   const [qrNonce, setQrNonce] = useState<number>(() => Date.now());
-  const [refCode, setRefCode] = useState<string>("");
+  const [donationId, setDonationId] = useState<string>("");
+  const [payableAmount, setPayableAmount] = useState<number | null>(null);
   const [isCreatingSession, setIsCreatingSession] = useState(false);
   const [isRegeneratingQr, setIsRegeneratingQr] = useState(false);
-  const [utrNumber, setUtrNumber] = useState<string>("");
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [receipt, setReceipt] = useState<{
+    id: string;
     receiptId: string;
     date: string;
     amount: number;
@@ -83,6 +83,7 @@ export default function DonationModal({
     address: string;
     utrNumber: string;
     paymentMode: string;
+    downloadUrl: string;
   } | null>(null);
 
   const USD_TO_INR = 85;
@@ -105,7 +106,7 @@ export default function DonationModal({
     return () => clearInterval(interval);
   }, [step, isRegeneratingQr, qrTimeLeft]);
 
-  const isQrActive = step === "payment" && Boolean(refCode) && qrTimeLeft > 0;
+  const isQrActive = step === "payment" && Boolean(donationId) && qrTimeLeft > 0;
 
   useEffect(() => {
     if (!isQrActive) return;
@@ -113,28 +114,34 @@ export default function DonationModal({
     let cancelled = false;
     const poll = async () => {
       try {
-        const res = await fetch(`/api/donate/status?ref=${encodeURIComponent(refCode)}`, {
+        const res = await fetch(`/api/donate/status?id=${encodeURIComponent(donationId)}`, {
           cache: "no-store",
         });
         if (!res.ok) return;
         const data = await res.json();
-        if (!cancelled && data?.status === "verified" && data?.receipt) {
+        if (!cancelled && data?.status === "expired") {
+          setQrTimeLeft(0);
+          return;
+        }
+        if (!cancelled && data?.status === "paid" && data?.invoice) {
           setReceipt({
-            receiptId: data.receipt.receiptId,
-            date: data.receipt.date,
-            amount: data.receipt.amount,
-            currency: data.receipt.currency || "INR",
-            usdAmount: data.receipt.usdAmount,
-            frequency: data.receipt.frequency || "One Time",
-            dedicateTo: data.receipt.dedicateTo || "",
-            isAnonymous: Boolean(data.receipt.isAnonymous),
-            name: data.receipt.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
+            id: data.invoice.id,
+            receiptId: data.invoice.invoiceNumber,
+            date: data.invoice.date,
+            amount: data.invoice.payableAmount ?? data.invoice.amount,
+            currency: data.invoice.currency || "INR",
+            usdAmount: data.invoice.usdAmount,
+            frequency: data.invoice.frequency || "One Time",
+            dedicateTo: data.invoice.dedicateTo || "",
+            isAnonymous: Boolean(data.invoice.isAnonymous),
+            name: data.invoice.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
             email: formData.email,
             phone: formData.phone,
             pan: formData.pan || "N/A",
             address: formData.address || "N/A",
-            utrNumber: data.receipt.utrNumber,
+            utrNumber: data.invoice.upiRef,
             paymentMode: "Direct UPI (Auto-Verified)",
+            downloadUrl: data.invoice.downloadUrl || `/api/invoice/${encodeURIComponent(donationId)}`,
           });
           setStep("success");
           setShowSuccessPopup(true);
@@ -146,12 +153,12 @@ export default function DonationModal({
     };
 
     poll();
-    const interval = setInterval(poll, 1500);
+    const interval = setInterval(poll, 3000);
     return () => {
       cancelled = true;
       clearInterval(interval);
     };
-  }, [isQrActive, refCode, formData.email, formData.phone, formData.pan, formData.address, fullName, isAnonymous]);
+  }, [isQrActive, donationId, formData.email, formData.phone, formData.pan, formData.address, fullName, isAnonymous]);
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -159,8 +166,8 @@ export default function DonationModal({
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   };
 
-  const createPendingSession = async (): Promise<string> => {
-    const res = await fetch("/api/donate/pending", {
+  const createPendingSession = async (): Promise<{ id: string; payableAmount: number } | null> => {
+    const res = await fetch("/api/donate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -178,18 +185,28 @@ export default function DonationModal({
         receiveUpdates,
       }),
     });
-    if (!res.ok) return "";
     const data = await res.json();
-    return data?.refCode || "";
+    if (!res.ok || !data?.id) {
+      setErrorMsg(data?.error || "Could not initialize payment session. Please try again.");
+      return null;
+    }
+    return {
+      id: data.id,
+      payableAmount: Number(data.payableAmount ?? inrAmount),
+    };
   };
 
   const handleRegenerateQr = async () => {
     setIsRegeneratingQr(true);
+    setErrorMsg("");
     try {
-      const newRef = await createPendingSession();
-      if (newRef) setRefCode(newRef);
-      setQrNonce(Date.now());
-      setQrTimeLeft(450);
+      const session = await createPendingSession();
+      if (session) {
+        setDonationId(session.id);
+        setPayableAmount(session.payableAmount);
+        setQrNonce(Date.now());
+        setQrTimeLeft(900);
+      }
     } finally {
       setIsRegeneratingQr(false);
     }
@@ -247,10 +264,12 @@ export default function DonationModal({
     setErrorMsg("");
     setIsCreatingSession(true);
     try {
-      const newRef = await createPendingSession();
-      setRefCode(newRef);
+      const session = await createPendingSession();
+      if (!session) return;
+      setDonationId(session.id);
+      setPayableAmount(session.payableAmount);
       setQrNonce(Date.now());
-      setQrTimeLeft(450);
+      setQrTimeLeft(900);
       setStep("payment");
     } finally {
       setIsCreatingSession(false);
@@ -264,83 +283,6 @@ export default function DonationModal({
       origin: { y: 0.6 },
       colors: ["#b45309", "#1b4332", "#166534", "#d97706"],
     });
-  };
-
-  const handleConfirmDonation = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const finalUtr = utrNumber.trim();
-    if (!finalUtr) {
-      setErrorMsg("Please enter the UTR / Transaction Reference Number provided by your bank/UPI app.");
-      return;
-    }
-
-    setIsSubmitting(true);
-    setErrorMsg("");
-
-    const receiptId = `DPF-80G-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
-    const submissionDate = new Date().toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-
-    try {
-      const response = await fetch("/api/donate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount: inrAmount,
-          name: fullName,
-          email: formData.email,
-          phone: formData.phone,
-          pan: formData.pan || "Not Provided",
-          address: formData.address || "Not Provided",
-          paymentMethod: "UPI / QR Code",
-          utrNumber: finalUtr,
-          paymentId: finalUtr,
-          frequency,
-          currency,
-          ...(currency === "USD" ? { usdAmount: amount } : {}),
-          ...(dedicateChecked && dedicateTo.trim() ? { dedicateTo: dedicateTo.trim() } : {}),
-          isAnonymous,
-          receiveUpdates,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setErrorMsg(data.error || "Failed to save donation in database.");
-        return;
-      }
-
-      setReceipt({
-        receiptId: data.receiptId || receiptId,
-        date: submissionDate,
-        amount: inrAmount,
-        currency,
-        ...(currency === "USD" ? { usdAmount: amount } : {}),
-        frequency,
-        ...(dedicateChecked && dedicateTo.trim() ? { dedicateTo: dedicateTo.trim() } : {}),
-        isAnonymous,
-        name: isAnonymous ? "Anonymous Well-Wisher" : fullName,
-        email: formData.email,
-        phone: formData.phone,
-        pan: formData.pan || "N/A",
-        address: formData.address || "N/A",
-        utrNumber: finalUtr,
-        paymentMode: "Direct UPI Transfer",
-      });
-
-      setStep("success");
-      setShowSuccessPopup(true);
-      triggerConfetti();
-    } catch (err: any) {
-      console.error("Donation submission error:", err);
-      setErrorMsg(err?.message || "Network error while saving donation to database.");
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   const amountToWords = (num: number): string => {
@@ -445,43 +387,37 @@ export default function DonationModal({
   };
 
   const handleDownloadReceiptPdf = async () => {
-    if (!receipt || !receiptRef.current) return;
+    if (!receipt) return;
     setIsGeneratingPdf(true);
     try {
-      const canvas = await captureReceiptCanvas();
-      if (!canvas) return;
-      const imgData = canvas.toDataURL("image/png");
-
-      const { jsPDF } = await import("jspdf");
-      const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "mm",
-        format: "a4",
-      });
-
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const margin = 12;
-      const imgWidth = pageWidth - margin * 2;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-      pdf.addImage(imgData, "PNG", margin, 14, imgWidth, imgHeight, undefined, "FAST");
-      pdf.save(`DevPrabha_Donation_Receipt_${receipt.receiptId}.pdf`);
+      const url = receipt.downloadUrl || `/api/invoice/${encodeURIComponent(receipt.id)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error("Invoice PDF is not ready yet.");
+      }
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      const safeId = receipt.receiptId.replace(/[^A-Za-z0-9_-]/g, "_");
+      link.download = `DevPrabha_Invoice_${safeId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
     } catch (err) {
       console.error("PDF generation error:", err);
-      setErrorMsg("Could not generate PDF. Please try Print / Save as PDF.");
+      setErrorMsg("Could not download PDF. Please try again or use Print Receipt.");
     } finally {
       setIsGeneratingPdf(false);
     }
   };
 
   // Live Dynamic Server-Generated QR Code (Zero Bank Account Details Exposed to Client Browser)
-  const refParam = refCode ? `&ref=${encodeURIComponent(refCode)}` : "";
-  const qrCodeUrl = `/api/qr?amount=${inrAmount}&name=${encodeURIComponent(
-    fullName || "Well-wisher"
-  )}${refParam}&t=${qrNonce}`;
-  const upiIntentUri = `/api/pay?amount=${inrAmount}&name=${encodeURIComponent(
-    fullName || "Well-wisher"
-  )}${refParam}`;
+  const effectivePayableAmount = payableAmount ?? inrAmount;
+  const idParam = donationId ? `&id=${encodeURIComponent(donationId)}` : "";
+  const qrCodeUrl = `/api/qr?amount=${encodeURIComponent(effectivePayableAmount.toFixed(2))}${idParam}&t=${qrNonce}`;
+  const upiIntentUri = `/api/pay?amount=${encodeURIComponent(effectivePayableAmount.toFixed(2))}${idParam}`;
 
   const content = (
     <div className="w-full bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xl">
@@ -898,7 +834,7 @@ export default function DonationModal({
                 Amount to Transfer:
               </span>
               <span className="text-2xl font-display font-extrabold text-[#1b4332]">
-                ₹{inrAmount.toLocaleString("en-IN")}
+                ₹{effectivePayableAmount.toLocaleString("en-IN", { minimumFractionDigits: effectivePayableAmount % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}
               </span>
               {currency === "USD" && (
                 <span className="block text-[11px] text-stone-500 font-semibold">
@@ -1023,11 +959,11 @@ export default function DonationModal({
                   </div>
                 </div>
 
-                {process.env.NEXT_PUBLIC_AUTO_DETECT_ENABLED === "true" && refCode && qrTimeLeft > 0 && (
+                {donationId && qrTimeLeft > 0 && (
                   <div className="pt-1 flex items-center space-x-2 text-[11px] text-emerald-800 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                     <span>
-                      Auto-detecting payment ({refCode}) — receipt opens automatically once confirmed
+                      Waiting for payment... (Ref: DPF-{donationId.slice(-6).toUpperCase()})
                     </span>
                   </div>
                 )}
@@ -1035,45 +971,28 @@ export default function DonationModal({
             </div>
           </div>
 
-          {/* Transfer Reference & UTR Input */}
-          <div className="bg-orange-50/70 border border-orange-200 rounded-2xl p-4 space-y-3">
-            <div className="flex items-start space-x-2">
-              <Lock size={16} className="text-orange-600 shrink-0 mt-0.5" />
+          {/* Automatic Payment Verification Status */}
+          <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+            <div className="flex items-start space-x-2.5">
+              <RefreshCw size={16} className={`text-emerald-700 shrink-0 mt-0.5 ${qrTimeLeft > 0 ? "animate-spin" : ""}`} />
               <div>
-                <strong className="text-xs font-bold text-orange-950 block">
-                  Confirm Your Transfer with UTR / Ref Number
+                <strong className="text-xs font-bold text-emerald-950 block">
+                  {qrTimeLeft > 0 ? "Waiting for payment..." : "Payment Session Expired"}
                 </strong>
-                <p className="text-[11px] text-orange-900/80 leading-relaxed">
-                  After sending the payment from your bank or UPI app, paste your
-                  12-digit UPI Reference / UTR Number below to instantly log your
-                  donation and issue your official Section 80G e-Receipt.
+                <p className="text-[11px] text-emerald-900/80 leading-relaxed mt-0.5">
+                  {qrTimeLeft > 0 ? (
+                    <>
+                      Please pay the exact amount{" "}
+                      <strong>
+                        ₹{effectivePayableAmount.toLocaleString("en-IN", { minimumFractionDigits: effectivePayableAmount % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}
+                      </strong>{" "}
+                      using the QR code or UPI app above. Your official invoice and PDF download will appear here automatically as soon as your transfer is verified.
+                    </>
+                  ) : (
+                    "This 15-minute QR session has expired. Click 'Generate New QR' above to start a fresh payment session."
+                  )}
                 </p>
               </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
-                placeholder="Enter 12-digit UTR / Transaction Ref (e.g. 402819283746)"
-                value={utrNumber}
-                onChange={(e) => setUtrNumber(e.target.value)}
-                className="flex-1 px-4 py-2.5 bg-white border border-amber-300 rounded-xl text-xs font-mono tracking-wider text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
-              />
-              <button
-                type="button"
-                disabled={isSubmitting}
-                onClick={() => handleConfirmDonation()}
-                className="bg-[#1b4332] hover:bg-[#143527] text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-soft transition-all flex items-center justify-center space-x-1.5 shrink-0"
-              >
-                {isSubmitting ? (
-                  <span>Logging Transfer...</span>
-                ) : (
-                  <>
-                    <CheckCircle size={14} className="text-emerald-400" />
-                    <span>Confirm & Get 80G Receipt</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
 
@@ -1342,7 +1261,8 @@ export default function DonationModal({
               type="button"
               onClick={() => {
                 setStep("details");
-                setUtrNumber("");
+                setDonationId("");
+                setPayableAmount(null);
               }}
               className="sm:w-auto px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors"
             >
