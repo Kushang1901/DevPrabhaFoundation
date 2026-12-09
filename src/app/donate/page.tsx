@@ -29,15 +29,8 @@ export default function DonatePage() {
     },
     {
       question: "Can I donate using Google Pay, PhonePe, or Paytm?",
-      answer: (
-        <>
-          Yes! Simply scan our official UPI QR code with any mobile UPI app or send directly to our VPA{" "}
-          <code className="font-mono bg-stone-100 px-1.5 py-0.5 rounded text-[#b45309] font-medium">
-            {BANK_DETAILS.upiId}
-          </code>
-          .
-        </>
-      ),
+      answer:
+        "Yes! Simply scan our official dynamic UPI QR code with any mobile UPI app (Google Pay, PhonePe, Paytm, BHIM) or tap the direct app buttons in Step 2 of the donation form.",
     },
     {
       question: "What projects do my donations support?",
@@ -56,6 +49,10 @@ export default function DonatePage() {
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight leading-tight">
             Support Dev Prabha Foundation Directly
           </h1>
+
+          <p className="text-sm md:text-base font-semibold italic text-[#b45309]">
+            &ldquo;Those who wants to serve the God, must serve the Humanity first&rdquo;
+          </p>
 
           <p className="text-stone-600 text-sm md:text-base leading-relaxed">
             Every single rupee of your contribution goes directly into our official

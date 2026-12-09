@@ -1,17 +1,17 @@
 import React from "react";
 import Link from "next/link";
-import { MapPin, ArrowRight } from "lucide-react";
+import { MapPin, ArrowRight, GraduationCap, Sprout, Droplets, Warehouse, CheckCircle2 } from "lucide-react";
 import { PROJECTS } from "@/data";
 
 export const metadata = {
   title: "Social Projects & 200-Bed Hospital",
   description:
-    "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, Sanjeevani Free Medical Camps, and rural women agro-cooperatives.",
+    "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, DevPrabha Education & Skilling Center (Anil Educational Center), DevPrabha Agri-Entrepreneur Center, and Sanjeevani Free Medical Camps.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Social Projects & 200-Bed Hospital | Dev Prabha Foundation",
     description:
-      "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, Sanjeevani Free Medical Camps, and rural women agro-cooperatives.",
+      "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, Anil Educational Center, Agri-Entrepreneur Center, and Sanjeevani Free Medical Camps.",
     url: "/projects",
   },
 };
@@ -82,6 +82,164 @@ export default function ProjectsPage() {
               </div>
             </div>
           ))}
+        </div>
+        {/* Detailed Flagship Program Charters from DPF */}
+        <div className="space-y-10 pt-4">
+          {/* 1. DevPrabha Education & Skilling Center */}
+          <section className="bg-white rounded-3xl p-6 md:p-10 border border-[#e7e5e4] shadow-soft space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e7e5e4] pb-5">
+              <div className="flex items-start space-x-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-[#1b4332]/10 text-[#1b4332] flex items-center justify-center shrink-0">
+                  <GraduationCap size={24} />
+                </div>
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#b45309] font-bold">
+                    Flagship Education Initiative • Anil Educational Center
+                  </span>
+                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+                    DevPrabha Education &amp; Skilling Center
+                  </h2>
+                </div>
+              </div>
+              <Link
+                href="/donate"
+                className="bg-[#b45309] hover:bg-[#92400e] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-soft transition-all inline-flex items-center space-x-1.5 self-start md:self-center shrink-0"
+              >
+                <span>Support Education</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            <blockquote className="bg-[#faf8f5] border-l-4 border-[#b45309] rounded-r-2xl p-4 sm:p-5 italic text-stone-700 text-sm sm:text-base">
+              &ldquo;Education is the most powerful weapon which you can use to change the world.&rdquo;
+              <span className="block not-italic text-xs font-bold text-[#1b4332] mt-1.5">
+                — Nelson Mandela
+              </span>
+            </blockquote>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-stone-600 text-sm leading-relaxed">
+              <div className="space-y-4">
+                <p>
+                  Even decades after independence, millions of children in India have never been to school. Illiteracy remains a prime cause of backwardness, poverty, misery, degradation, and child labour.
+                </p>
+                <p>
+                  Globally, education is recognized as the key to human growth, development, and prosperity. It is not only a powerful agent of personal change—it improves health and livelihoods, contributes significantly to social stability, drives long-term economic growth, and helps achieve sustainable development goals. Early childhood education prepares children for future learning and all-round growth.
+                </p>
+              </div>
+              <div className="bg-[#f5f2eb]/70 rounded-2xl p-5 border border-[#e7e5e4] space-y-3">
+                <h3 className="font-display font-bold text-base text-[#1b4332]">
+                  Anil Educational Center — Village Learning Hubs
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  Keeping this in mind, we have established an Educational &amp; Creative Learning Center for children from poor and underprivileged sections of society across villages, named <strong>Anil Educational Center</strong>.
+                </p>
+                <ul className="space-y-2 text-xs text-stone-700 pt-1">
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 size={15} className="text-emerald-700 shrink-0 mt-0.5" />
+                    <span>Promotes creative and competitive educational spirit among younger children to dream for higher and professional education and skills.</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 size={15} className="text-emerald-700 shrink-0 mt-0.5" />
+                    <span>Dream project of DPF focused on bringing large numbers of students—with special emphasis on the <strong>girl child</strong>—into the formal education system for all-round development and a bright future.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* 2. DevPrabha Agri-Entrepreneur Center */}
+          <section className="bg-white rounded-3xl p-6 md:p-10 border border-[#e7e5e4] shadow-soft space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e7e5e4] pb-5">
+              <div className="flex items-start space-x-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                  <Sprout size={24} />
+                </div>
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#b45309] font-bold">
+                    Farm, Food &amp; Business
+                  </span>
+                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+                    DevPrabha Agri-Entrepreneur Center
+                  </h2>
+                </div>
+              </div>
+              <Link
+                href="/join"
+                className="bg-[#1b4332] hover:bg-[#143527] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-soft transition-all inline-flex items-center space-x-1.5 self-start md:self-center shrink-0"
+              >
+                <span>Partner with Us</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-[#faf8f5] rounded-2xl p-4 border border-[#e7e5e4]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#b45309] font-bold block mb-1">
+                  Vision
+                </span>
+                <p className="text-sm font-semibold text-[#1b4332]">
+                  &ldquo;Empower farmers through training &amp; technology to transform them into agricultural entrepreneurs.&rdquo;
+                </p>
+              </div>
+              <div className="bg-[#faf8f5] rounded-2xl p-4 border border-[#e7e5e4]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#b45309] font-bold block mb-1">
+                  Objective
+                </span>
+                <p className="text-sm font-semibold text-[#1b4332]">
+                  Make farmers active partners in poverty alleviation and sustainable development of rural and semi-urban areas.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-display font-bold text-lg text-[#1b4332] mb-4">
+                Core Work Areas
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {/* Farming & Micro-Enterprise */}
+                <div className="bg-[#faf8f5] rounded-2xl p-5 border border-[#e7e5e4] space-y-3">
+                  <div className="flex items-center space-x-2 text-[#1b4332] font-bold text-sm">
+                    <Sprout size={18} className="text-emerald-700 shrink-0" />
+                    <span>Agri-Enterprise &amp; Allied Sectors</span>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-stone-700">
+                    <li>• Tech-Based Farming &amp; Agri Farming</li>
+                    <li>• Dairy &amp; Livestock Management</li>
+                    <li>• Rural Entrepreneurship &amp; Food Processing</li>
+                    <li>• Agri-Micro-Retails &amp; Direct Farmer Networks</li>
+                  </ul>
+                </div>
+
+                {/* Harvesting & Supply Chain */}
+                <div className="bg-[#faf8f5] rounded-2xl p-5 border border-[#e7e5e4] space-y-3">
+                  <div className="flex items-center space-x-2 text-[#1b4332] font-bold text-sm">
+                    <Warehouse size={18} className="text-[#b45309] shrink-0" />
+                    <span>Harvesting &amp; Market Connectivity</span>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-stone-700">
+                    <li>• Minimize produce losses in harvesting with tech applications</li>
+                    <li>• Maximize produce residual uses to supplement farm income</li>
+                    <li>• Warehouse &amp; cold-house chain for agri &amp; horticulture produce</li>
+                    <li>• Tech-based national &amp; international market connectivity for better prices</li>
+                    <li>• Integration with national and global supply chains</li>
+                  </ul>
+                </div>
+
+                {/* Afforestation & Water Conservation */}
+                <div className="bg-[#faf8f5] rounded-2xl p-5 border border-[#e7e5e4] space-y-3">
+                  <div className="flex items-center space-x-2 text-[#1b4332] font-bold text-sm">
+                    <Droplets size={18} className="text-sky-700 shrink-0" />
+                    <span>Afforestation &amp; Water Conservation</span>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-stone-700">
+                    <li>• Support afforestation programs of Corporates, Government, PSUs, national &amp; global organizations to save Mother Earth</li>
+                    <li>• Awareness drives to protect water bodies from contamination and promote groundwater recharge</li>
+                    <li>• Community drinking water initiatives in partnership with institutions and governments</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

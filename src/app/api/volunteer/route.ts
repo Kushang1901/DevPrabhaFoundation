@@ -19,6 +19,7 @@ export async function POST(req: Request) {
     const phone = sanitizeText(body?.phone, 20);
     const address = sanitizeText(body?.address, 250);
     const occupation = sanitizeText(body?.occupation, 120);
+    const track = sanitizeText(body?.track, 100) || "Associates (Volunteer)";
     const message = sanitizeText(body?.message, 2000);
     const channel = sanitizeText(body?.channel, 50) || "Web Form";
 
@@ -55,6 +56,7 @@ export async function POST(req: Request) {
       phone,
       address,
       occupation,
+      track,
       message: message || "No comments",
       channel: channel || "Web Form",
       createdAt: new Date(),
@@ -79,10 +81,11 @@ export async function POST(req: Request) {
         from: `"${name} (Volunteer App)" <${smtpUser}>`,
         to: recipientEmail,
         replyTo: email,
-        subject: `New DPF Volunteer Applicant: ${name}`,
-        text: `Volunteer Application details:\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nAddress: ${address}\nOccupation: ${occupation}\nComments: ${message || "N/A"}`,
+        subject: `New DPF ${track} Application: ${name}`,
+        text: `Application details:\n\nTrack: ${track}\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nAddress: ${address}\nOccupation: ${occupation}\nComments: ${message || "N/A"}`,
         html: `
-          <h3>New Volunteer Registration Form</h3>
+          <h3>New Join Us Application (${track})</h3>
+          <p><strong>Track:</strong> ${track}</p>
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>Email:</strong> ${email}</p>
           <p><strong>Phone:</strong> ${phone}</p>

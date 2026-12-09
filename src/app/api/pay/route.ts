@@ -8,7 +8,7 @@ export async function GET(req: Request) {
     const amount = Number.isFinite(parsedAmount) && parsedAmount >= 1 && parsedAmount <= 10_000_000 ? String(parsedAmount) : "500";
     const donorName = sanitizeText(searchParams.get("name"), 80) || "Well-wisher";
 
-    const accountName = process.env.DPF_ACCOUNT_NAME || "DEV PRABHA FOUNDATION";
+    const accountName = process.env.DPF_ACCOUNT_NAME || "DEVPRABHA FOUNDATION";
     const upiId = process.env.DPF_UPI_ID || process.env.UPI_ID || "";
 
     if (!upiId) {

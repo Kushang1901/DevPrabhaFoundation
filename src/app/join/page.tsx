@@ -1,11 +1,51 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, CheckCircle, AlertCircle, MessageCircle } from "lucide-react";
+import { Sparkles, CheckCircle, AlertCircle, MessageCircle, Handshake, Users, Microscope, Briefcase, FileSpreadsheet } from "lucide-react";
 import confetti from "canvas-confetti";
+
+const JOIN_TRACKS = [
+  {
+    id: "Partnership",
+    title: "Partnership with Us",
+    subtitle: "Corporate, Public & Private Partners",
+    icon: Handshake,
+    quote: "DPF’s Corporate, Public and Private Partners are key components of its success.",
+    desc: "In addition to critical financial support, many of our partners provide market and employment opportunities for our Associates, Research Fellows, and Program participants, as well as world-class business and industry expertise and advice that we leverage to help create a thriving private sector where we work.",
+  },
+  {
+    id: "Associates (Volunteer)",
+    title: "Associates (Volunteers)",
+    subtitle: "Regular & Need-Based Human Assets",
+    icon: Users,
+    desc: "Dev Prabha Foundation incentivizes, honours, and promulgates special services offered by our Associates—also known as Volunteers—on a regular or time-to-time basis in special hours of need. We consider them our regular human assets and complement their efforts and services in achieving our core objectives.",
+  },
+  {
+    id: "DP Research Fellow",
+    title: "DP Research Fellow",
+    subtitle: "Healthcare, Education, Agri & Social Research",
+    icon: Microscope,
+    desc: "We at DPF encourage, promote, and partner in research programs by Governments, Corporate & Social Organizations, International Institutions, and others in the fields of Healthcare, Education & Research, Entrepreneurship, Agriculture & Horticulture, Social & Communities, and more.",
+  },
+  {
+    id: "Careers",
+    title: "Careers at DPF",
+    subtitle: "Shape Your Purpose-Driven Career",
+    icon: Briefcase,
+    desc: "Dev Prabha Foundation provides opportunities and supports young, bright, and inspirational people in career advancement and shaping—combining grassroots impact with professional growth.",
+  },
+  {
+    id: "Project Proposal",
+    title: "Project Proposals",
+    subtitle: "Corporate, Govt, PSU & Global Collaborations",
+    icon: FileSpreadsheet,
+    desc: "We request Corporates, Governments, PSUs, and International Institutions to partner with us in their project proposals, studies, and executions. This opportunity helps us grow together in learning, earning, execution, and partnering.",
+  },
+];
 
 export default function JoinPage() {
   const [volunteerForm, setVolunteerForm] = useState({
+    track: "Associates (Volunteer)",
     name: "",
     email: "",
     phone: "",
@@ -61,7 +101,8 @@ export default function JoinPage() {
       // 2. Open WhatsApp if requested
       if (sendViaWhatsApp) {
         const waText =
-          `*New Volunteer Application - Dev Prabha Foundation*\n\n` +
+          `*New Join Us Application (${formDataToSave.track}) - Dev Prabha Foundation*\n\n` +
+          `🎯 *Track:* ${formDataToSave.track}\n` +
           `👤 *Name:* ${formDataToSave.name}\n` +
           `📞 *Phone:* ${formDataToSave.phone}\n` +
           `📧 *Email:* ${formDataToSave.email}\n` +
@@ -84,6 +125,7 @@ export default function JoinPage() {
       }
 
       setVolunteerForm({
+        track: "Associates (Volunteer)",
         name: "",
         email: "",
         phone: "",
@@ -115,12 +157,70 @@ export default function JoinPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+            Healthcare • Education • Livelihood • Partnership
+          </span>
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
-            Join Us as a Volunteer
+            Join Us &amp; Partner with DPF
           </h1>
-          <p className="text-stone-600 text-sm md:text-base leading-relaxed">
-            Contribute your time, healthcare expertise, teaching skills, or organizing capacity to our village welfare missions.
+          <p className="text-stone-700 text-sm md:text-base font-semibold italic">
+            &ldquo;Join DPF in our drive to &lsquo;Empower people to transform their lives through HELP&rsquo;&rdquo;
           </p>
+          <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
+            Collaborate with us as a Partner, Associate (Volunteer), DP Research Fellow, Career Applicant, or Project Proposal Collaborator.
+          </p>
+        </div>
+
+        {/* 5 Engagement Tracks from DPF Charter */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+          {JOIN_TRACKS.map((track) => {
+            const Icon = track.icon;
+            const isSelected = volunteerForm.track === track.id;
+            return (
+              <div
+                key={track.id}
+                onClick={() => setVolunteerForm({ ...volunteerForm, track: track.id })}
+                className={`cursor-pointer rounded-3xl p-6 border transition-all flex flex-col justify-between space-y-4 ${
+                  isSelected
+                    ? "bg-white border-[#1b4332] ring-2 ring-[#1b4332]/15 shadow-soft"
+                    : "bg-white border-[#e7e5e4] hover:border-stone-300 shadow-soft"
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-2xl bg-[#1b4332]/10 text-[#1b4332] flex items-center justify-center">
+                      <Icon size={20} />
+                    </div>
+                    <span
+                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
+                        isSelected
+                          ? "bg-[#1b4332] text-white"
+                          : "bg-[#f5f2eb] text-stone-600"
+                      }`}
+                    >
+                      {isSelected ? "Selected" : "Select Track"}
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="font-display font-bold text-lg text-[#1b4332]">
+                      {track.title}
+                    </h2>
+                    <span className="text-[11px] font-mono text-[#b45309] font-semibold">
+                      {track.subtitle}
+                    </span>
+                  </div>
+                  {track.quote && (
+                    <p className="text-xs italic font-semibold text-stone-700 bg-[#faf8f5] border-l-2 border-[#b45309] pl-3 py-1.5 rounded-r-lg">
+                      &ldquo;{track.quote}&rdquo;
+                    </p>
+                  )}
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    {track.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
@@ -188,6 +288,25 @@ export default function JoinPage() {
               onSubmit={handleVolunteerSubmit}
               className="space-y-4 text-xs font-semibold"
             >
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-stone-500 font-extrabold mb-1">
+                  Engagement Track *
+                </label>
+                <select
+                  value={volunteerForm.track}
+                  onChange={(e) =>
+                    setVolunteerForm({ ...volunteerForm, track: e.target.value })
+                  }
+                  className="w-full px-4 py-3 bg-[#faf8f5] border border-[#e7e5e4] rounded-2xl focus:outline-none focus:ring-1 focus:ring-[#b45309] text-stone-800"
+                >
+                  {JOIN_TRACKS.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-stone-500 font-extrabold mb-1">
                   Full Name *

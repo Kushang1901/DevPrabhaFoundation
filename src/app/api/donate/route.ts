@@ -23,6 +23,12 @@ export async function POST(req: Request) {
     const pan = sanitizeText(body?.pan, 20);
     const address = sanitizeText(body?.address, 250);
     const utrNumber = sanitizeText(body?.utrNumber, 80);
+    const frequency = sanitizeText(body?.frequency, 30) || "One Time";
+    const currency = sanitizeText(body?.currency, 10) || "INR";
+    const usdAmount = body?.usdAmount ? Number(body.usdAmount) : undefined;
+    const dedicateTo = sanitizeText(body?.dedicateTo, 120);
+    const isAnonymous = Boolean(body?.isAnonymous);
+    const receiveUpdates = Boolean(body?.receiveUpdates);
 
     if (!Number.isFinite(amount) || amount < 1 || amount > 10_000_000 || !name || !isValidEmail(email) || !phone) {
       return NextResponse.json(
@@ -71,6 +77,12 @@ export async function POST(req: Request) {
       utrNumber: utrNumber || verifiedId,
       pan: pan || "Not provided",
       address: address || "Not provided",
+      frequency,
+      currency,
+      ...(usdAmount ? { usdAmount } : {}),
+      ...(dedicateTo ? { dedicateTo } : {}),
+      isAnonymous,
+      receiveUpdates,
       receiptNo,
       createdAt: new Date(),
     });
@@ -144,9 +156,13 @@ export async function POST(req: Request) {
       message: "Direct account contribution registered successfully.",
       receiptId: receiptNo,
       amount,
-      donorName: name,
+      donorName: isAnonymous ? "Anonymous Well-Wisher" : name,
       date: today,
       utrNumber: verifiedId,
+      frequency,
+      currency,
+      dedicateTo: dedicateTo || "",
+      isAnonymous,
       taxExemption: "Section 80G(5)(vi) Approved",
     });
   } catch (error: any) {

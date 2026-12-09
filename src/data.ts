@@ -486,7 +486,7 @@ export const TRUST_DETAILS: TrustLegalDetails = {
 };
 
 export const BANK_DETAILS: BankDetails = {
-  accountName: "DEV PRABHA FOUNDATION",
+  accountName: "DEVPRABHA FOUNDATION",
   accountNumber: "Available upon verified request",
   ifscCode: "Available upon verified request",
   bankName: "Punjab National Bank",

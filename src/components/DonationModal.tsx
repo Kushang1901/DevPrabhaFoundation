@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   X,
   Heart,
@@ -37,16 +37,25 @@ export default function DonationModal({
   embedMode = false,
 }: DonationModalProps) {
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     phone: "",
     pan: "",
     address: "",
   });
 
-  const [amount, setAmount] = useState<number>(1000);
+  const [currency, setCurrency] = useState<"INR" | "USD">("INR");
+  const [frequency, setFrequency] = useState<"One Time" | "Monthly" | "Yearly">("One Time");
+  const [dedicateChecked, setDedicateChecked] = useState(false);
+  const [dedicateTo, setDedicateTo] = useState("");
+  const [isAnonymous, setIsAnonymous] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState(true);
+
+  const [amount, setAmount] = useState<number>(1100);
   const [customAmount, setCustomAmount] = useState<string>("");
   const [step, setStep] = useState<"details" | "payment" | "success">("details");
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [utrNumber, setUtrNumber] = useState<string>("");
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,6 +64,11 @@ export default function DonationModal({
     receiptId: string;
     date: string;
     amount: number;
+    currency: "INR" | "USD";
+    usdAmount?: number;
+    frequency: string;
+    dedicateTo?: string;
+    isAnonymous: boolean;
     name: string;
     email: string;
     phone: string;
@@ -63,6 +77,18 @@ export default function DonationModal({
     utrNumber: string;
     paymentMode: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (!showSuccessPopup) return;
+    const timer = setTimeout(() => {
+      setShowSuccessPopup(false);
+    }, 2800);
+    return () => clearTimeout(timer);
+  }, [showSuccessPopup]);
+
+  const USD_TO_INR = 85;
+  const inrAmount = currency === "USD" ? Math.round(amount * USD_TO_INR) : amount;
+  const fullName = `${formData.firstName} ${formData.lastName}`.trim();
 
   if (!isOpen && !embedMode) return null;
 
@@ -96,12 +122,14 @@ export default function DonationModal({
   };
 
   const validateDetails = () => {
-    if (!formData.name.trim()) return "Please enter your full name.";
+    if (!formData.firstName.trim()) return "Please enter your first name.";
+    if (!formData.lastName.trim()) return "Please enter your last name.";
     if (!formData.email.trim() || !formData.email.includes("@"))
       return "Please enter a valid email address.";
     if (!formData.phone.trim() || formData.phone.length < 10)
       return "Please enter a valid 10-digit mobile number.";
-    if (amount <= 0) return "Please select or enter a donation amount greater than ₹0.";
+    if (amount <= 0)
+      return `Please select or enter a donation amount greater than ${currency === "USD" ? "$0" : "₹0"}.`;
     return "";
   };
 
@@ -147,8 +175,8 @@ export default function DonationModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount,
-          name: formData.name,
+          amount: inrAmount,
+          name: fullName,
           email: formData.email,
           phone: formData.phone,
           pan: formData.pan || "Not Provided",
@@ -156,6 +184,12 @@ export default function DonationModal({
           paymentMethod: "UPI / QR Code",
           utrNumber: finalUtr,
           paymentId: finalUtr,
+          frequency,
+          currency,
+          ...(currency === "USD" ? { usdAmount: amount } : {}),
+          ...(dedicateChecked && dedicateTo.trim() ? { dedicateTo: dedicateTo.trim() } : {}),
+          isAnonymous,
+          receiveUpdates,
         }),
       });
 
@@ -169,8 +203,13 @@ export default function DonationModal({
       setReceipt({
         receiptId: data.receiptId || receiptId,
         date: submissionDate,
-        amount,
-        name: formData.name,
+        amount: inrAmount,
+        currency,
+        ...(currency === "USD" ? { usdAmount: amount } : {}),
+        frequency,
+        ...(dedicateChecked && dedicateTo.trim() ? { dedicateTo: dedicateTo.trim() } : {}),
+        isAnonymous,
+        name: isAnonymous ? "Anonymous Well-Wisher" : fullName,
         email: formData.email,
         phone: formData.phone,
         pan: formData.pan || "N/A",
@@ -180,6 +219,7 @@ export default function DonationModal({
       });
 
       setStep("success");
+      setShowSuccessPopup(true);
       triggerConfetti();
     } catch (err: any) {
       console.error("Donation submission error:", err);
@@ -321,11 +361,11 @@ export default function DonationModal({
   };
 
   // Live Dynamic Server-Generated QR Code (Zero Bank Account Details Exposed to Client Browser)
-  const qrCodeUrl = `/api/qr?amount=${amount}&name=${encodeURIComponent(
-    formData.name || "Well-wisher"
+  const qrCodeUrl = `/api/qr?amount=${inrAmount}&name=${encodeURIComponent(
+    fullName || "Well-wisher"
   )}`;
-  const upiIntentUri = `/api/pay?amount=${amount}&name=${encodeURIComponent(
-    formData.name || "Well-wisher"
+  const upiIntentUri = `/api/pay?amount=${inrAmount}&name=${encodeURIComponent(
+    fullName || "Well-wisher"
   )}`;
 
   const content = (
@@ -408,23 +448,84 @@ export default function DonationModal({
       {/* Step 1: Donor & Amount Details */}
       {step === "details" && (
         <div className="p-6 md:p-8 space-y-6">
+          {/* Quote Banner */}
+          <div className="bg-[#faf8f5] border-l-4 border-[#b45309] rounded-r-2xl px-4 py-3 text-xs sm:text-sm italic font-medium text-stone-700">
+            &ldquo;Those who wants to serve the God, must serve the Humanity first&rdquo;
+          </div>
+
+          {/* Currency & Frequency Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Select Currency
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {(["INR", "USD"] as const).map((cur) => (
+                  <button
+                    key={cur}
+                    type="button"
+                    onClick={() => {
+                      setCurrency(cur);
+                      setCustomAmount("");
+                      setAmount(cur === "INR" ? 1100 : 50);
+                    }}
+                    className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
+                      currency === cur
+                        ? "bg-[#1b4332] text-white border-[#1b4332] shadow-soft"
+                        : "bg-[#faf8f5] text-stone-700 border-[#e7e5e4] hover:bg-[#f5f2eb]"
+                    }`}
+                  >
+                    {cur === "INR" ? "₹ INR (Indian)" : "$ USD (USA)"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Donation Frequency
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {(["One Time", "Monthly", "Yearly"] as const).map((freq) => (
+                  <button
+                    key={freq}
+                    type="button"
+                    onClick={() => setFrequency(freq)}
+                    className={`py-2.5 px-2 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
+                      frequency === freq
+                        ? "bg-[#fef3c7] text-[#b45309] border-[#b45309] shadow-soft"
+                        : "bg-[#faf8f5] text-stone-700 border-[#e7e5e4] hover:bg-[#f5f2eb]"
+                    }`}
+                  >
+                    {freq}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Amount Presets */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              Select Donation Amount (INR)
+              Select Donation Amount ({currency === "INR" ? "Rs. Indian" : "$ USA"})
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {[500, 1000, 2500, 5000].map((preset) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {(currency === "INR"
+                ? [1100, 5000, 11000, 25000, 51000, 101000]
+                : [50, 100, 250, 500, 1000, 5000, 10000]
+              ).map((preset) => (
                 <button
                   key={preset}
                   type="button"
                   onClick={() => handlePresetSelect(preset)}
-                  className={`py-3 px-3 rounded-2xl font-bold text-center border transition-all ${amount === preset && !customAmount
+                  className={`py-3 px-3 rounded-2xl font-bold text-center border transition-all cursor-pointer ${amount === preset && !customAmount
                       ? "bg-[#fef3c7] border-[#b45309] text-[#b45309] shadow-soft scale-[1.02]"
                       : "bg-[#faf8f5] border-[#e7e5e4] text-stone-700 hover:bg-[#f5f2eb] hover:border-stone-300"
                     }`}
                 >
-                  ₹{preset.toLocaleString("en-IN")}
+                  {currency === "INR"
+                    ? `₹${preset.toLocaleString("en-IN")}`
+                    : `$${preset.toLocaleString("en-US")}`}
                 </button>
               ))}
             </div>
@@ -432,13 +533,17 @@ export default function DonationModal({
             {/* Custom Amount */}
             <div className="mt-3 relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-stone-400 text-base">
-                ₹
+                {currency === "INR" ? "₹" : "$"}
               </span>
               <input
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                placeholder="Or enter custom amount (e.g. 10000)"
+                placeholder={
+                  currency === "INR"
+                    ? "Your Donation Amount in Rs. (e.g. 21000)"
+                    : "Your Donation Amount in $ (e.g. 150)"
+                }
                 value={customAmount}
                 onChange={(e) => handleCustomChange(e.target.value)}
                 className={`w-full pl-9 pr-10 py-3 bg-[#faf8f5] border rounded-2xl text-sm font-semibold focus:outline-none transition-all text-stone-800 ${customAmount && amount > 0
@@ -457,6 +562,33 @@ export default function DonationModal({
                 </button>
               )}
             </div>
+            {currency === "USD" && amount > 0 && (
+              <p className="text-[11px] text-stone-500 mt-1.5 font-medium">
+                Approx. UPI transfer value: <strong className="text-[#1b4332]">₹{inrAmount.toLocaleString("en-IN")}</strong> (at 1 USD ≈ ₹{USD_TO_INR})
+              </p>
+            )}
+          </div>
+
+          {/* Dedication Option */}
+          <div className="bg-[#faf8f5] border border-[#e7e5e4] rounded-2xl p-4 space-y-3">
+            <label className="flex items-center space-x-2.5 cursor-pointer text-xs font-semibold text-stone-700">
+              <input
+                type="checkbox"
+                checked={dedicateChecked}
+                onChange={(e) => setDedicateChecked(e.target.checked)}
+                className="w-4 h-4 rounded border-stone-300 text-[#b45309] focus:ring-[#b45309]"
+              />
+              <span>Dedicate my donation in honour or in memory of someone</span>
+            </label>
+            {dedicateChecked && (
+              <input
+                type="text"
+                placeholder="Enter name of person being honoured / remembered"
+                value={dedicateTo}
+                onChange={(e) => setDedicateTo(e.target.value)}
+                className="w-full px-4 py-2.5 bg-white border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-[#b45309]"
+              />
+            )}
           </div>
 
           {/* Donor Fields */}
@@ -465,14 +597,14 @@ export default function DonationModal({
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
                   <User size={13} className="text-slate-400" />
-                  <span>Full Name *</span>
+                  <span>First Name *</span>
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Ramesh Kumar"
-                  value={formData.name}
+                  placeholder="e.g. Ramesh"
+                  value={formData.firstName}
                   onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
+                    setFormData({ ...formData, firstName: e.target.value })
                   }
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
@@ -480,8 +612,26 @@ export default function DonationModal({
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
+                  <User size={13} className="text-slate-400" />
+                  <span>Last Name *</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Kumar"
+                  value={formData.lastName}
+                  onChange={(e) =>
+                    setFormData({ ...formData, lastName: e.target.value })
+                  }
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
                   <Mail size={13} className="text-slate-400" />
-                  <span>Email ID (for e-Receipt) *</span>
+                  <span>Email (Receipt emailed here) *</span>
                 </label>
                 <input
                   type="email"
@@ -493,13 +643,11 @@ export default function DonationModal({
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
               </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
                   <Phone size={13} className="text-slate-400" />
-                  <span>Mobile Number *</span>
+                  <span>Phone / Mobile *</span>
                 </label>
                 <input
                   type="tel"
@@ -515,7 +663,25 @@ export default function DonationModal({
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
               </div>
+            </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
+                  <FileText size={13} className="text-slate-400" />
+                  <span>PAN Number (for 80G, Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. ABCDE1234F"
+                  maxLength={10}
+                  value={formData.pan}
+                  onChange={(e) =>
+                    setFormData({ ...formData, pan: e.target.value.toUpperCase() })
+                  }
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 font-mono uppercase focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                />
+              </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center space-x-1">
@@ -532,6 +698,28 @@ export default function DonationModal({
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
               </div>
+            </div>
+
+            {/* Preference Checkboxes */}
+            <div className="space-y-2 pt-1">
+              <label className="flex items-center space-x-2.5 cursor-pointer text-xs text-stone-600">
+                <input
+                  type="checkbox"
+                  checked={isAnonymous}
+                  onChange={(e) => setIsAnonymous(e.target.checked)}
+                  className="w-4 h-4 rounded border-stone-300 text-[#1b4332] focus:ring-[#1b4332]"
+                />
+                <span>Make my donation anonymous</span>
+              </label>
+              <label className="flex items-center space-x-2.5 cursor-pointer text-xs text-stone-600">
+                <input
+                  type="checkbox"
+                  checked={receiveUpdates}
+                  onChange={(e) => setReceiveUpdates(e.target.checked)}
+                  className="w-4 h-4 rounded border-stone-300 text-[#1b4332] focus:ring-[#1b4332]"
+                />
+                <span>I agree to receive other communication from Dev Prabha Foundation in future.</span>
+              </label>
             </div>
           </div>
 
@@ -559,9 +747,11 @@ export default function DonationModal({
           <button
             type="button"
             onClick={handleProceedToPayment}
-            className="w-full bg-[#b45309] hover:bg-[#92400e] text-white font-bold py-3.5 px-6 rounded-2xl shadow-soft-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01]"
+            className="w-full bg-[#b45309] hover:bg-[#92400e] text-white font-bold py-3.5 px-6 rounded-2xl shadow-soft-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] cursor-pointer"
           >
-            <span>Proceed to Transfer ₹{amount.toLocaleString("en-IN")}</span>
+            <span>
+              Proceed to Pay {currency === "USD" ? `$${amount.toLocaleString("en-US")} (₹${inrAmount.toLocaleString("en-IN")})` : `₹${inrAmount.toLocaleString("en-IN")}`}
+            </span>
             <ArrowRight size={16} />
           </button>
         </div>
@@ -574,19 +764,29 @@ export default function DonationModal({
           <div className="bg-[#faf8f5] border border-[#e7e5e4] rounded-2xl p-4 flex items-center justify-between">
             <div>
               <span className="text-xs text-stone-500 font-medium block">
-                Contribution for:
+                {frequency} Contribution for:
               </span>
               <strong className="text-stone-800 text-sm font-bold">
-                {formData.name} ({formData.phone})
+                {isAnonymous ? "Anonymous Well-Wisher" : fullName} ({formData.phone})
               </strong>
+              {dedicateChecked && dedicateTo.trim() && (
+                <span className="block text-[11px] text-[#b45309] font-semibold mt-0.5">
+                  In honour/memory of: {dedicateTo.trim()}
+                </span>
+              )}
             </div>
             <div className="text-right">
               <span className="text-xs text-stone-500 font-medium block">
                 Amount to Transfer:
               </span>
               <span className="text-2xl font-display font-extrabold text-[#1b4332]">
-                ₹{amount.toLocaleString("en-IN")}
+                ₹{inrAmount.toLocaleString("en-IN")}
               </span>
+              {currency === "USD" && (
+                <span className="block text-[11px] text-stone-500 font-semibold">
+                  (${amount.toLocaleString("en-US")} USD)
+                </span>
+              )}
             </div>
           </div>
 
@@ -729,6 +929,61 @@ export default function DonationModal({
         </div>
       )}
 
+      {/* Auto-Dismissing "Donation Successful!" Pop-up Overlay */}
+      {showSuccessPopup && receipt && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-stone-950/65 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl p-7 sm:p-8 max-w-md w-full text-center shadow-2xl border border-emerald-200 space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm ring-8 ring-emerald-50">
+              <CheckCircle size={36} />
+            </div>
+            <div className="space-y-1.5">
+              <span className="inline-block text-[10px] font-mono uppercase tracking-widest font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                Payment Verified
+              </span>
+              <h3 className="font-display font-black text-2xl text-[#1b4332] tracking-tight">
+                Donation Successful!
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Thank you, <strong>{receipt.name}</strong>! Your{" "}
+                <strong>{receipt.frequency}</strong> contribution of{" "}
+                <strong className="text-[#1b4332]">
+                  ₹{receipt.amount.toLocaleString("en-IN")}
+                </strong>{" "}
+                has been recorded.
+              </p>
+            </div>
+            <div className="bg-[#faf8f5] rounded-2xl p-3 border border-[#e7e5e4] text-[11px] text-stone-600 space-y-1">
+              <div>
+                <strong>UTR / Ref:</strong>{" "}
+                <span className="font-mono text-stone-800">{receipt.utrNumber}</span>
+              </div>
+              <div>
+                <strong>Receipt No:</strong>{" "}
+                <span className="font-mono text-stone-800">{receipt.receiptId}</span>
+              </div>
+            </div>
+            <div className="space-y-2 pt-1">
+              <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-[2800ms] ease-linear w-full"
+                  style={{ animation: "pulse 1.5s infinite" }}
+                />
+              </div>
+              <p className="text-[11px] text-stone-400 font-medium">
+                Opening your official Section 80G receipt...
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowSuccessPopup(false)}
+                className="text-xs font-bold text-[#1b4332] hover:text-[#b45309] underline cursor-pointer"
+              >
+                View Receipt Now
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Step 3: Official 80G E-Receipt */}
       {step === "success" && receipt && (
         <div className="p-6 md:p-8 space-y-6">
@@ -843,6 +1098,14 @@ export default function DonationModal({
                   {amountToWords(receipt.amount)}
                 </div>
                 <div className="text-[11px] text-slate-600 pt-1">
+                  <strong>Frequency:</strong> {receipt.frequency}
+                </div>
+                {receipt.dedicateTo && (
+                  <div className="text-[11px] text-slate-600">
+                    <strong>Dedicated To:</strong> {receipt.dedicateTo}
+                  </div>
+                )}
+                <div className="text-[11px] text-slate-600">
                   <strong>Transfer Mode:</strong> {receipt.paymentMode}
                 </div>
                 <div className="text-[11px] text-slate-600">

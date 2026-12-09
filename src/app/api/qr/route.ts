@@ -8,7 +8,7 @@ export async function GET(req: Request) {
     const amount = Number.isFinite(parsedAmount) && parsedAmount >= 1 && parsedAmount <= 10_000_000 ? String(parsedAmount) : "500";
     const donorName = sanitizeText(searchParams.get("name"), 80) || "Well-wisher";
 
-    const accountName = process.env.DPF_ACCOUNT_NAME || "DEV PRABHA FOUNDATION";
+    const accountName = process.env.DPF_ACCOUNT_NAME || "DEVPRABHA FOUNDATION";
     const upiId = process.env.DPF_UPI_ID || process.env.UPI_ID || "";
 
     if (!upiId) {
@@ -28,7 +28,22 @@ export async function GET(req: Request) {
       upiUri
     )}`;
 
-    return NextResponse.redirect(qrServiceUrl, { status: 307 });
+    // Proxy QR image server-side so the raw UPI ID is never exposed in browser network redirects
+    const qrRes = await fetch(qrServiceUrl, { cache: "no-store" });
+    if (!qrRes.ok) {
+      return NextResponse.json(
+        { error: "Failed to generate QR image" },
+        { status: 502 }
+      );
+    }
+    const imageBuffer = await qrRes.arrayBuffer();
+    return new NextResponse(imageBuffer, {
+      status: 200,
+      headers: {
+        "Content-Type": qrRes.headers.get("content-type") || "image/png",
+        "Cache-Control": "no-store",
+      },
+    });
   } catch (error: any) {
     return NextResponse.json(
       { error: "QR generation error", details: error.message },
