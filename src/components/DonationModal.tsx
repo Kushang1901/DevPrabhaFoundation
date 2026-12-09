@@ -64,6 +64,8 @@ export default function DonationModal({
   const [payableAmount, setPayableAmount] = useState<number | null>(null);
   const [isCreatingSession, setIsCreatingSession] = useState(false);
   const [isRegeneratingQr, setIsRegeneratingQr] = useState(false);
+  const [confirmPhone, setConfirmPhone] = useState<string>("");
+  const [isConfirmingMobile, setIsConfirmingMobile] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
   const [receipt, setReceipt] = useState<{
@@ -283,6 +285,57 @@ export default function DonationModal({
       origin: { y: 0.6 },
       colors: ["#b45309", "#1b4332", "#166534", "#d97706"],
     });
+  };
+
+  const handleConfirmMobile = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const cleaned = confirmPhone.replace(/\D/g, "");
+    if (cleaned.length < 10) {
+      setErrorMsg("Please enter your 10-digit registered mobile number.");
+      return;
+    }
+
+    setIsConfirmingMobile(true);
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/donate/confirm-mobile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: donationId, phone: confirmPhone }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.invoice) {
+        setErrorMsg(data?.error || "Could not verify mobile number. Please check and try again.");
+        return;
+      }
+
+      setReceipt({
+        id: data.invoice.id,
+        receiptId: data.invoice.invoiceNumber,
+        date: data.invoice.date,
+        amount: data.invoice.payableAmount ?? data.invoice.amount,
+        currency: data.invoice.currency || "INR",
+        usdAmount: data.invoice.usdAmount,
+        frequency: data.invoice.frequency || "One Time",
+        dedicateTo: data.invoice.dedicateTo || "",
+        isAnonymous: Boolean(data.invoice.isAnonymous),
+        name: data.invoice.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
+        email: formData.email,
+        phone: formData.phone,
+        pan: formData.pan || "N/A",
+        address: formData.address || "N/A",
+        utrNumber: data.invoice.upiRef,
+        paymentMode: "Direct UPI Transfer",
+        downloadUrl: data.invoice.downloadUrl || `/api/invoice/${encodeURIComponent(donationId)}`,
+      });
+      setStep("success");
+      setShowSuccessPopup(true);
+      triggerConfetti();
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Network error while generating invoice.");
+    } finally {
+      setIsConfirmingMobile(false);
+    }
   };
 
   const amountToWords = (num: number): string => {
@@ -959,11 +1012,28 @@ export default function DonationModal({
                   </div>
                 </div>
 
+                <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-3 space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
+                    Quick Steps to Donate &amp; Get Invoice
+                  </span>
+                  <ol className="text-[11px] text-amber-950/90 space-y-1 list-decimal list-inside">
+                    <li>
+                      <strong>Scan the QR code</strong> (or tap a UPI app above) and pay{" "}
+                      <strong>
+                        ₹{effectivePayableAmount.toLocaleString("en-IN", { minimumFractionDigits: effectivePayableAmount % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}
+                      </strong>.
+                    </li>
+                    <li>
+                      <strong>After payment</strong>, enter your mobile number below to immediately download your 80G invoice.
+                    </li>
+                  </ol>
+                </div>
+
                 {donationId && qrTimeLeft > 0 && (
                   <div className="pt-1 flex items-center space-x-2 text-[11px] text-emerald-800 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                     <span>
-                      Waiting for payment... (Ref: DPF-{donationId.slice(-6).toUpperCase()})
+                      Session active (Ref: DPF-{donationId.slice(-6).toUpperCase()})
                     </span>
                   </div>
                 )}
@@ -971,30 +1041,51 @@ export default function DonationModal({
             </div>
           </div>
 
-          {/* Automatic Payment Verification Status */}
-          <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+          {/* Post-Payment Mobile Confirmation for Immediate Invoice */}
+          <form
+            onSubmit={handleConfirmMobile}
+            className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3"
+          >
             <div className="flex items-start space-x-2.5">
-              <RefreshCw size={16} className={`text-emerald-700 shrink-0 mt-0.5 ${qrTimeLeft > 0 ? "animate-spin" : ""}`} />
+              <CheckCircle size={16} className="text-emerald-700 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-xs font-bold text-emerald-950 block">
-                  {qrTimeLeft > 0 ? "Waiting for payment..." : "Payment Session Expired"}
+                  {qrTimeLeft > 0
+                    ? "Completed Payment? Enter Mobile Number to Download Invoice"
+                    : "Payment Session Expired"}
                 </strong>
                 <p className="text-[11px] text-emerald-900/80 leading-relaxed mt-0.5">
-                  {qrTimeLeft > 0 ? (
-                    <>
-                      Please pay the exact amount{" "}
-                      <strong>
-                        ₹{effectivePayableAmount.toLocaleString("en-IN", { minimumFractionDigits: effectivePayableAmount % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}
-                      </strong>{" "}
-                      using the QR code or UPI app above. Your official invoice and PDF download will appear here automatically as soon as your transfer is verified.
-                    </>
-                  ) : (
-                    "This 15-minute QR session has expired. Click 'Generate New QR' above to start a fresh payment session."
-                  )}
+                  {qrTimeLeft > 0
+                    ? "Enter the 10-digit mobile number you provided in donor details to generate and download your official 80G invoice PDF immediately."
+                    : "This 15-minute QR session has expired. Click 'Generate New QR' above to start a fresh payment session."}
                 </p>
               </div>
             </div>
-          </div>
+
+            {qrTimeLeft > 0 && (
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={15}
+                  placeholder="Enter your 10-digit mobile number"
+                  value={confirmPhone}
+                  onChange={(e) => setConfirmPhone(e.target.value)}
+                  className="flex-1 px-4 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs font-mono tracking-wider text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                />
+                <button
+                  type="submit"
+                  disabled={isConfirmingMobile}
+                  className="bg-[#1b4332] hover:bg-[#143527] disabled:opacity-70 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-soft transition-all flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer"
+                >
+                  <Download size={14} className="text-emerald-300" />
+                  <span>
+                    {isConfirmingMobile ? "Generating Invoice..." : "Get Invoice PDF"}
+                  </span>
+                </button>
+              </div>
+            )}
+          </form>
 
           {errorMsg && (
             <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center space-x-2 text-rose-700 text-xs font-semibold">
@@ -1263,6 +1354,7 @@ export default function DonationModal({
                 setStep("details");
                 setDonationId("");
                 setPayableAmount(null);
+                setConfirmPhone("");
               }}
               className="sm:w-auto px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors"
             >
