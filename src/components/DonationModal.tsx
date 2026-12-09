@@ -105,8 +105,10 @@ export default function DonationModal({
     return () => clearInterval(interval);
   }, [step, isRegeneratingQr, qrTimeLeft]);
 
+  const isQrActive = step === "payment" && Boolean(refCode) && qrTimeLeft > 0;
+
   useEffect(() => {
-    if (step !== "payment" || !refCode || qrTimeLeft <= 0) return;
+    if (!isQrActive) return;
 
     let cancelled = false;
     const poll = async () => {
@@ -143,12 +145,13 @@ export default function DonationModal({
       }
     };
 
+    poll();
     const interval = setInterval(poll, 3000);
     return () => {
       cancelled = true;
       clearInterval(interval);
     };
-  }, [step, refCode, qrTimeLeft, formData.email, formData.phone, formData.pan, formData.address, fullName, isAnonymous]);
+  }, [isQrActive, refCode, formData.email, formData.phone, formData.pan, formData.address, fullName, isAnonymous]);
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
