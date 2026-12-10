@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { checkRateLimit, sanitizeText, isValidEmail } from "@/lib/security";
-import { ensureDonationIndexes } from "@/lib/donationStore";
+import { ensureDonationIndexes, allocateUniquePayableAmount } from "@/lib/donationStore";
 
 const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     }
 
     await ensureDonationIndexes(db);
-    const payableAmount = amount;
+    const payableAmount = await allocateUniquePayableAmount(db, amount);
 
     const now = new Date();
     const expiresAt = new Date(now.getTime() + FIFTEEN_MINUTES_MS);

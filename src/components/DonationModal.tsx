@@ -100,6 +100,73 @@ export default function DonationModal({
     return () => clearTimeout(timer);
   }, [showSuccessPopup]);
 
+  const applyVerifiedInvoice = (invoiceData: any) => {
+    const downloadUrl =
+      invoiceData.downloadUrl || `/api/invoice/${encodeURIComponent(invoiceData.id || donationId)}`;
+    setReceipt({
+      id: invoiceData.id,
+      receiptId: invoiceData.invoiceNumber,
+      date: invoiceData.date,
+      amount: invoiceData.payableAmount ?? invoiceData.amount,
+      currency: invoiceData.currency || "INR",
+      usdAmount: invoiceData.usdAmount,
+      frequency: invoiceData.frequency || "One Time",
+      dedicateTo: invoiceData.dedicateTo || "",
+      isAnonymous: Boolean(invoiceData.isAnonymous),
+      name: invoiceData.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
+      email: formData.email,
+      phone: formData.phone,
+      pan: formData.pan || "N/A",
+      address: formData.address || "N/A",
+      utrNumber: invoiceData.upiRef,
+      paymentMode: "Direct UPI Transfer",
+      downloadUrl,
+    });
+    setStep("success");
+    setShowSuccessPopup(true);
+    triggerConfetti();
+
+    // Auto-download the generated PDF invoice
+    if (typeof window !== "undefined") {
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = `DevPrabha_Invoice_${String(invoiceData.invoiceNumber || "Receipt").replace(/[^A-Za-z0-9_-]/g, "_")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+
+  useEffect(() => {
+    if (step !== "payment" || !donationId || isRegeneratingQr || qrTimeLeft <= 0) return;
+
+    let cancelled = false;
+    const pollStatus = async () => {
+      try {
+        const res = await fetch(`/api/donate/status?id=${encodeURIComponent(donationId)}`, {
+          cache: "no-store",
+        });
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        if (cancelled) return;
+
+        if (data?.status === "paid" && data?.invoice) {
+          applyVerifiedInvoice(data.invoice);
+        } else if (data?.status === "expired") {
+          setQrTimeLeft(0);
+        }
+      } catch {
+        // Ignore transient network errors while polling
+      }
+    };
+
+    const interval = setInterval(pollStatus, 3500);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [step, donationId, isRegeneratingQr, qrTimeLeft]);
+
   useEffect(() => {
     if (step !== "payment" || isRegeneratingQr || qrTimeLeft <= 0) return;
     const interval = setInterval(() => {
@@ -255,28 +322,7 @@ export default function DonationModal({
         return;
       }
 
-      setReceipt({
-        id: data.invoice.id,
-        receiptId: data.invoice.invoiceNumber,
-        date: data.invoice.date,
-        amount: data.invoice.payableAmount ?? data.invoice.amount,
-        currency: data.invoice.currency || "INR",
-        usdAmount: data.invoice.usdAmount,
-        frequency: data.invoice.frequency || "One Time",
-        dedicateTo: data.invoice.dedicateTo || "",
-        isAnonymous: Boolean(data.invoice.isAnonymous),
-        name: data.invoice.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
-        email: formData.email,
-        phone: formData.phone,
-        pan: formData.pan || "N/A",
-        address: formData.address || "N/A",
-        utrNumber: data.invoice.upiRef,
-        paymentMode: "Direct UPI Transfer",
-        downloadUrl: data.invoice.downloadUrl || `/api/invoice/${encodeURIComponent(donationId)}`,
-      });
-      setStep("success");
-      setShowSuccessPopup(true);
-      triggerConfetti();
+      applyVerifiedInvoice(data.invoice);
     } catch (err: any) {
       setErrorMsg(err?.message || "Network error while generating invoice.");
     } finally {
@@ -979,7 +1025,7 @@ export default function DonationModal({
                   <div className="pt-1 flex items-center space-x-2 text-[11px] text-emerald-800 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                     <span>
-                      Session active (Ref: DPF-{donationId.slice(-6).toUpperCase()})
+                      Auto-verifying payment... (Ref: DPF-{donationId.slice(-6).toUpperCase()})
                     </span>
                   </div>
                 )}
