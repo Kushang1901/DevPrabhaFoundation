@@ -31,7 +31,7 @@ export default function DonateLayout({ children }: { children: React.ReactNode }
         name: "How do I get my Section 80G tax receipt?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "When you complete your UPI transfer, our system automatically verifies the bank credit alert and generates your official Section 80G invoice PDF for download. You can also confirm with your registered mobile number as a fallback.",
+          text: "Once you complete your UPI transfer, enter your registered 10-digit mobile number below the QR code to immediately generate and download your official Section 80G invoice PDF.",
         },
       },
       {

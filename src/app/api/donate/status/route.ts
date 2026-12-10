@@ -3,7 +3,6 @@ import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { sanitizeText } from "@/lib/security";
 import { getNextInvoiceNumber } from "@/lib/donationStore";
-import { tryVerifyDonationFromGmail } from "@/lib/bankAlertVerifier";
 
 export async function GET(req: Request) {
   try {
@@ -87,54 +86,10 @@ export async function GET(req: Request) {
       return NextResponse.json({ status: "expired" });
     }
 
-    let autoCheckReason: string | undefined;
-    try {
-      const checkResult = await tryVerifyDonationFromGmail(db, {
-        _id: doc._id,
-        payableAmount: doc.payableAmount,
-        amount: doc.amount,
-        createdAt: doc.createdAt,
-        status: doc.status,
-      });
-      autoCheckReason = checkResult.reason;
-      if (checkResult.verified) {
-        const refreshed = await donations.findOne({ _id: doc._id });
-        if (refreshed) {
-          const paidDate = refreshed.paidAt ? new Date(refreshed.paidAt) : new Date();
-          return NextResponse.json({
-            status: "paid",
-            invoice: {
-              id,
-              invoiceNumber: refreshed.invoiceNumber,
-              date: paidDate.toLocaleDateString("en-IN", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              }),
-              amount: refreshed.amount,
-              payableAmount: refreshed.payableAmount ?? refreshed.amount,
-              currency: refreshed.currency || "INR",
-              usdAmount: refreshed.usdAmount,
-              frequency: refreshed.frequency || "One Time",
-              dedicateTo: refreshed.dedicateTo || "",
-              isAnonymous: Boolean(refreshed.isAnonymous),
-              donorName: refreshed.isAnonymous ? "Anonymous Well-Wisher" : refreshed.name,
-              upiRef: refreshed.upiRef || `DPF-${id.slice(-8).toUpperCase()}`,
-              downloadUrl: `/api/invoice/${encodeURIComponent(id)}`,
-            },
-          });
-        }
-      }
-    } catch (verifyErr) {
-      console.error("Automatic Gmail verification error:", verifyErr);
-      autoCheckReason = "gmail_check_error";
-    }
-
     return NextResponse.json({
       status: "pending",
       payableAmount: doc.payableAmount ?? doc.amount,
       expiresAt: doc.expiresAt,
-      autoCheckReason,
     });
   } catch (error: any) {
     console.error("Donation status error:", error);

@@ -20,7 +20,7 @@ export default function DonatePage() {
     {
       question: "How do I get my Section 80G tax receipt?",
       answer:
-        "Once you scan the UPI QR code and complete the exact transfer, our system automatically verifies the bank credit alert and generates your official Section 80G invoice PDF for immediate download.",
+        "Once you scan the UPI QR code and complete the transfer, enter your registered 10-digit mobile number below the QR code to immediately generate and download your official Section 80G invoice PDF.",
     },
     {
       question: "Why direct bank / UPI transfer instead of Razorpay?",
