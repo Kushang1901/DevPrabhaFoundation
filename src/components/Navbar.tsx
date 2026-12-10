@@ -66,7 +66,7 @@ export default function Navbar() {
     { path: "/activities", label: "Activities", icon: Activity },
     { path: "/projects", label: "Projects", icon: Building2 },
     { path: "/gallery", label: "Gallery", icon: ImageIcon },
-    { path: "/join", label: "Volunteer", icon: UserPlus },
+    { path: "/join", label: "Join us", icon: UserPlus },
     { path: "/contact", label: "Contact", icon: PhoneCall },
   ];
 
@@ -105,9 +105,9 @@ export default function Navbar() {
 
       {/* Main Navbar: Comfortable Mobile Height, Sleek Desktop Height */}
       <nav
-        className={`w-full transition-all duration-300 overflow-hidden ${isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-soft py-1.5 lg:py-0.5 border-b border-[#e7e5e4]"
-            : "bg-white/95 backdrop-blur-md shadow-sm py-2 sm:py-2 lg:py-1 border-b border-[#f0eee9]"
+        className={`w-full transition-all duration-300 overflow-visible ${isScrolled
+          ? "bg-white/95 backdrop-blur-md shadow-soft py-1.5 lg:py-0.5 border-b border-[#e7e5e4]"
+          : "bg-white/95 backdrop-blur-md shadow-sm py-2 sm:py-2 lg:py-1 border-b border-[#f0eee9]"
           }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6">
@@ -120,8 +120,8 @@ export default function Navbar() {
               aria-label="DevPrabha Foundation Home"
             >
               <img
-                src="/images/triallogo-3.png"
-                alt="DevPrabha Foundation - Empowering to Transform - HELP: Healthcare, Education, Livelihood, InPartnership"
+                src="/images/logo_title.png"
+                alt="DevPrabha Foundation - Empowering to Transform - HELP: Healthcare, Education, Livelihood, inPartnership"
                 fetchPriority="high"
                 decoding="sync"
                 className="h-[62px] min-[360px]:h-[68px] min-[400px]:h-[74px] sm:h-[76px] md:h-[78px] lg:h-[88px] xl:h-[96px] -my-2 sm:-my-2.5 lg:-my-4.5 w-auto max-w-[240px] min-[360px]:max-w-[270px] min-[400px]:max-w-[300px] sm:max-w-[320px] md:max-w-[340px] lg:max-w-[360px] xl:max-w-[390px] object-contain shrink notranslate"
@@ -140,8 +140,8 @@ export default function Navbar() {
                       key={link.path}
                       href={link.path}
                       className={`px-2 xl:px-2.5 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[11.5px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${isActive
-                          ? "bg-[#1b4332] text-white shadow-soft"
-                          : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
+                        ? "bg-[#1b4332] text-white shadow-soft"
+                        : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
                         }`}
                     >
                       {link.label}
@@ -199,7 +199,7 @@ export default function Navbar() {
         <div className="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between bg-white">
           <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center notranslate" translate="no" aria-label="DevPrabha Foundation Home">
             <img
-              src="/images/triallogo-3.png"
+              src="/images/logo_title.png"
               alt="DevPrabha Foundation"
               className="h-14 sm:h-16 -my-2 w-auto max-w-[210px] sm:max-w-[240px] object-contain shrink-0 notranslate"
               translate="no"
@@ -235,8 +235,8 @@ export default function Navbar() {
                 href={link.path}
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all ${isActive
-                    ? "bg-[#1b4332] text-white shadow-soft"
-                    : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
+                  ? "bg-[#1b4332] text-white shadow-soft"
+                  : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
                   }`}
               >
                 <div className="flex items-center space-x-3">

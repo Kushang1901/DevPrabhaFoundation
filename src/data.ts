@@ -331,7 +331,7 @@ export const FOUNDERS: TeamMember[] = [
     name: "Dr. Shobh Nath Rai",
     role: "IFS (Retd.), PCCF (Karnataka)",
     image: shob,
-    bio: "A retired Indian Forest Service officer and former Principal Chief Conservator of Forests (Karnataka). He brings decades of leadership in forest conservation, environmental sustainability, and rural community development.",
+    bio: "A retired Indian Foreign Service (IFS) officer with distinguished diplomatic and administrative experience. He brings decades of leadership in public service, strategic partnerships, and community development.",
     socials: {
       linkedin: "https://linkedin.com",
       facebook: "https://www.facebook.com/devprabhafoundation/",

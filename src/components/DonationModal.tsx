@@ -54,7 +54,7 @@ export default function DonationModal({
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [receiveUpdates, setReceiveUpdates] = useState(true);
 
-  const [amount, setAmount] = useState<number>(1100);
+  const [amount, setAmount] = useState<number>(1001);
   const [customAmount, setCustomAmount] = useState<string>("");
   const [step, setStep] = useState<"details" | "payment" | "success">("details");
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
@@ -563,7 +563,7 @@ export default function DonationModal({
                     onClick={() => {
                       setCurrency(cur);
                       setCustomAmount("");
-                      setAmount(cur === "INR" ? 1100 : 50);
+                      setAmount(cur === "INR" ? 1001 : 50);
                     }}
                     className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
                       currency === cur
@@ -607,7 +607,7 @@ export default function DonationModal({
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {(currency === "INR"
-                ? [1100, 5000, 11000, 25000, 51000, 101000]
+                ? [101, 151, 501, 551, 1001, 2501, 5000, 11000, 25000]
                 : [50, 100, 250, 500, 1000, 5000, 10000]
               ).map((preset) => (
                 <button
@@ -1181,7 +1181,7 @@ export default function DonationModal({
               <div>
                 <div className="mb-2">
                   <img
-                    src="/images/triallogo-3.png"
+                    src="/images/logo_title.png"
                     alt="Dev Prabha Foundation"
                     className="h-12 sm:h-14 w-auto object-contain"
                   />

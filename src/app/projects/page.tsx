@@ -8,6 +8,14 @@ export const metadata = {
   description:
     "Explore our flagship initiatives: DevPrabha Memorial 200-Bed Multispecialty Hospital in Sugauli, DevPrabha Education & Skilling Center (Anil Educational Center), DevPrabha Agri-Entrepreneur Center, and Sanjeevani Free Medical Camps.",
   alternates: { canonical: "/projects" },
+  keywords: [
+    "200 bed hospital Sugauli",
+    "DevPrabha Memorial Hospital",
+    "Anil Educational Center",
+    "rural education center Bihar",
+    "healthcare projects India",
+    "agri entrepreneur center",
+  ],
   openGraph: {
     title: "Social Projects & 200-Bed Hospital | Dev Prabha Foundation",
     description:

@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
       images: [
-        `${BASE_URL}/images/triallogo-3.png`,
+        `${BASE_URL}/images/logo_title.png`,
         `${BASE_URL}/images/Aboutus.jpeg`,
         `${BASE_URL}/images/slider1.jpg`,
         `${BASE_URL}/images/medicalcamp.jpg`,
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.95,
-      images: [`${BASE_URL}/images/triallogo-3.png`],
+      images: [`${BASE_URL}/images/logo_title.png`],
     },
     {
       url: `${BASE_URL}/projects`,

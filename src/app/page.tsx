@@ -329,7 +329,7 @@ export default function HomePage() {
                         {slide.description}
                       </p>
 
-                      {/* 4 Core Pillars: H.E.L.P. (Healthcare, Education, Livelihood in Partnership) */}
+                      {/* 4 Core Pillars: H.E.L.P. (Healthcare, Education, Livelihood, inPartnership) */}
                       <div
                         className={`flex items-center space-x-2.5 sm:space-x-3.5 xl:space-x-5 pt-2 pb-1 transition-all duration-700 delay-350 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                           }`}
@@ -375,8 +375,8 @@ export default function HomePage() {
                           <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#7e22ce] text-white flex items-center justify-center shadow-lg shadow-purple-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <Handshake size={20} className="text-white" />
                           </div>
-                          <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] uppercase tracking-wider text-white drop-shadow">
-                            Partnership
+                          <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] tracking-wider text-white drop-shadow">
+                            inPartnership
                           </span>
                         </div>
                       </div>
@@ -479,8 +479,8 @@ export default function HomePage() {
                         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#7e22ce] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <Handshake size={14} className="text-white" />
                         </div>
-                        <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-white">
-                          Partnership
+                        <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] tracking-wider text-white">
+                          inPartnership
                         </span>
                       </div>
                     </div>

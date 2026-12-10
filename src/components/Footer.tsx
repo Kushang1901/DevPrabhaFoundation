@@ -43,7 +43,7 @@ export default function Footer() {
             <Link href="/" className="inline-block group notranslate" translate="no" aria-label="DevPrabha Foundation">
               <div className="rounded-xl overflow-hidden border border-white/20 shadow-sm bg-white p-2 sm:p-2.5 inline-flex items-center transition-transform group-hover:scale-105 notranslate" translate="no">
                 <img
-                  src="/images/triallogo-3.png"
+                  src="/images/logo_title.png"
                   alt="DevPrabha Foundation"
                   className="h-16 sm:h-20 -my-2 w-auto max-w-[240px] sm:max-w-[270px] object-contain shrink-0 notranslate"
                   translate="no"

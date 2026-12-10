@@ -7,7 +7,7 @@ import confetti from "canvas-confetti";
 const JOIN_TRACKS = [
   {
     id: "Partnership",
-    title: "Partnership with Us",
+    title: "inPartnership with Us",
     subtitle: "Corporate, Public & Private Partners",
     icon: Handshake,
     quote: "DPF’s Corporate, Public and Private Partners are key components of its success.",
@@ -158,7 +158,7 @@ export default function JoinPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-            Healthcare • Education • Livelihood • Partnership
+            Healthcare • Education • Livelihood • inPartnership
           </span>
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
             Join Us &amp; Partner with DPF

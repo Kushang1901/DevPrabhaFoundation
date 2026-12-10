@@ -5,6 +5,14 @@ export const metadata: Metadata = {
   description:
     "Support Dev Prabha Foundation with 0% gateway fees via direct bank or UPI transfer. Instant official Section 80G(5) tax exemption e-receipt generation.",
   alternates: { canonical: "/donate" },
+  keywords: [
+    "donate to foundation",
+    "donate for healthcare",
+    "donate for education",
+    "80G tax exempt donation",
+    "UPI charity donation India",
+    "Dev Prabha Foundation donate",
+  ],
   openGraph: {
     title: "Donate Direct (80G Tax Exempt) | Dev Prabha Foundation",
     description:

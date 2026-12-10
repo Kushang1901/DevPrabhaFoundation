@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   description:
     "Join Dev Prabha Foundation as a volunteer, doctor, educator, or community coordinator in Bihar and across India.",
   alternates: { canonical: "/join" },
+  keywords: [
+    "volunteer NGO India",
+    "healthcare volunteer Bihar",
+    "education volunteer",
+    "inPartnership CSR India",
+    "join Dev Prabha Foundation",
+  ],
   openGraph: {
     title: "Volunteer & Join Our Mission | Dev Prabha Foundation",
     description:

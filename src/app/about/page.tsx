@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Learn about Dev Prabha Foundation (Reg: 2034/2017, 12A & 80G Certified), our founding history, trustees, and our mission of Healthcare, Education, and Livelihood in Sugauli, Bihar.",
   alternates: { canonical: "/about" },
+  keywords: [
+    "Dev Prabha Foundation about",
+    "charitable foundation Bihar",
+    "healthcare foundation",
+    "education foundation",
+    "trustees Dev Prabha Foundation",
+    "80G 12A registered trust",
+  ],
   openGraph: {
     title: "About Us & Biographies | Dev Prabha Foundation",
     description:

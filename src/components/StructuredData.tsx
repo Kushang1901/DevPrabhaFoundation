@@ -19,10 +19,10 @@ export default function StructuredData() {
     },
     image: [
       `${BASE_URL}/images/Aboutus.jpeg`,
-      `${BASE_URL}/images/triallogo-3.png`,
+      `${BASE_URL}/images/logo_title.png`,
     ],
     description:
-      "Dev Prabha Foundation is a registered Public Charitable Trust (Reg: 2034/2017, 12A & 80G Certified) in Sugauli, East Champaran, Bihar advancing Healthcare, Education, Livelihood, and Partnership (HELP), including a 200-bed Multispecialty Hospital.",
+      "Dev Prabha Foundation is a registered Public Charitable Trust (Reg: 2034/2017, 12A & 80G Certified) in Sugauli, East Champaran, Bihar advancing Healthcare, Education, Livelihood, and inPartnership (HELP), including a 200-bed Multispecialty Hospital.",
     foundingDate: "2017-03-04",
     nonprofitStatus: "Nonprofit501c3Equivalent",
     taxID: TRUST_DETAILS.section80G,
@@ -60,20 +60,28 @@ export default function StructuredData() {
         "@type": "ContactPoint",
         telephone: "+91-9480259311",
         contactType: "donations",
-        email: TRUST_DETAILS.secondaryEmail,
+        email: TRUST_DETAILS.contactEmail,
         areaServed: "IN",
         availableLanguage: ["English", "Hindi"],
       },
     ],
     sameAs: ["https://www.facebook.com/devprabhafoundation/"],
     knowsAbout: [
+      "Healthcare",
       "Rural Healthcare Camps",
+      "Preventive Healthcare & Nutrition",
       "200-Bed Multispecialty Hospital Construction in Sugauli",
+      "Education",
+      "Rural Child Education & Digital Literacy",
       "Girl-Child Education & School Retention",
-      "Women Self-Help Groups (SHGs)",
+      "Livelihood & Women Self-Help Groups (SHGs)",
       "Vocational Tailoring & Skill Training",
+      "Agro-Entrepreneurship & Afforestation",
+      "Charitable Foundation & Community inPartnership",
       "Section 80G Tax-Exempt Charitable Donations",
     ],
+    keywords:
+      "Dev Prabha Foundation, foundation, healthcare, education, livelihood, inPartnership, charitable trust, NGO in Bihar, Sugauli hospital, free medical camps, child education, women empowerment, 80G donations",
     potentialAction: {
       "@type": "DonateAction",
       target: `${BASE_URL}/donate`,
@@ -113,7 +121,7 @@ export default function StructuredData() {
     url: BASE_URL,
     name: "Dev Prabha Foundation",
     description:
-      "Official website of Dev Prabha Foundation — Healthcare, Education, Livelihood in Partnership across Sugauli, East Champaran, Bihar.",
+      "Official website of Dev Prabha Foundation — Healthcare, Education, Livelihood, inPartnership across Sugauli, East Champaran, Bihar.",
     publisher: { "@id": `${BASE_URL}/#organization` },
     inLanguage: "en-IN",
     speakable: {
