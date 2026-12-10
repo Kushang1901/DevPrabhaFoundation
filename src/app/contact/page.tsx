@@ -149,19 +149,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="block text-[10px] font-mono uppercase tracking-wider text-stone-400 font-extrabold">
-                    Official Email Contacts
+                    Official Email
                   </span>
                   <a
                     href="mailto:info@dpf.org.in"
                     className="text-stone-800 hover:text-[#b45309] text-sm font-mono font-bold block transition-colors"
                   >
-                    info@dpf.org.in <span className="text-[10px] font-sans font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded ml-1">Primary</span>
-                  </a>
-                  <a
-                    href="mailto:kbt@dpf.org.in"
-                    className="text-stone-600 hover:text-[#b45309] text-xs font-mono block mt-1 transition-colors"
-                  >
-                    kbt@dpf.org.in <span className="text-[10px] font-sans font-medium text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded ml-1">Secondary</span>
+                    info@dpf.org.in
                   </a>
                 </div>
               </div>
