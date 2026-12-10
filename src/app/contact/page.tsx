@@ -111,7 +111,7 @@ export default function ContactPage() {
           {/* Contact Details */}
           <div className="space-y-6">
             <h2 className="font-display font-bold text-2xl text-[#1b4332] tracking-tight">
-              Our Office Coordinates
+              Reach Our Office
             </h2>
 
             <div className="space-y-4">
@@ -135,7 +135,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="block text-[10px] font-mono uppercase tracking-wider text-stone-400 font-extrabold">
-                    Helpline Calling
+                    Helpline
                   </span>
                   <strong className="text-stone-800 text-sm block">
                     +91 9480259311
@@ -175,7 +175,7 @@ export default function ContactPage() {
                 Submit Direct Inquiry Form
               </h3>
               <p className="text-xs text-stone-500 mt-1">
-                Messages are reviewed and replied within 24 operational hour timelines.
+                Messages are reviewed and answered within 24 business hours.
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-semibold">
                 <div>
                   <label className="block text-[11px] font-mono uppercase tracking-wider text-stone-500 font-extrabold mb-1">
-                    Enter your Email *
+                    Your Email *
                   </label>
                   <input
                     type="email"
@@ -240,7 +240,7 @@ export default function ContactPage() {
                 <textarea
                   required
                   rows={4}
-                  placeholder="Provide details about request..."
+                  placeholder="Provide details about your request..."
                   value={contactForm.message}
                   onChange={(e) =>
                     setContactForm({ ...contactForm, message: e.target.value })

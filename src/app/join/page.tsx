@@ -16,9 +16,9 @@ const JOIN_TRACKS = [
   {
     id: "Associates (Volunteer)",
     title: "Associates (Volunteers)",
-    subtitle: "Regular & Need-Based Human Assets",
+    subtitle: "Regular & Need-Based Community Volunteers",
     icon: Users,
-    desc: "Dev Prabha Foundation incentivizes, honours, and promulgates special services offered by our Associates—also known as Volunteers—on a regular or time-to-time basis in special hours of need. We consider them our regular human assets and complement their efforts and services in achieving our core objectives.",
+    desc: "Dev Prabha Foundation honours and values the dedicated service of our Associates (Volunteers) who support our initiatives regularly or during urgent community needs. Their efforts are central to achieving our mission.",
   },
   {
     id: "DP Research Fellow",
@@ -39,7 +39,7 @@ const JOIN_TRACKS = [
     title: "Project Proposals",
     subtitle: "Corporate, Govt, PSU & Global Collaborations",
     icon: FileSpreadsheet,
-    desc: "We request Corporates, Governments, PSUs, and International Institutions to partner with us in their project proposals, studies, and executions. This opportunity helps us grow together in learning, earning, execution, and partnering.",
+    desc: "We invite Corporates, Governments, PSUs, and International Institutions to collaborate with us on project proposals, research studies, and field execution for shared social impact.",
   },
 ];
 
@@ -115,7 +115,7 @@ export default function JoinPage() {
 
         setVolunteerStatus({
           success: true,
-          message: "Application saved to database & WhatsApp opened with coordinator (+91 9480259311)!",
+          message: "Application submitted! WhatsApp opened with our coordinator (+91 9480259311).",
         });
       } else {
         setVolunteerStatus({
@@ -241,15 +241,15 @@ export default function JoinPage() {
               {[
                 {
                   title: "Clinical Support Camp Coordinator",
-                  desc: "For nursing elements, doctors, and logistics directors to supervise medical testing and supplement layouts in rural wards.",
+                  desc: "For nurses, doctors, and camp coordinators to supervise health screenings and medicine distribution in rural wards.",
                 },
                 {
                   title: "Smart Study Tutoring Core",
-                  desc: "For instructors, young scholars, and engineering backgrounds to teach digital basics or language classes in evening camps.",
+                  desc: "For teachers, young scholars, and engineering graduates to teach digital basics or language classes in evening camps.",
                 },
                 {
                   title: "Afforestation & Awareness Watch",
-                  desc: "For university students and physical planners to map native tree clusters and coordinate municipal cleanup camps.",
+                  desc: "For university students and environmental volunteers to map native tree clusters and coordinate community cleanup drives.",
                 },
               ].map((item, index) => (
                 <div
@@ -280,7 +280,7 @@ export default function JoinPage() {
                 Volunteer Recruitment Application
               </h3>
               <p className="text-xs text-stone-500 mt-1">
-                Provide verified contact coordinates. Forms are audited by coordinators.
+                Please provide valid contact details. Applications are reviewed by our coordinators.
               </p>
             </div>
 
@@ -406,7 +406,7 @@ export default function JoinPage() {
 
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-stone-500 font-extrabold mb-1">
-                  Describe how you could assist DPF charter
+                  Describe how you would like to support DPF initiatives
                 </label>
                 <textarea
                   rows={4}

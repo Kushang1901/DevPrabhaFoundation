@@ -191,7 +191,7 @@ export default function ActivitiesPage() {
                 <div className="p-6 md:p-8 space-y-6">
                   <div className="space-y-4">
                     <h4 className="font-display font-bold text-sm text-[#1b4332] uppercase tracking-wider">
-                      Welfare Case Study & Chronicles
+                      Program Overview
                     </h4>
                     <p className="text-stone-600 text-sm leading-relaxed">
                       {matchedAct.fullContent || matchedAct.description}
@@ -203,7 +203,7 @@ export default function ActivitiesPage() {
                       <CheckCircle className="text-emerald-600 mt-0.5" size={16} />
                       <div>
                         <strong className="block text-emerald-800 text-xs font-mono uppercase tracking-wide">
-                          Audited Metrics
+                          Community Impact
                         </strong>
                         <p className="text-stone-600 text-xs mt-1">
                           {matchedAct.impact}

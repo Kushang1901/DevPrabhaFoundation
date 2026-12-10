@@ -23,7 +23,7 @@ export default function DonateLayout({ children }: { children: React.ReactNode }
         name: "How do I get my Section 80G tax receipt?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "When you make a direct transfer and enter your UTR/Reference number along with your PAN card, an official e-receipt is generated immediately for download. We also email a copy for your income tax filings.",
+          text: "When you complete your UPI transfer, our system automatically verifies the bank credit alert and generates your official Section 80G invoice PDF for download. You can also confirm with your registered mobile number as a fallback.",
         },
       },
       {

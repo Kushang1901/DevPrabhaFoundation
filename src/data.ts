@@ -11,7 +11,7 @@ export const VISION_MISSION = {
   vision: {
     title: "Our Vision",
     description:
-      "An inclusive, equitable, and progressive society where quality healthcare, vocational education, livelihood opportunities, and environmental safety are accessible to every individual, enabling them to lead a life of self-reliance and Dignity.",
+      "An inclusive, equitable, and progressive society where quality healthcare, vocational education, livelihood opportunities, and environmental safety are accessible to every individual, enabling them to lead a life of self-reliance and dignity.",
     icon: "Eye",
   },
   mission: {
@@ -74,7 +74,7 @@ export const WORKING_AREAS = [
     id: "healthcare",
     title: "Healthcare & Nutrition",
     description:
-      "Organizing diagnosis camps, distributing essential pediatric and geriatric supplements, and spreading hygiene awareness in backward clusters.",
+      "Organizing diagnosis camps, distributing essential pediatric and geriatric supplements, and spreading hygiene awareness in underserved rural communities.",
     icon: "Activity",
     image:
       "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=800",
@@ -147,7 +147,7 @@ export const ACTIVITIES: Activity[] = [
     image:
       "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
     fullContent:
-      "Under our flagship Shiksha Initiative, we seek to reduce dropout rates among girls and backward classes. DPF provides essential micro-grants, bicycles to bridge transportation gaps to high schools, textbooks, notebooks, and setup of evening smart-study centers equipped with custom study modules.",
+      "Under our flagship Shiksha Initiative, we seek to reduce dropout rates among girls and underserved communities. DPF provides essential micro-grants, bicycles to bridge transportation gaps to high schools, textbooks, notebooks, and setup of evening smart-study centers equipped with custom study modules.",
     impact: "Supported 200+ kids, maintaining a 98% retention rate in schools.",
   },
   {
@@ -167,14 +167,14 @@ export const ACTIVITIES: Activity[] = [
     id: "act-4",
     title: "Food Distribution & Nutrition Drives",
     description:
-      "Delivering hot wholesome lunch packets, pregnancy nutrient charts, and dry ration grocery bags to poor construction-migrants.",
+      "Delivering hot wholesome lunch packets, pregnancy nutrient charts, and dry ration grocery bags to migrant laborers and vulnerable families.",
     category: "general",
     image:
       "https://images.unsplash.com/photo-1516841273335-e39b37888115?auto=format&fit=crop&q=80&w=800",
     fullContent:
       "Our daily/weekly Annapurna Drives distribute fresh nutritious cooked meals consisting of standard pulses, grains, and greens. Additionally, we consult lactating and pregnant mothers with custom protein bars and guide sessions on hygienic infants nursing.",
     impact:
-      "Over 12,000 warm meals distributed safely during dry spells and slum migrations.",
+      "Over 12,000 warm meals distributed safely to vulnerable families and migrant communities.",
   },
   {
     id: "act-5",
@@ -239,7 +239,7 @@ export const ACTIVITIES: Activity[] = [
     fullContent:
       "High school children in villages are often unaware of vocational avenues. DPF brings counselors, engineering and medical professionals, and civil services experts to advise them on educational path opportunities, scholarships, and technical trades.",
     impact:
-      "Guided 300+ secondary school elements in shaping career selections.",
+      "Guided 300+ secondary school students in shaping their career paths.",
   },
   {
     id: "act-10",
@@ -249,7 +249,7 @@ export const ACTIVITIES: Activity[] = [
     category: "healthcare",
     image: bloodonations,
     fullContent:
-      "DPF conducts systematic blood registration camps where local volunteers safely donate blood to government-run medical collages and general diagnostics houses. Clean conditions are maintained with nutritious recovery refreshments.",
+      "DPF conducts systematic blood registration camps where local volunteers safely donate blood to government-run medical colleges and diagnostic centers. Clean conditions are maintained with nutritious recovery refreshments.",
     impact:
       "Gathered 450+ blood units directly assisting oncology and trauma center networks.",
   },
@@ -262,13 +262,13 @@ const kalyani = "/images/kalyani.png";
 export const PROJECTS: Project[] = [
   {
     id: "proj-1",
-    title: "DevPrabha Memorial Hospital,",
+    title: "DevPrabha Memorial Hospital",
     description:
-      "DevPrabha Memorial Hospital, Sugauli, an upcoming Multispecialty Healthcare Centre is being constructed with support and endowments of people. DevPrabha Memorial Hospital will be a 200 beds Multispecialty Healthcare center for the poor and underprivileged people. It is being constructed to bridge the gap between the healthcare services provided to wealthy and poor people.",
+      "DevPrabha Memorial Hospital, Sugauli, is an upcoming 200-bed multispecialty healthcare centre being built with community support and endowments to bridge the healthcare gap and provide accessible, quality treatment to underprivileged and rural families.",
     image: hospital,
-    status: "",
+    status: "upcoming",
     location: "Sugauli, East Champaran, Bihar",
-    beneficiaries: "3,500+ Tribal & Rural Students",
+    beneficiaries: "200-Bed Multispecialty Care for Rural Families",
     details:
       "DevPrabha Memorial Hospital is an upcoming 200-bed multispecialty healthcare center dedicated to providing affordable and quality medical services to poor and underprivileged communities.",
   },
@@ -320,7 +320,7 @@ export const FOUNDERS: TeamMember[] = [
     name: "Dr. B.B Thakur",
     role: "M.D, F.I.C.P, F.I.A.M.S, F.I.A.C.M, F.A.C.P, F.I.S.P.D",
     image: thakur,
-    bio: "An eminent academician and lifelong social worker who dedicated 25 years to formulating grassroots education policies, eventually establishing Dev Prabha Foundation to empower underdeveloped rural margins.",
+    bio: "A distinguished physician, medical academician, and lifelong social worker who has dedicated decades to community healthcare and rural upliftment, guiding Dev Prabha Foundation to serve underserved communities.",
     socials: {
       linkedin: "https://linkedin.com",
       twitter: "https://twitter.com",
@@ -331,7 +331,7 @@ export const FOUNDERS: TeamMember[] = [
     name: "Dr. Shobh Nath Rai",
     role: "IFS (Retd.), PCCF (Karnataka)",
     image: shob,
-    bio: "An active healthcare advocate specializing in pediatric nutrition. She pioneered remote maternal clinics across multiple territories, ensuring child vaccine adherence and clean water safety.",
+    bio: "A retired Indian Forest Service officer and former Principal Chief Conservator of Forests (Karnataka). He brings decades of leadership in forest conservation, environmental sustainability, and rural community development.",
     socials: {
       linkedin: "https://linkedin.com",
       facebook: "https://www.facebook.com/devprabhafoundation/",
@@ -341,7 +341,7 @@ export const FOUNDERS: TeamMember[] = [
     name: "Shri Birendra Kunwar",
     role: "Farmer, Social Worker",
     image: birendra,
-    bio: "An active healthcare advocate specializing in pediatric nutrition. She pioneered remote maternal clinics across multiple territories, ensuring child vaccine adherence and clean water safety.",
+    bio: "A dedicated farmer and grassroots social worker deeply rooted in rural India. He champions sustainable agriculture, farmer welfare, and community-led initiatives to strengthen village livelihoods.",
     socials: {
       linkedin: "https://linkedin.com",
       facebook: "https://www.facebook.com/devprabhafoundation/",
@@ -403,7 +403,7 @@ export const GALLERY_IMAGES = [
   {
     src: gal8,
     caption:
-      "Children from a backward block enjoying outdoor sports in our child health safety program.",
+      "Children from rural communities enjoying outdoor sports in our child health and wellness program.",
   },
   {
     src: gal9,
@@ -413,12 +413,12 @@ export const GALLERY_IMAGES = [
   {
     src: gal10,
     caption:
-      "Digital Literacy tutorial taking high-schoolers through fundamental computers and typing routines.",
+      "Community outreach and awareness session supporting local families in East Champaran.",
   },
   {
     src: gal11,
     caption:
-      "Digital Literacy tutorial taking high-schoolers through fundamental computers and typing routines.",
+      "Volunteers and youth participating in a Dev Prabha Foundation community development drive.",
   },
 ];
 

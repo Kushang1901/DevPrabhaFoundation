@@ -120,7 +120,7 @@ export default function ProjectsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-stone-600 text-sm leading-relaxed">
               <div className="space-y-4">
                 <p>
-                  Even decades after independence, millions of children in India have never been to school. Illiteracy remains a prime cause of backwardness, poverty, misery, degradation, and child labour.
+                  Even decades after independence, millions of children in India still lack access to formal schooling. Illiteracy remains a primary driver of poverty, limited opportunity, and child labour.
                 </p>
                 <p>
                   Globally, education is recognized as the key to human growth, development, and prosperity. It is not only a powerful agent of personal change—it improves health and livelihoods, contributes significantly to social stability, drives long-term economic growth, and helps achieve sustainable development goals. Early childhood education prepares children for future learning and all-round growth.
@@ -131,16 +131,16 @@ export default function ProjectsPage() {
                   Anil Educational Center — Village Learning Hubs
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Keeping this in mind, we have established an Educational &amp; Creative Learning Center for children from poor and underprivileged sections of society across villages, named <strong>Anil Educational Center</strong>.
+                  Keeping this in mind, we have established an Educational &amp; Creative Learning Center—named <strong>Anil Educational Center</strong>—for children from underprivileged rural communities.
                 </p>
                 <ul className="space-y-2 text-xs text-stone-700 pt-1">
                   <li className="flex items-start space-x-2">
                     <CheckCircle2 size={15} className="text-emerald-700 shrink-0 mt-0.5" />
-                    <span>Promotes creative and competitive educational spirit among younger children to dream for higher and professional education and skills.</span>
+                    <span>Promotes a creative and supportive learning spirit among young children, encouraging them to aspire toward higher and professional education.</span>
                   </li>
                   <li className="flex items-start space-x-2">
                     <CheckCircle2 size={15} className="text-emerald-700 shrink-0 mt-0.5" />
-                    <span>Dream project of DPF focused on bringing large numbers of students—with special emphasis on the <strong>girl child</strong>—into the formal education system for all-round development and a bright future.</span>
+                    <span>A flagship DPF initiative focused on bringing more students—with special emphasis on the <strong>girl child</strong>—into the formal education system for all-round development.</span>
                   </li>
                 </ul>
               </div>
@@ -203,10 +203,10 @@ export default function ProjectsPage() {
                     <span>Agri-Enterprise &amp; Allied Sectors</span>
                   </div>
                   <ul className="space-y-1.5 text-xs text-stone-700">
-                    <li>• Tech-Based Farming &amp; Agri Farming</li>
+                    <li>• Tech-Based &amp; Modern Farming</li>
                     <li>• Dairy &amp; Livestock Management</li>
                     <li>• Rural Entrepreneurship &amp; Food Processing</li>
-                    <li>• Agri-Micro-Retails &amp; Direct Farmer Networks</li>
+                    <li>• Agri-Micro-Retail &amp; Direct Farmer Networks</li>
                   </ul>
                 </div>
 
@@ -217,9 +217,9 @@ export default function ProjectsPage() {
                     <span>Harvesting &amp; Market Connectivity</span>
                   </div>
                   <ul className="space-y-1.5 text-xs text-stone-700">
-                    <li>• Minimize produce losses in harvesting with tech applications</li>
-                    <li>• Maximize produce residual uses to supplement farm income</li>
-                    <li>• Warehouse &amp; cold-house chain for agri &amp; horticulture produce</li>
+                    <li>• Minimize post-harvest crop losses using modern tech applications</li>
+                    <li>• Maximize crop by-product utilization to supplement farm income</li>
+                    <li>• Warehouse &amp; cold-storage chain for agri &amp; horticulture produce</li>
                     <li>• Tech-based national &amp; international market connectivity for better prices</li>
                     <li>• Integration with national and global supply chains</li>
                   </ul>
@@ -232,7 +232,7 @@ export default function ProjectsPage() {
                     <span>Afforestation &amp; Water Conservation</span>
                   </div>
                   <ul className="space-y-1.5 text-xs text-stone-700">
-                    <li>• Support afforestation programs of Corporates, Government, PSUs, national &amp; global organizations to save Mother Earth</li>
+                    <li>• Partner on afforestation drives with corporates, government bodies, PSUs, and global organizations</li>
                     <li>• Awareness drives to protect water bodies from contamination and promote groundwater recharge</li>
                     <li>• Community drinking water initiatives in partnership with institutions and governments</li>
                   </ul>

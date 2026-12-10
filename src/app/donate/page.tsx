@@ -51,7 +51,7 @@ export default function DonatePage() {
           </h1>
 
           <p className="text-sm md:text-base font-semibold italic text-[#b45309]">
-            &ldquo;Those who wants to serve the God, must serve the Humanity first&rdquo;
+            &ldquo;Those who want to serve God must serve humanity first&rdquo;
           </p>
 
           <p className="text-stone-600 text-sm md:text-base leading-relaxed">

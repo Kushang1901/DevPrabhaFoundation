@@ -38,25 +38,24 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4 text-stone-700 text-sm leading-relaxed">
             <p className="text-base font-semibold text-[#1b4332]">
-              DevPrabha Foundation ® has started its journey in 2010 with the
-              objective of “Bringing change in the lives of People” through the
-              way of individual and social development, by working in the core
-              fields of Health, Education, Livelihood and Prosperity (HELP).
+              Dev Prabha Foundation started its journey in 2010 with the
+              objective of &ldquo;Bringing change in the lives of people&rdquo;
+              through individual and social development across Healthcare,
+              Education, Livelihood, and Community Welfare.
             </p>
 
             <p>
-              Founders of the DevPrabha Foundation are of a strong opinion that
-              human beings are the Social Cells of society and country at large.
-              We believe that the development of society and the country is only
-              possible when human beings are developed and self-reliant.
+              The founders of Dev Prabha Foundation strongly believe that
+              individuals are the vital building blocks of society and the
+              nation at large. Lasting progress is only possible when people are
+              healthy, educated, and self-reliant.
             </p>
 
             <p>
-              DevPrabha Foundation aims to transform the lives of people by
-              improving their Health index, imparting Education (Academic and
-              Professional) to encourage both entrepreneurship and employment,
-              creating avenues of Livelihood available to them, and bringing
-              Prosperity in their lives.
+              Dev Prabha Foundation aims to transform lives by improving
+              community health, imparting academic and vocational education to
+              encourage both entrepreneurship and employment, creating
+              sustainable livelihood avenues, and fostering long-term prosperity.
             </p>
 
             {/* Official Legal Credentials Card */}
@@ -145,7 +144,7 @@ export default function AboutPage() {
               <p className="text-stone-600 text-xs leading-relaxed">
                 Empowering children through digitized reading materials,
                 girl-child school retention bicycles, evening study circles,
-                and technical career guidance for backward youths.
+                and technical career guidance for rural youth.
               </p>
             </div>
 
