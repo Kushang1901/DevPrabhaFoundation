@@ -19,13 +19,15 @@ import { TRUST_DETAILS } from "../data";
 export default function Footer() {
   const quickLinks = [
     { path: "/", label: "Home" },
-    { path: "/about", label: "About Us & Biographies" },
-    { path: "/activities", label: "Welfare Activities" },
-    { path: "/projects", label: "Social Projects & Hospital" },
-    { path: "/gallery", label: "Impact Photo Gallery" },
-    { path: "/join", label: "Join as Volunteer" },
-    { path: "/contact", label: "Contact Coordinates" },
-    { path: "/donate", label: "Direct Donation & 80G" },
+    { path: "/about", label: "About Us" },
+    { path: "/activities", label: "Our Activities" },
+    { path: "/projects", label: "Our Projects & Hospital" },
+    { path: "/impact", label: "Our Impact & Stories" },
+    { path: "/gallery", label: "Gallery & Media" },
+    { path: "/join", label: "Join Us" },
+    { path: "/donate", label: "Donate (80G)" },
+    { path: "/news", label: "News & Updates" },
+    { path: "/contact", label: "Contact Us" },
   ];
 
   return (

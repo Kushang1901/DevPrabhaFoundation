@@ -81,6 +81,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: galleryImgs,
     },
     {
+      url: `${BASE_URL}/impact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/news`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/contact`,
       lastModified,
       changeFrequency: "monthly",

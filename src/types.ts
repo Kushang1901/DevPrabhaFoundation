@@ -13,10 +13,66 @@ export interface Project {
   title: string;
   description: string;
   image: string;
-  status: 'ongoing' | 'completed' | 'upcoming' | '';
+  status: 'ongoing' | 'proposed' | 'completed' | 'upcoming' | '';
   location: string;
   beneficiaries: string;
   details: string;
+}
+
+export interface CoreValue {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface BeneficiaryStory {
+  id: string;
+  name: string;
+  location: string;
+  pillar: 'Healthcare' | 'Education' | 'Livelihood' | 'Community';
+  quote: string;
+  story: string;
+  image: string;
+  outcome: string;
+}
+
+export interface Achievement {
+  id: string;
+  year: string;
+  title: string;
+  description: string;
+  metric: string;
+}
+
+export interface GalleryVideo {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  duration: string;
+  category: string;
+  videoUrl?: string;
+}
+
+export interface GalleryEvent {
+  id: string;
+  title: string;
+  date: string;
+  location: string;
+  description: string;
+  image: string;
+  category: string;
+}
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  summary: string;
+  date: string;
+  type: 'news' | 'update';
+  tag: string;
+  image?: string;
 }
 
 export interface Quote {

@@ -18,6 +18,8 @@ import {
   UserPlus,
   PhoneCall,
   ChevronRight,
+  TrendingUp,
+  Newspaper,
 } from "lucide-react";
 import LanguageSelector from "@/components/LanguageSelector";
 
@@ -65,8 +67,10 @@ export default function Navbar() {
     { path: "/about", label: "About Us", icon: Users },
     { path: "/activities", label: "Activities", icon: Activity },
     { path: "/projects", label: "Projects", icon: Building2 },
+    { path: "/impact", label: "Impact", icon: TrendingUp },
     { path: "/gallery", label: "Gallery", icon: ImageIcon },
-    { path: "/join", label: "Join us", icon: UserPlus },
+    { path: "/join", label: "Join Us", icon: UserPlus },
+    { path: "/news", label: "News", icon: Newspaper },
     { path: "/contact", label: "Contact", icon: PhoneCall },
   ];
 
@@ -139,7 +143,7 @@ export default function Navbar() {
                     <Link
                       key={link.path}
                       href={link.path}
-                      className={`px-2 xl:px-2.5 py-1 xl:py-1.5 rounded-lg text-[11px] xl:text-[11.5px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${isActive
+                      className={`px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-lg text-[10.5px] xl:text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${isActive
                         ? "bg-[#1b4332] text-white shadow-soft"
                         : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
                         }`}

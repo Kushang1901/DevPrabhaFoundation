@@ -1,51 +1,66 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, CheckCircle, AlertCircle, MessageCircle, Handshake, Users, Microscope, Briefcase, FileSpreadsheet } from "lucide-react";
+import Link from "next/link";
+import { Sparkles, CheckCircle, AlertCircle, MessageCircle, Handshake, Users, Microscope, Briefcase, FileSpreadsheet, GraduationCap, HeartHandshake } from "lucide-react";
 import confetti from "canvas-confetti";
 
 const JOIN_TRACKS = [
   {
     id: "Partnership",
-    title: "inPartnership with Us",
+    title: "Partnership",
     subtitle: "Corporate, Public & Private Partners",
     icon: Handshake,
     quote: "DPF’s Corporate, Public and Private Partners are key components of its success.",
-    desc: "In addition to critical financial support, many of our partners provide market and employment opportunities for our Associates, Research Fellows, and Program participants, as well as world-class business and industry expertise and advice that we leverage to help create a thriving private sector where we work.",
+    desc: "Collaborate with us through CSR funding, institutional alliances, and program sponsorships to scale Healthcare, Education, and Livelihood initiatives across rural Bihar.",
   },
   {
-    id: "Associates (Volunteer)",
-    title: "Associates (Volunteers)",
-    subtitle: "Regular & Need-Based Community Volunteers",
+    id: "Volunteers",
+    title: "Volunteers",
+    subtitle: "Regular & Need-Based Community Associates",
     icon: Users,
-    desc: "Dev Prabha Foundation honours and values the dedicated service of our Associates (Volunteers) who support our initiatives regularly or during urgent community needs. Their efforts are central to achieving our mission.",
+    desc: "Dev Prabha Foundation honours and values the dedicated service of our Associates (Volunteers) who support health camps, tutoring, and relief drives.",
+  },
+  {
+    id: "Internship",
+    title: "Internship",
+    subtitle: "Students, Social Work & Medical Interns",
+    icon: GraduationCap,
+    desc: "Hands-on field internships for university students, public health trainees, and young professionals in community outreach, research, and rural development.",
+  },
+  {
+    id: "Fundraising Campaign",
+    title: "Fundraising Campaign",
+    subtitle: "Champion a Cause for Rural Communities",
+    icon: HeartHandshake,
+    desc: "Start or join a community fundraising campaign for the 200-Bed DevPrabha Memorial Hospital, school retention kits, or Sanjeevani Free Medical Camps.",
   },
   {
     id: "DP Research Fellow",
     title: "DP Research Fellow",
     subtitle: "Healthcare, Education, Agri & Social Research",
     icon: Microscope,
-    desc: "We at DPF encourage, promote, and partner in research programs by Governments, Corporate & Social Organizations, International Institutions, and others in the fields of Healthcare, Education & Research, Entrepreneurship, Agriculture & Horticulture, Social & Communities, and more.",
+    desc: "We encourage and partner in research programs by Governments, Corporate & Social Organizations, and Institutions across Healthcare, Education, and Agriculture.",
   },
   {
     id: "Careers",
     title: "Careers at DPF",
     subtitle: "Shape Your Purpose-Driven Career",
     icon: Briefcase,
-    desc: "Dev Prabha Foundation provides opportunities and supports young, bright, and inspirational people in career advancement and shaping—combining grassroots impact with professional growth.",
+    desc: "Dev Prabha Foundation provides opportunities and supports young, bright, and inspirational people in career advancement—combining grassroots impact with growth.",
   },
   {
     id: "Project Proposal",
     title: "Project Proposals",
     subtitle: "Corporate, Govt, PSU & Global Collaborations",
     icon: FileSpreadsheet,
-    desc: "We invite Corporates, Governments, PSUs, and International Institutions to collaborate with us on project proposals, research studies, and field execution for shared social impact.",
+    desc: "We invite Corporates, Governments, PSUs, and International Institutions to collaborate with us on project proposals, research studies, and field execution.",
   },
 ];
 
 export default function JoinPage() {
   const [volunteerForm, setVolunteerForm] = useState({
-    track: "Associates (Volunteer)",
+    track: "Volunteers",
     name: "",
     email: "",
     phone: "",

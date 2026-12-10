@@ -34,24 +34,42 @@ export default function ProjectsPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
-            Strategic Social Projects
+            Our Projects
           </h1>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-            Including the upcoming 200-Bed DevPrabha Memorial Hospital in Sugauli, Bihar, Sanjeevani Free Medical Camps, and rural women agro-kendras.
+            Flagship 200-Bed DevPrabha Memorial Hospital in Sugauli alongside our Ongoing and Proposed community projects across Bihar.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-12">
-          {PROJECTS.map((project) => (
+          {PROJECTS.map((project, index) => (
             <div
               key={project.id}
-              className="bg-white rounded-3xl p-6 md:p-8 border border-[#e7e5e4] shadow-soft grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+              className={`bg-white rounded-3xl p-6 md:p-8 border shadow-soft grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${
+                index === 0 ? "border-[#b45309]/40 ring-1 ring-[#b45309]/10" : "border-[#e7e5e4]"
+              }`}
             >
               {/* Project Details */}
               <div className="space-y-5">
-                <div className="flex items-center space-x-1.5 text-xs font-mono text-stone-500">
-                  <MapPin size={13} className="text-[#b45309] shrink-0" />
-                  <span>{project.location}</span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      project.status === "ongoing"
+                        ? "bg-emerald-100 text-emerald-800"
+                        : "bg-amber-100 text-[#b45309]"
+                    }`}
+                  >
+                    {project.status === "ongoing" ? "Ongoing Project" : "Proposed Project"}
+                  </span>
+                  {index === 0 && (
+                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#1b4332] text-white">
+                      Flagship Hospital
+                    </span>
+                  )}
+                  <div className="flex items-center space-x-1.5 text-xs font-mono text-stone-500">
+                    <MapPin size={13} className="text-[#b45309] shrink-0" />
+                    <span>{project.location}</span>
+                  </div>
                 </div>
 
                 <h3 className="font-display font-bold text-2xl text-[#1b4332] tracking-tight leading-snug">

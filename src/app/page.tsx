@@ -612,6 +612,92 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
+          1B. OPENING STATEMENT & FOUNDATION INTRODUCTION
+      ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Opening Statement */}
+        <div className="bg-white rounded-3xl p-8 sm:p-10 md:p-12 border border-[#e7e5e4] shadow-soft text-center space-y-5">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
+            Opening Statement
+          </span>
+          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#1b4332] tracking-tight leading-snug max-w-4xl mx-auto">
+            Transforming Lives. Empowering Communities. Building a Better Tomorrow.
+          </h2>
+          <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
+            Committed to creating an inclusive and empowered society through accessible healthcare,
+            quality education, sustainable livelihood opportunities and meaningful partnership that
+            drives lasting social transformation.
+          </p>
+          {/* 3 Inline CTAs */}
+          <div className="pt-2 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <Link
+              href="/activities"
+              className="inline-flex items-center justify-center space-x-2 bg-[#1b4332] hover:bg-[#143527] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+            >
+              <span>Explore Our Work</span>
+              <ArrowRight size={14} />
+            </Link>
+            <Link
+              href="/join"
+              className="inline-flex items-center justify-center space-x-2 bg-[#f5f2eb] hover:bg-[#e7e5e4] text-[#1b4332] font-bold px-6 py-3 rounded-full border border-[#e7e5e4] hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+            >
+              <Handshake size={14} className="text-[#b45309]" />
+              <span>Partner With Us</span>
+            </Link>
+            <Link
+              href="/donate"
+              className="inline-flex items-center justify-center space-x-2 bg-[#b45309] hover:bg-[#92400e] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+            >
+              <Heart size={14} className="fill-white" />
+              <span>Support Our Mission</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Foundation Introduction */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#f5f2eb]/70 rounded-3xl p-6 sm:p-10 border border-[#e7e5e4]">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold">
+              Foundation Introduction
+            </span>
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+              Dev Prabha Foundation — Serving Rural India Since 2010
+            </h2>
+            <p className="text-stone-700 text-sm leading-relaxed">
+              Dev Prabha Foundation is a Registered Non-Government Public Charitable Trust (Reg. No. 2034/2017, 12A &amp; 80G Certified, NITI Aayog Darpan: BR/2018/0207803) headquartered in Sugauli, East Champaran, Bihar. Guided by our <strong>H.E.L.P.</strong> framework—<strong>Healthcare, Education, Livelihood, and inPartnership</strong>—we work directly with rural families to build self-reliant communities.
+            </p>
+            <div className="pt-1 flex flex-wrap gap-3">
+              <Link
+                href="/about"
+                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#1b4332] hover:text-[#b45309] transition-colors"
+              >
+                <span>Read Our History, Vision &amp; Values</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="bg-white rounded-2xl p-4 border border-[#e7e5e4] shadow-soft">
+              <span className="font-display font-black text-2xl text-[#1b4332] block">2010</span>
+              <span className="text-xs text-stone-600">Journey Started in Rural Bihar</span>
+            </div>
+            <div className="bg-white rounded-2xl p-4 border border-[#e7e5e4] shadow-soft">
+              <span className="font-display font-black text-2xl text-[#b45309] block">107+</span>
+              <span className="text-xs text-stone-600">Health Development Camps</span>
+            </div>
+            <div className="bg-white rounded-2xl p-4 border border-[#e7e5e4] shadow-soft">
+              <span className="font-display font-black text-2xl text-[#1b4332] block">207+</span>
+              <span className="text-xs text-stone-600">Children Educated &amp; Supported</span>
+            </div>
+            <div className="bg-white rounded-2xl p-4 border border-[#e7e5e4] shadow-soft">
+              <span className="font-display font-black text-2xl text-[#b45309] block">200-Bed</span>
+              <span className="text-xs text-stone-600">Proposed Charitable Hospital</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
           2. CORE VALUES: VISION, MISSION, AND FOUNDING OBJECTIVES
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

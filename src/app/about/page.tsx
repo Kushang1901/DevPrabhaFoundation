@@ -1,6 +1,7 @@
 import React from "react";
-import { HeartPulse, BookOpen, Sprout, ShieldCheck, CheckCircle2 } from "lucide-react";
-import { FOUNDERS } from "@/data";
+import { HeartPulse, BookOpen, Sprout, ShieldCheck, CheckCircle2, Eye, Compass, History } from "lucide-react";
+import { FOUNDERS, VISION_MISSION, CORE_VALUES } from "@/data";
+import { getIconWidget } from "@/utils/getIconWidget";
 
 export const metadata = {
   title: "About Us & Biographies",
@@ -121,10 +122,48 @@ export default function AboutPage() {
         {/* Operational Objectives */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-
             <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
-              Operational Focus Areas
+              History, Vision, Mission &amp; Objectives
             </h2>
+          </div>
+
+          {/* History Timeline */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e5e4] shadow-soft space-y-4">
+            <div className="flex items-center space-x-2.5 text-[#1b4332]">
+              <History size={20} className="text-[#b45309]" />
+              <h3 className="font-display font-bold text-xl">Our History</h3>
+            </div>
+            <p className="text-stone-600 text-sm leading-relaxed">
+              Started in <strong>2010</strong> in East Champaran, Bihar, Dev Prabha Foundation began as a grassroots community effort addressing preventive healthcare and foundational education. Formalized as a Public Charitable Trust in <strong>2017</strong> (Reg. No. 2034/2017) with Section 12A, 80G, and NITI Aayog Darpan recognition, the foundation has grown into a multi-pillar movement spanning medical camps, village study centers, women&apos;s self-help groups, environmental drives, and the proposed 200-bed DevPrabha Memorial Hospital in Sugauli.
+            </p>
+          </div>
+
+          {/* Vision & Mission */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-[#1b4332] text-white rounded-3xl p-7 shadow-soft space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
+                <Eye size={22} />
+              </div>
+              <h3 className="font-display font-bold text-xl">{VISION_MISSION.vision.title}</h3>
+              <p className="text-stone-200 text-sm leading-relaxed">
+                {VISION_MISSION.vision.description}
+              </p>
+            </div>
+            <div className="bg-[#166534] text-white rounded-3xl p-7 shadow-soft space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-white">
+                <Compass size={22} />
+              </div>
+              <h3 className="font-display font-bold text-xl">{VISION_MISSION.mission.title}</h3>
+              <p className="text-emerald-100 text-sm leading-relaxed">
+                {VISION_MISSION.mission.description}
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center max-w-2xl mx-auto pt-4 space-y-2">
+            <h3 className="font-display font-black text-xl sm:text-2xl text-[#1b4332] tracking-tight">
+              Operational Objectives
+            </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -172,12 +211,34 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Core Values */}
+        <section className="space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+              Our Core Values
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CORE_VALUES.map((val) => (
+              <div
+                key={val.id}
+                className="bg-white rounded-3xl p-6 border border-[#e7e5e4] shadow-soft space-y-3"
+              >
+                <div className="w-11 h-11 rounded-2xl bg-[#fef3c7] flex items-center justify-center">
+                  {getIconWidget(val.icon, "text-[#b45309]", 20)}
+                </div>
+                <h3 className="font-display font-bold text-base text-[#1b4332]">{val.title}</h3>
+                <p className="text-stone-600 text-xs leading-relaxed">{val.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Pillars / Leadership */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-
             <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
-              Founders & Executive Trustees
+              Founders &amp; Leadership (Governing Council)
             </h2>
           </div>
 

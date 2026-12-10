@@ -7,6 +7,15 @@ import { CheckCircle, X } from "lucide-react";
 export default function ActivitiesPage() {
   const router = useRouter();
   const [activeActivityId, setActiveActivityId] = useState<string | null>(null);
+  const [activePillar, setActivePillar] = useState<string>("all");
+
+  const PILLAR_FILTERS = [
+    { id: "all", label: "All Activities" },
+    { id: "healthcare", label: "Healthcare" },
+    { id: "education", label: "Education" },
+    { id: "livelihood", label: "Livelihood" },
+    { id: "community", label: "Community Initiatives" },
+  ];
 
   const ACTIVITIES = [
     {
@@ -40,7 +49,7 @@ export default function ActivitiesPage() {
       title: "Women Vocational Skilling Centers",
       description:
         "Sewing schools, digital literacy classes, and sanitary awareness clusters to build female micro-entrepreneurs in villages.",
-      category: "women",
+      category: "livelihood",
       image: "/images/womenempowerment.jfif",
       fullContent:
         "Dev Prabha Foundation runs neighborhood tailoring centers and micro-enterprise workshops. By imparting hands-on sewing, design skills, and financial literacy, we help rural women establish home boutiques and artisan cooperatives.",
@@ -52,7 +61,7 @@ export default function ActivitiesPage() {
       title: "Environmental Afforestation Drives",
       description:
         "Mass tree plantation initiatives across highway embankments, schools, and ponds to build community bio-shields and clean air canopies.",
-      category: "environment",
+      category: "community",
       image:
         "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800",
       fullContent:
@@ -77,7 +86,7 @@ export default function ActivitiesPage() {
       title: "Flood & Disaster Emergency Relief",
       description:
         "Emergency relief packets, water purification tablets, dry rations, and plastic sheets distributed during river flooding in Champaran.",
-      category: "rural",
+      category: "community",
       image:
         "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&q=80&w=800",
       fullContent:
@@ -96,16 +105,36 @@ export default function ActivitiesPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
-            Comprehensive Welfare Activities
+            Our Activities
           </h1>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-            From free health screening camps to rural girl education, women tailoring schools, and agro-plantations.
+            Focused grassroots action across Healthcare, Education, Livelihood, and Community Initiatives.
           </p>
+        </div>
+
+        {/* 4 Pillar Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {PILLAR_FILTERS.map((tab) => {
+            const isActive = activePillar === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActivePillar(tab.id)}
+                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[#1b4332] text-white shadow-soft"
+                    : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Activities Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {ACTIVITIES.map((act) => (
+          {ACTIVITIES.filter((act) => activePillar === "all" || act.category === activePillar).map((act) => (
             <div
               key={act.id}
               className="bg-white rounded-3xl overflow-hidden border border-[#e7e5e4] shadow-soft hover:shadow-soft-lg transition-all duration-300 flex flex-col justify-between group"

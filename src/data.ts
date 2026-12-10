@@ -1,4 +1,18 @@
-import { Activity, Project, Quote, TeamMember, Blog, BankDetails, TrustLegalDetails } from "./types";
+import {
+  Activity,
+  Project,
+  Quote,
+  TeamMember,
+  Blog,
+  BankDetails,
+  TrustLegalDetails,
+  CoreValue,
+  BeneficiaryStory,
+  Achievement,
+  GalleryVideo,
+  GalleryEvent,
+  NewsItem,
+} from "./types";
 
 export const IMPACT_COUNTERS = [
   { count: 107, label: "Health Development Camps", suffix: "+" },
@@ -264,13 +278,13 @@ export const PROJECTS: Project[] = [
     id: "proj-1",
     title: "DevPrabha Memorial Hospital",
     description:
-      "DevPrabha Memorial Hospital, Sugauli, is an upcoming 200-bed multispecialty healthcare centre being built with community support and endowments to bridge the healthcare gap and provide accessible, quality treatment to underprivileged and rural families.",
+      "DevPrabha Memorial Hospital, Sugauli, is a proposed 200-bed multispecialty healthcare centre being built with community support and endowments to bridge the healthcare gap and provide accessible, quality treatment to underprivileged and rural families.",
     image: hospital,
-    status: "upcoming",
+    status: "proposed",
     location: "Sugauli, East Champaran, Bihar",
     beneficiaries: "200-Bed Multispecialty Care for Rural Families",
     details:
-      "DevPrabha Memorial Hospital is an upcoming 200-bed multispecialty healthcare center dedicated to providing affordable and quality medical services to poor and underprivileged communities.",
+      "DevPrabha Memorial Hospital is a proposed 200-bed multispecialty healthcare center dedicated to providing affordable and quality medical services to poor and underprivileged communities.",
   },
 
   {
@@ -303,7 +317,7 @@ export const PROJECTS: Project[] = [
     description:
       "An integrated project empowering rural women through sustainable organic farming and micro-enterprise development. We provide training in climate-smart agriculture, high-yield organic composting, and direct farm-to-market trade channels.",
     image: kalyani,
-    status: "upcoming",
+    status: "proposed",
     location: "Sugauli, East Champaran, Bihar",
     beneficiaries: "1,800+ Women Farmers",
     details:
@@ -496,4 +510,215 @@ export const BANK_DETAILS: BankDetails = {
   taxExemption: "Eligible for 50% Tax Exemption under Section 80G of Income Tax Act 1961",
   panNumber: "Protected",
 };
+
+export const CORE_VALUES: CoreValue[] = [
+  {
+    id: "val-1",
+    title: "Compassion & Dignity",
+    description:
+      "Every individual deserves respectful care and opportunity regardless of socioeconomic background.",
+    icon: "Heart",
+  },
+  {
+    id: "val-2",
+    title: "Transparency & Accountability",
+    description:
+      "Full statutory compliance (12A, 80G, NITI Aayog Darpan) and clear reporting of community funds.",
+    icon: "ShieldCheck",
+  },
+  {
+    id: "val-3",
+    title: "Community Participation",
+    description:
+      "Designing grassroots programs alongside village families, local teachers, and self-help groups.",
+    icon: "Users",
+  },
+  {
+    id: "val-4",
+    title: "Sustainable Self-Reliance",
+    description:
+      "Equipping people with skills, education, and preventive health so progress lasts across generations.",
+    icon: "Sprout",
+  },
+];
+
+export const BENEFICIARY_STORIES: BeneficiaryStory[] = [
+  {
+    id: "story-1",
+    name: "Sunita Devi",
+    location: "Sugauli Block, East Champaran",
+    pillar: "Livelihood",
+    quote:
+      "Learning tailoring and joining the Self-Help Group helped me support my children's school fees without taking high-interest loans.",
+    story:
+      "After completing a 4-month vocational sewing and micro-enterprise workshop at Dev Prabha Foundation, Sunita started a home tailoring unit and now mentors five neighboring women.",
+    image: "/images/womenempowerment.jfif",
+    outcome: "Consistent monthly household income & 5 women mentored",
+  },
+  {
+    id: "story-2",
+    name: "Ramesh Kumar & Family",
+    location: "Bangra Village, Bihar",
+    pillar: "Healthcare",
+    quote:
+      "The free diagnostic camp caught my father's blood pressure and vision issues early, and we received free medicines and glasses on the spot.",
+    story:
+      "Through DPF's Sanjeevani Medical Camp, over 180 elderly residents in Bangra received blood sugar screening, eye checkups, and follow-up referrals at zero cost.",
+    image: "/images/medicalcamp.jpg",
+    outcome: "Early diagnosis & free corrective treatment",
+  },
+  {
+    id: "story-3",
+    name: "Anjali Kumari",
+    location: "East Champaran Rural Cluster",
+    pillar: "Education",
+    quote:
+      "Having an evening study center and textbooks nearby kept me in school through Class 10.",
+    story:
+      "First-generation learner Anjali attended Anil Educational Center's evening study circle, received syllabus books and career counseling, and topped her block's secondary school batch.",
+    image: "/images/gal2.jpg",
+    outcome: "98% attendance & secondary school merit",
+  },
+];
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: "ach-1",
+    year: "2010–2017",
+    title: "Grassroots Foundation & Trust Registration",
+    description:
+      "Initiated community health and education drives in Bihar in 2010 and formalized as a Registered Public Charitable Trust (Reg. 2034/2017) with 12A, 80G & NITI Aayog Darpan.",
+    metric: "16+ Years of Service",
+  },
+  {
+    id: "ach-2",
+    year: "2018–2023",
+    title: "100+ Health & Blood Donation Camps",
+    description:
+      "Organized over 107 free diagnostic health camps and voluntary blood donation drives across East Champaran, serving thousands of rural households.",
+    metric: "8,500+ Patients Screened",
+  },
+  {
+    id: "ach-3",
+    year: "2020–2025",
+    title: "Education, Skilling & Green Canopy",
+    description:
+      "Supported 207+ children via Anil Educational Center, trained 79+ youth and women in vocational skills, and led 125+ tree plantation & climate drives.",
+    metric: "50,000+ Saplings Planted",
+  },
+  {
+    id: "ach-4",
+    year: "2024–Present",
+    title: "200-Bed DevPrabha Memorial Hospital",
+    description:
+      "Laid the foundation and advancing development of the 200-bed multispecialty charitable hospital in Sugauli to provide permanent affordable care.",
+    metric: "Flagship Healthcare Hub",
+  },
+];
+
+export const GALLERY_VIDEOS: GalleryVideo[] = [
+  {
+    id: "vid-1",
+    title: "DevPrabha Memorial Hospital Foundation Ceremony",
+    description:
+      "Highlights from the community gathering and bhoomi pujan for the 200-bed multispecialty hospital in Sugauli, East Champaran.",
+    thumbnail: "/images/hospital.png",
+    duration: "03:45",
+    category: "Flagship Project",
+  },
+  {
+    id: "vid-2",
+    title: "Sanjeevani Free Medical Camp in Rural Bihar",
+    description:
+      "On-ground coverage of doctors conducting free health screenings, eye checkups, and medicine distribution.",
+    thumbnail: "/images/medicalcamp.jpg",
+    duration: "02:50",
+    category: "Healthcare",
+  },
+  {
+    id: "vid-3",
+    title: "Women Vocational Skilling & SHG Showcase",
+    description:
+      "Stories from rural women trained at DPF tailoring and digital literacy centers.",
+    thumbnail: "/images/womenempowerment.jfif",
+    duration: "04:10",
+    category: "Livelihood",
+  },
+];
+
+export const GALLERY_EVENTS: GalleryEvent[] = [
+  {
+    id: "evt-1",
+    title: "Annual Health & Eye Screening Mega Camp",
+    date: "November 2026",
+    location: "Sugauli, East Champaran",
+    description:
+      "Full-day multispecialty medical camp with volunteer physicians, free medicines, and pediatric nutrition kits.",
+    image: "/images/medicalcamp.jpg",
+    category: "Healthcare Event",
+  },
+  {
+    id: "evt-2",
+    title: "Green Canopy Monsoon Plantation Drive",
+    date: "August 2026",
+    location: "Bangra & Sugauli Schools",
+    description:
+      "Students, panchayat leaders, and DPF volunteers planted native Neem, Peepal, and fruit saplings.",
+    image: "/images/gal4.jpg",
+    category: "Environment Event",
+  },
+  {
+    id: "evt-3",
+    title: "Voluntary Blood Donation & Youth Awareness Camp",
+    date: "June 2026",
+    location: "East Champaran District",
+    description:
+      "Youth volunteers partnered with district blood banks to address emergency maternity and trauma shortages.",
+    image: "/images/bloodonations.jpeg",
+    category: "Community Event",
+  },
+];
+
+export const NEWS_UPDATES: NewsItem[] = [
+  {
+    id: "news-1",
+    title: "DevPrabha Memorial Hospital Project Advances Phase-1 Planning in Sugauli",
+    summary:
+      "Community stakeholders, medical advisors, and trustees reviewed architectural and clinical blueprints for the proposed 200-bed charitable hospital in East Champaran.",
+    date: "December 2026",
+    type: "news",
+    tag: "Flagship Project",
+    image: "/images/hospital.png",
+  },
+  {
+    id: "news-2",
+    title: "Sanjeevani Health Camp Reaches 450+ Residents in Remote Champaran Wards",
+    summary:
+      "Volunteer doctors conducted free diabetes, hypertension, and pediatric screenings along with complimentary medicine distribution.",
+    date: "November 2026",
+    type: "update",
+    tag: "Field Update",
+    image: "/images/medicalcamp.jpg",
+  },
+  {
+    id: "news-3",
+    title: "Anil Educational Center Launches New Evening Digital Literacy Batch",
+    summary:
+      "35 rural students enrolled in foundational computer and career-readiness sessions with tablets and study kits.",
+    date: "October 2026",
+    type: "update",
+    tag: "Education",
+    image: "/images/gal2.jpg",
+  },
+  {
+    id: "news-4",
+    title: "DPF Invites CSR & Institutional Partners for Rural Livelihood Expansion",
+    summary:
+      "Registered under Section 12A, 80G, and NITI Aayog Darpan, Dev Prabha Foundation opens 2026-27 partnership tracks for women SHGs and agri-entrepreneurship.",
+    date: "September 2026",
+    type: "news",
+    tag: "Partnership",
+    image: "/images/Aboutus.jpeg",
+  },
+];
 
