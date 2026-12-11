@@ -5,19 +5,21 @@ import { usePathname } from "next/navigation";
 
 export default function Preloader() {
   const pathname = usePathname();
-  const isFirstRender = useRef(true);
+  const prevPathnameRef = useRef<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     // Initial site open: keep fast so page opens quickly
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
+    if (prevPathnameRef.current === null || prevPathnameRef.current === pathname) {
+      prevPathnameRef.current = pathname;
 
       if (typeof window !== "undefined" && sessionStorage.getItem("dpf_preloaded")) {
-        setLoading(false);
-        setVisible(false);
-        return;
+        const hideTimer = setTimeout(() => {
+          setLoading(false);
+          setVisible(false);
+        }, 0);
+        return () => clearTimeout(hideTimer);
       }
 
       const timer = setTimeout(() => {
@@ -37,12 +39,16 @@ export default function Preloader() {
       };
     }
 
+    prevPathnameRef.current = pathname;
+
     // Page-to-page navigation: show loader for ~1.4 seconds before revealing the new page
-    setVisible(true);
-    setLoading(true);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+    const showTimer = setTimeout(() => {
+      setVisible(true);
+      setLoading(true);
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }, 0);
 
     const fadeTimer = setTimeout(() => {
       setLoading(false);
@@ -53,6 +59,7 @@ export default function Preloader() {
     }, 1400);
 
     return () => {
+      clearTimeout(showTimer);
       clearTimeout(fadeTimer);
       clearTimeout(unmountTimer);
     };

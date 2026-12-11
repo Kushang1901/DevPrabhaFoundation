@@ -44,6 +44,21 @@ export const VISION_MISSION = {
 
 export const QUOTES: Quote[] = [
   {
+    text: "True development of a society and a nation is only possible when every individual is healthy, educated, and self-reliant.",
+    author: "Prof. (Dr.) B.B. Thakur",
+    role: "Governing Council • M.D., F.I.C.P.",
+  },
+  {
+    text: "Harmonizing rural prosperity with ecological preservation and community agroforestry is the foundation of sustainable, climate-resilient development.",
+    author: "Dr. Shobh Nath Rai (Dr. S.N. Rai)",
+    role: "IFS (Retd.) • Former PCCF (Karnataka)",
+  },
+  {
+    text: "Lasting national development begins in our villages—when farmers are empowered with sustainable tools, fair opportunities, and essential social infrastructure.",
+    author: "Shri Birendra Kunwar",
+    role: "Founder & Executive Trustee • Farmer & Social Worker",
+  },
+  {
     text: "A man's mind, stretched by new ideas, may never return to its original dimensions.",
     author: "Oliver Wendell Holmes Jr.",
     role: "",

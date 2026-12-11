@@ -51,7 +51,7 @@ export default function Navbar() {
 
   // Close drawer on route change or Escape key
   useEffect(() => {
-    setIsOpen(false);
+    setIsOpen((prev) => (prev ? false : prev));
   }, [pathname]);
 
   useEffect(() => {
