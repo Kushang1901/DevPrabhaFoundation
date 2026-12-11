@@ -92,7 +92,7 @@ export default function TranslationLoader() {
 
         {/* Animated Gradient Progress Bar */}
         <div className="w-48 h-1.5 bg-stone-100 rounded-full overflow-hidden mt-5 relative border border-stone-200/60">
-          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#1b4332] via-[#b45309] to-[#166534] w-full animate-pulse" />
+          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#1b4332] via-[#b45309] to-[#1b4332] w-full animate-pulse" />
         </div>
       </div>
     </div>

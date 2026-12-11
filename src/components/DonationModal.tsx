@@ -229,7 +229,7 @@ export default function DonationModal({
       particleCount: 120,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ["#b45309", "#1b4332", "#166534", "#d97706"],
+      colors: ["#b45309", "#1b4332", "#1b4332", "#b45309"],
     });
   };
 

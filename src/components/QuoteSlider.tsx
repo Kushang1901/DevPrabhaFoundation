@@ -108,7 +108,7 @@ export default function QuoteSlider() {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
-                  currentIndex === index ? "w-6 bg-[#d97706]" : "w-2 bg-stone-600 hover:bg-stone-500"
+                  currentIndex === index ? "w-6 bg-[#b45309]" : "w-2 bg-stone-600 hover:bg-stone-500"
                 }`}
                 title={`Skip to quote ${index + 1}`}
                 aria-label={`Go to quote ${index + 1}`}

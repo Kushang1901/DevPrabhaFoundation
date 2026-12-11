@@ -150,7 +150,7 @@ export default function AboutPage() {
                 {VISION_MISSION.vision.description}
               </p>
             </div>
-            <div className="bg-[#166534] text-white rounded-3xl p-7 shadow-soft space-y-3">
+            <div className="bg-[#1b4332] text-white rounded-3xl p-7 shadow-soft space-y-3">
               <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-white">
                 <Compass size={22} />
               </div>

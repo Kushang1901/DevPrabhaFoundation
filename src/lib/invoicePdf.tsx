@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     color: "#d1fae5",
   },
   badge: {
-    backgroundColor: "#d97706",
+    backgroundColor: "#b45309",
     color: "#ffffff",
     paddingVertical: 4,
     paddingHorizontal: 10,

@@ -394,7 +394,7 @@ export default function GalleryPage() {
                     onClick={() => setDisplayIndex(idx)}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       displayIndex === idx
-                        ? "w-6 bg-[#f59e0b]"
+                        ? "w-6 bg-[#b45309]"
                         : "w-1.5 bg-white/25 hover:bg-white/50"
                     }`}
                     aria-label={`View photo ${idx + 1}`}

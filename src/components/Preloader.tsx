@@ -113,7 +113,7 @@ export default function Preloader() {
 
         {/* Minimal Progress Bar */}
         <div className="w-32 sm:w-40 h-1 bg-stone-200/80 rounded-full overflow-hidden mt-4 relative">
-          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#1b4332] via-[#b45309] to-[#166534] w-full animate-pulse" />
+          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#1b4332] via-[#b45309] to-[#1b4332] w-full animate-pulse" />
         </div>
       </div>
     </div>

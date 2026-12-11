@@ -6,25 +6,25 @@
   --font-display: "Plus Jakarta Sans", sans-serif;
   --font-serif: "Lora", serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
-  
+
   /* Authentic Human Foundation Palette (Grounded, Warm, Non-AI, Non-Cyber) */
   --color-forest: #1b4332;
   --color-forest-dark: #0f291e;
   --color-forest-light: #2d6a4f;
-  
+
   --color-ochre: #b45309;
-  --color-ochre-light: #d97706;
+  --color-ochre-light: #b45309;
   --color-ochre-dark: #92400e;
-  
+
   --color-paper: #faf8f5;
   --color-paper-warm: #f5f2eb;
-  
+
   --color-ink: #1c1917;
   --color-ink-muted: #57534e;
   --color-ink-subtle: #78716c;
-  
+
   --color-stone-border: #e7e5e4;
-  
+
   --color-sage: #ecfdf5;
   --color-sage-text: #065f46;
   --color-sage-border: #a7f3d0;
@@ -34,12 +34,12 @@
   --color-brand-navy-dark: #0f291e;
   --color-brand-navy-light: #2d6a4f;
   --color-brand-orange: #b45309;
-  --color-brand-orange-light: #d97706;
-  --color-brand-emerald: #166534;
+  --color-brand-orange-light: #b45309;
+  --color-brand-emerald: #1b4332;
   --color-brand-blue-dark: #1b4332;
   --color-brand-blue-light: #2d6a4f;
   --color-brand-purple: #1b4332;
-  --color-brand-cyan: #166534;
+  --color-brand-cyan: #1b4332;
 }
 
 @layer base {
@@ -70,13 +70,16 @@
   width: 7px;
   height: 7px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f5f2eb;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #d6d3d1;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a29e;
 }
@@ -87,15 +90,24 @@
     size: A4 portrait;
     margin: 10mm;
   }
+
   body {
     background: #ffffff !important;
     color: #000000 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  header, nav, footer, #floating-comms-panel, #google_translate_element, button, .no-print {
+
+  header,
+  nav,
+  footer,
+  #floating-comms-panel,
+  #google_translate_element,
+  button,
+  .no-print {
     display: none !important;
   }
+
   .receipt-printable {
     box-shadow: none !important;
     border: 2px solid #1b4332 !important;
@@ -167,4 +179,3 @@ body {
 [lang] {
   text-rendering: optimizeLegibility;
 }
-

@@ -50,14 +50,14 @@ export default function HomePage() {
       desktopHeadline: (
         <>
           Igniting Young Minds<br />
-          Through <span className="text-[#f59e0b]">Quality</span><br />
+          Through <span className="text-[#b45309]">Quality</span><br />
           Education & Retention Hubs
         </>
       ),
       mobileHeadline: (
         <>
           Igniting Young Minds<br />
-          Through <span className="text-[#f59e0b]">Quality</span><br />
+          Through <span className="text-[#b45309]">Quality</span><br />
           Education & Retention Hubs
         </>
       ),
@@ -79,14 +79,14 @@ export default function HomePage() {
       desktopHeadline: (
         <>
           Delivering Free Healthcare<br />
-          to <span className="text-[#f59e0b]">Bihar's Most</span><br />
+          to <span className="text-[#b45309]">Bihar's Most</span><br />
           Underserved Remote Villages
         </>
       ),
       mobileHeadline: (
         <>
           Delivering Free Healthcare to<br />
-          <span className="text-[#f59e0b]">Bihar's Most Underserved</span><br />
+          <span className="text-[#b45309]">Bihar's Most Underserved</span><br />
           Remote Villages
         </>
       ),
@@ -108,14 +108,14 @@ export default function HomePage() {
       desktopHeadline: (
         <>
           Constructing A Modern<br />
-          <span className="text-[#f59e0b]">200-Bed Multispecialty</span><br />
+          <span className="text-[#b45309]">200-Bed Multispecialty</span><br />
           Hospital in Champaran
         </>
       ),
       mobileHeadline: (
         <>
           Constructing A Modern<br />
-          <span className="text-[#f59e0b]">200-Bed Multispecialty</span><br />
+          <span className="text-[#b45309]">200-Bed Multispecialty</span><br />
           Hospital in Champaran
         </>
       ),
@@ -137,14 +137,14 @@ export default function HomePage() {
       desktopHeadline: (
         <>
           Fostering Self-Reliance<br />
-          Through <span className="text-[#f59e0b]">Women Skilling</span><br />
+          Through <span className="text-[#b45309]">Women Skilling</span><br />
           & Micro-Enterprises
         </>
       ),
       mobileHeadline: (
         <>
           Fostering Self-Reliance<br />
-          Through <span className="text-[#f59e0b]">Women Skilling</span><br />
+          Through <span className="text-[#b45309]">Women Skilling</span><br />
           & Micro-Enterprises
         </>
       ),
@@ -166,14 +166,14 @@ export default function HomePage() {
       desktopHeadline: (
         <>
           Transforming Lives Through<br />
-          <span className="text-[#f59e0b]">Healthcare, Education</span><br />
+          <span className="text-[#b45309]">Healthcare, Education</span><br />
           & Social Dignity
         </>
       ),
       mobileHeadline: (
         <>
           Transforming Lives Through<br />
-          <span className="text-[#f59e0b]">Healthcare, Education</span><br />
+          <span className="text-[#b45309]">Healthcare, Education</span><br />
           & Social Dignity
         </>
       ),
@@ -336,7 +336,7 @@ export default function HomePage() {
                       >
                         {/* Healthcare - Green */}
                         <div className="flex flex-col items-center group text-center min-w-[70px] sm:min-w-[80px]">
-                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#15803d] text-white flex items-center justify-center shadow-lg shadow-green-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#1b4332] text-white flex items-center justify-center shadow-lg shadow-green-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <HeartPulse size={20} className="text-white" />
                           </div>
                           <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] uppercase tracking-wider text-white drop-shadow">
@@ -360,7 +360,7 @@ export default function HomePage() {
 
                         {/* Livelihood - Orange */}
                         <div className="flex flex-col items-center group text-center min-w-[70px] sm:min-w-[80px]">
-                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#d97706] text-white flex items-center justify-center shadow-lg shadow-amber-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
+                          <div className="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#b45309] text-white flex items-center justify-center shadow-lg shadow-amber-950/40 ring-2 ring-white/20 transition-transform group-hover:scale-110">
                             <TrendingUp size={20} className="text-white" />
                           </div>
                           <span className="mt-1.5 font-display font-black text-[10px] xl:text-[11.5px] uppercase tracking-wider text-white drop-shadow">
@@ -440,7 +440,7 @@ export default function HomePage() {
                     >
                       {/* Healthcare - Green */}
                       <div className="flex flex-col items-center min-w-[58px]">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#15803d] text-white flex items-center justify-center shadow ring-1 ring-white/25">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1b4332] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <HeartPulse size={14} className="text-white" />
                         </div>
                         <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-white">
@@ -464,7 +464,7 @@ export default function HomePage() {
 
                       {/* Livelihood - Orange */}
                       <div className="flex flex-col items-center min-w-[58px]">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#d97706] text-white flex items-center justify-center shadow ring-1 ring-white/25">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#b45309] text-white flex items-center justify-center shadow ring-1 ring-white/25">
                           <TrendingUp size={14} className="text-white" />
                         </div>
                         <span className="mt-1 font-display font-bold text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-white">
@@ -536,7 +536,7 @@ export default function HomePage() {
                 key={i}
                 onClick={() => setSliderIndex(i)}
                 className={`h-2.5 rounded-full transition-all duration-300 ${sliderIndex === i
-                  ? "w-7 bg-[#f59e0b] shadow-sm"
+                  ? "w-7 bg-[#b45309] shadow-sm"
                   : "w-2.5 bg-white/50 hover:bg-white/80"
                   }`}
                 aria-label={`Slide ${i + 1}`}
@@ -560,7 +560,7 @@ export default function HomePage() {
                 <linearGradient id="crestGradLeftGreen" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#86efac" stopOpacity="1" />
                   <stop offset="60%" stopColor="#4ade80" stopOpacity="0.85" />
-                  <stop offset="100%" stopColor="#15803d" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#1b4332" stopOpacity="0.1" />
                 </linearGradient>
               </defs>
               <path
@@ -592,7 +592,7 @@ export default function HomePage() {
                 <linearGradient id="crestGradRightGreen" x1="100%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stopColor="#86efac" stopOpacity="1" />
                   <stop offset="60%" stopColor="#4ade80" stopOpacity="0.85" />
-                  <stop offset="100%" stopColor="#15803d" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#1b4332" stopOpacity="0.1" />
                 </linearGradient>
               </defs>
               <path
@@ -726,7 +726,7 @@ export default function HomePage() {
           </div>
 
           {/* Mission */}
-          <div className="bg-[#166534] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 border border-[#14532d]">
+          <div className="bg-[#1b4332] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 border border-[#14532d]">
             <div>
               <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-white">
                 {getIconWidget("Compass", "text-white", 24)}
