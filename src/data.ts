@@ -672,7 +672,7 @@ export const TRUST_DETAILS: TrustLegalDetails = {
   registeredOffice: "Bangra, Sugauli, East Champaran, Bihar - 845456, India",
   contactPhone: "+91 9480259311",
   contactEmail: "info@dpf.org.in",
-  secondaryEmail: "kbt@dpf.org.in",
+ 
   website: "https://dpf.org.in",
 };
 

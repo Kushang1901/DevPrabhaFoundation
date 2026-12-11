@@ -85,12 +85,7 @@ export default function EmbeddedMap() {
                   >
                     info@dpf.org.in
                   </a>
-                  <a
-                    href="mailto:kbt@dpf.org.in"
-                    className="block text-[11px] text-stone-600 hover:text-emerald-700 font-mono transition-colors"
-                  >
-                    kbt@dpf.org.in
-                  </a>
+
                 </div>
               </div>
             </div>

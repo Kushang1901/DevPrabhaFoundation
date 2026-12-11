@@ -148,14 +148,7 @@ export default function Footer() {
                   >
                     {TRUST_DETAILS.contactEmail}
                   </a>
-                  {TRUST_DETAILS.secondaryEmail && (
-                    <a
-                      href={`mailto:${TRUST_DETAILS.secondaryEmail}`}
-                      className="hover:text-white transition-colors block text-xs text-stone-400"
-                    >
-                      {TRUST_DETAILS.secondaryEmail}
-                    </a>
-                  )}
+                 
                 </div>
               </div>
 
