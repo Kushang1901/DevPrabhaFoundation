@@ -81,11 +81,32 @@ export interface Quote {
   role?: string;
 }
 
+export interface LeaderSectionItem {
+  label?: string;
+  text: string;
+}
+
+export interface LeaderSection {
+  heading: string;
+  intro?: string;
+  items: LeaderSectionItem[];
+}
+
 export interface TeamMember {
+  slug: string;
   name: string;
   role: string;
+  subtitle: string;
   image: string;
   bio: string;
+  executiveSummary: string;
+  sections: LeaderSection[];
+  quote?: string;
+  closingNote?: {
+    heading: string;
+    text: string;
+  };
+  galleryImages?: string[];
   socials: {
     twitter?: string;
     linkedin?: string;

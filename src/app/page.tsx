@@ -1012,34 +1012,42 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {FOUNDERS.map((member, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-3xl p-6 border border-[#e7e5e4] shadow-soft hover:shadow-soft-lg transition-all flex flex-col items-center text-center space-y-4"
+            {FOUNDERS.map((member) => (
+              <Link
+                key={member.slug}
+                href={`/leadership/${member.slug}`}
+                className="group bg-white rounded-3xl p-6 border border-[#e7e5e4] hover:border-[#1b4332]/40 shadow-soft hover:shadow-soft-lg transition-all flex flex-col items-center text-center justify-between space-y-4"
               >
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#b45309]/30 shadow-inner">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#b45309]/30 shadow-inner">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+
+                  <div>
+                    <h4 className="font-display font-bold text-lg text-[#1b4332] group-hover:text-[#b45309] transition-colors">
+                      {member.name}
+                    </h4>
+                    <span className="text-[11px] font-semibold text-[#b45309] block leading-tight mt-0.5">
+                      {member.role}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    {member.bio}
+                  </p>
                 </div>
 
-                <div>
-                  <h4 className="font-display font-bold text-lg text-[#1b4332]">
-                    {member.name}
-                  </h4>
-                  <span className="text-[11px] font-semibold text-[#b45309] block leading-tight mt-0.5">
-                    {member.role}
-                  </span>
-                </div>
-
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  {member.bio}
-                </p>
-              </div>
+                <span className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-[#1b4332] group-hover:text-[#b45309] pt-2">
+                  <span>View Full Profile</span>
+                  <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>

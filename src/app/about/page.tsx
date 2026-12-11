@@ -1,5 +1,6 @@
 import React from "react";
-import { HeartPulse, BookOpen, Sprout, ShieldCheck, CheckCircle2, Eye, Compass, History } from "lucide-react";
+import Link from "next/link";
+import { HeartPulse, BookOpen, Sprout, ShieldCheck, CheckCircle2, Eye, Compass, History, ArrowRight } from "lucide-react";
 import { FOUNDERS, VISION_MISSION, CORE_VALUES } from "@/data";
 import { getIconWidget } from "@/utils/getIconWidget";
 
@@ -243,32 +244,40 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {FOUNDERS.map((member, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-3xl border border-[#e7e5e4] p-6 flex flex-col items-center text-center shadow-soft hover:shadow-soft-lg transition-all space-y-3"
+            {FOUNDERS.map((member) => (
+              <Link
+                key={member.slug}
+                href={`/leadership/${member.slug}`}
+                className="group bg-white rounded-3xl border border-[#e7e5e4] hover:border-[#1b4332]/40 p-6 flex flex-col items-center text-center justify-between shadow-soft hover:shadow-soft-lg transition-all space-y-3"
               >
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#b45309]/30 shadow-inner">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                  />
+                <div className="flex flex-col items-center space-y-3">
+                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#b45309]/30 shadow-inner">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+
+                  <div>
+                    <h3 className="font-display font-bold text-base text-[#1b4332] group-hover:text-[#b45309] transition-colors">
+                      {member.name}
+                    </h3>
+                    <span className="text-[11px] font-semibold text-[#b45309] block mt-0.5">
+                      {member.role}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    {member.bio}
+                  </p>
                 </div>
 
-                <div>
-                  <h3 className="font-display font-bold text-base text-[#1b4332]">
-                    {member.name}
-                  </h3>
-                  <span className="text-[11px] font-semibold text-[#b45309] block mt-0.5">
-                    {member.role}
-                  </span>
-                </div>
-
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  {member.bio}
-                </p>
-              </div>
+                <span className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-[#1b4332] group-hover:text-[#b45309] pt-2">
+                  <span>View Full Profile</span>
+                  <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
             ))}
           </div>
         </section>

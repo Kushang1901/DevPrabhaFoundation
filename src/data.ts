@@ -331,10 +331,82 @@ const birendra = "/images/birendra.png";
 
 export const FOUNDERS: TeamMember[] = [
   {
-    name: "Dr. B.B Thakur",
-    role: "M.D, F.I.C.P, F.I.A.M.S, F.I.A.C.M, F.A.C.P, F.I.S.P.D",
+    slug: "dr-bb-thakur",
+    name: "Prof. (Dr.) B.B. Thakur",
+    role: "M.D., F.I.C.P., F.I.A.M.S., F.I.A.C.M., F.A.C.P., F.I.S.P.D.",
+    subtitle: "Distinguished Physician, Medical Academician & Social Reformer",
     image: thakur,
     bio: "A distinguished physician, medical academician, and lifelong social worker who has dedicated decades to community healthcare and rural upliftment, guiding Dev Prabha Foundation to serve underserved communities.",
+    executiveSummary:
+      "Prof. (Dr.) B.B. Thakur is a renowned senior physician, medical educator, and lifelong philanthropist based in Muzaffarpur, Bihar. With over five decades of dedicated service in clinical medicine, medical academia, and national healthcare leadership, Dr. Thakur brings visionary guidance to the Dev Prabha Foundation. His unwavering commitment to bridging the urban-rural healthcare divide and empowering underserved communities drives the foundation’s mission across rural Bihar.",
+    sections: [
+      {
+        heading: "Academic & Clinical Career",
+        items: [
+          {
+            label: "Medical Education",
+            text: "Dr. Thakur completed his M.B.B.S. and Doctor of Medicine (M.D.) from the prestigious Patna Medical College, laying a strong foundation for a lifelong pursuit of clinical excellence.",
+          },
+          {
+            label: "Academic Leadership",
+            text: "He served with distinction as a Professor of Medicine at Sri Krishna Medical College and Hospital (SKMCH), Muzaffarpur, mentoring generations of young doctors and medical researchers.",
+          },
+          {
+            label: "Clinical Expertise",
+            text: "Practicing in Muzaffarpur for more than 50 years, he is widely respected for his expertise in internal medicine, diabetology, hypertension, and cardiovascular disorders.",
+          },
+        ],
+      },
+      {
+        heading: "National Medical Leadership & Fellowships",
+        intro:
+          "Dr. Thakur has held several of the highest leadership positions in Indian medical associations, shaping clinical guidelines and continuing medical education across the country:",
+        items: [
+          { label: "Past National President", text: "Association of Physicians of India (API)" },
+          { label: "Past National President", text: "Hypertension Society of India (HSI)" },
+          { label: "Former Dean", text: "Indian College of Physicians (ICP)" },
+          { label: "Patron", text: "Clinical Cardio and Diabetic Society of India (CCDSI)" },
+          { label: "F.I.C.P.", text: "Fellow of the Indian College of Physicians" },
+          { label: "F.I.A.M.S.", text: "Fellow of the IMA Academy of Medical Specialities" },
+          { label: "F.I.A.C.M.", text: "Fellow of the Indian Association of Clinical Medicine" },
+          { label: "F.A.C.P.", text: "Fellow of the American College of Physicians" },
+          {
+            label: "F.I.S.P.D.",
+            text: "Fellow of the Indian Society of Pediatric and Adolescent Endocrinology / Diabetology",
+          },
+        ],
+      },
+      {
+        heading: "Awards & Recognition",
+        items: [
+          {
+            label: "Dr. Jivraj Mehta Award (2018)",
+            text: "Honored by the national body of the Association of Physicians of India (API) in Kochi with a Gold Medal and Citation (presented by the Governor of Kerala) for his invaluable contributions to the medical fraternity and dedicated healthcare service.",
+          },
+          {
+            label: "Research Contributions",
+            text: "He has presented numerous scientific papers at national and international forums, notably advancing clinical understanding in areas such as resistant and refractory hypertension.",
+          },
+        ],
+      },
+      {
+        heading: "Vision & Role at Dev Prabha Foundation",
+        intro:
+          "Beyond his clinical and academic accolades, Dr. Thakur has dedicated decades to grassroots social welfare and rural upliftment. Driven by the belief that true societal progress begins when individuals are healthy, educated, and self-reliant, he helps guide the Dev Prabha Foundation across its core pillars of Health, Education, Livelihood, and Prosperity (HELP):",
+        items: [
+          {
+            label: "Accessible Rural Healthcare",
+            text: "Spearheading initiatives like the Sanjeevani Free Mega Medical Camps—which have served thousands of tribal and rural patients—and guiding the development of the 200-bed DevPrabha Memorial Hospital in Sugauli, East Champaran.",
+          },
+          {
+            label: "Grassroots Education & Empowerment",
+            text: "Supporting educational retention programs, skill development, and sustainable livelihood opportunities to uplift marginalized communities across Bihar.",
+          },
+        ],
+      },
+    ],
+    quote:
+      "True development of a society and a nation is only possible when every individual is healthy, educated, and self-reliant.",
     socials: {
       linkedin: "https://linkedin.com",
       twitter: "https://twitter.com",
@@ -342,20 +414,110 @@ export const FOUNDERS: TeamMember[] = [
     },
   },
   {
-    name: "Dr. Shobh Nath Rai",
-    role: "IFS (Retd.), PCCF (Karnataka)",
+    slug: "dr-shobh-nath-rai",
+    name: "Dr. Shobh Nath Rai (Dr. S.N. Rai)",
+    role: "IFS (Retd.) | Former Principal Chief Conservator of Forests (Karnataka)",
+    subtitle: "Eminent Forester, Tropical Silviculturist & Environmental Conservationist",
     image: shob,
-    bio: "A retired Indian Foreign Service (IFS) officer with distinguished diplomatic and administrative experience. He brings decades of leadership in public service, strategic partnerships, and community development.",
+    bio: "A retired Indian Forest Service (IFS) officer with distinguished diplomatic and administrative experience. He brings decades of leadership in public service, strategic partnerships, and community development.",
+    executiveSummary:
+      "Dr. Shobh Nath Rai was a celebrated officer of the Indian Forest Service (IFS), globally recognized for his pioneering contributions to tropical silviculture, biodiversity conservation, and natural forest management. Having served at the highest levels of forest administration in India—including as the Principal Chief Conservator of Forests (PCCF), Government of Karnataka, and Director of the Forest Survey of India (FSI)—Dr. Rai brought decades of administrative wisdom and environmental stewardship to the Dev Prabha Foundation.",
+    sections: [
+      {
+        heading: "Distinguished Career in the Indian Forest Service",
+        intro:
+          "Joining the Indian Forest Service (1968 Batch), Dr. Rai dedicated nearly four decades to protecting India's ecological heritage before retiring in July 2005:",
+        items: [
+          {
+            label: "Principal Chief Conservator of Forests (PCCF), Karnataka",
+            text: "As the head of the Karnataka Forest Department, he led state-wide conservation strategies, championed the ecological protection of the Western Ghats, and guided sustainable forest governance.",
+          },
+          {
+            label: "Director, Forest Survey of India (FSI), Dehradun",
+            text: "On central deputation in the mid-1990s, he headed the national agency responsible for assessing and monitoring India's forest and tree cover, overseeing critical national reports on vegetation, mangroves, and protected areas.",
+          },
+          {
+            label: "Forestry Education & Field Leadership",
+            text: "Throughout his tenure, he held key roles in forest research, working plan formulation, and capacity building across Karnataka's major forest circles.",
+          },
+        ],
+      },
+      {
+        heading: "Scientific & Ecological Contributions",
+        intro:
+          "Beyond administration, Dr. Rai was a prolific researcher whose data and publications remain foundational reference points in Indian forestry:",
+        items: [
+          {
+            label: "Tropical Silviculture & Sandalwood Research",
+            text: "He conducted landmark, long-term studies on the natural growth, regeneration, and heartwood formation of Indian Sandalwood (Santalum album), as well as tropical wet evergreen forests and eucalyptus species trials.",
+          },
+          {
+            label: "Board Member, ATREE",
+            text: "He served on the Board of the Ashoka Trust for Research in Ecology and the Environment (ATREE), helping bridge scientific research with grassroots biodiversity conservation and community agroforestry.",
+          },
+          {
+            label: "Global Recognition",
+            text: "In recognition of his lifetime dedication to forest ecology and conservation science, he was honored with a Lifetime Achievement Award by the Association for Tropical Biology and Conservation (ATBC).",
+          },
+        ],
+      },
+    ],
+    closingNote: {
+      heading: "Legacy & Guidance at Dev Prabha Foundation",
+      text: "Dr. Rai’s deep expertise in community agroforestry, eco-restoration, and sustainable livelihoods directly informed the environmental and rural development vision of the Dev Prabha Foundation. His guidance helped shape initiatives focused on environmental sustainability, climate resilience, and harmonizing rural prosperity with ecological preservation.",
+    },
     socials: {
       linkedin: "https://linkedin.com",
       facebook: "https://www.facebook.com/devprabhafoundation/",
     },
   },
   {
+    slug: "shri-birendra-kunwar",
     name: "Shri Birendra Kunwar",
-    role: "Farmer, Social Worker",
+    role: "Founder & Executive Trustee | Farmer & Grassroots Social Worker",
+    subtitle: "Champion of Sustainable Agriculture, Farmer Welfare & Rural Empowerment",
     image: birendra,
     bio: "A dedicated farmer and grassroots social worker deeply rooted in rural India. He champions sustainable agriculture, farmer welfare, and community-led initiatives to strengthen village livelihoods.",
+    executiveSummary:
+      "Shri Birendra Kunwar is a dedicated agriculturist, grassroots social reformer, and a Founder & Executive Trustee of the Dev Prabha Foundation. Deeply rooted in the rural heartland of Bihar, he brings firsthand lived experience of agrarian life and community mobilization to the foundation's leadership. His practical wisdom ensures that every initiative under the foundation’s HELP (Health, Education, Livelihood, and Prosperity) framework remains accessible, culturally grounded, and directly impactful for the villagers it serves.",
+    sections: [
+      {
+        heading: "Grassroots Leadership & Rural Roots",
+        items: [
+          {
+            label: "Voice of the Farming Community",
+            text: "Having spent his life working the land and standing alongside fellow farmers in Bihar, Shri Kunwar possesses an intimate understanding of the economic, environmental, and infrastructural challenges faced by small and marginal landholders.",
+          },
+          {
+            label: "Community Mobilization",
+            text: "Operating on the ground in East Champaran and surrounding rural blocks, he plays a pivotal role in building trust between local communities and the foundation, ensuring high participation in welfare drives, health camps, and educational programs.",
+          },
+        ],
+      },
+      {
+        heading: "Key Focus Areas at Dev Prabha Foundation",
+        intro:
+          "As an Executive Trustee, Shri Birendra Kunwar guides the ground-level execution of the foundation's rural upliftment missions:",
+        items: [
+          {
+            label: "Sustainable Agriculture & Agro-Entrepreneurship",
+            text: "Advocating for eco-friendly farming practices, soil health preservation, and modern agricultural techniques that boost crop resilience and help farmers transition toward profitable agro-entrepreneurship.",
+          },
+          {
+            label: "Village Livelihoods & Self-Reliance",
+            text: "Championing community-led livelihood programs, rural skill development, and Self-Help Groups (SHGs) that create sustainable local income opportunities and reduce forced migration.",
+          },
+          {
+            label: "Access to Healthcare & Education",
+            text: "Facilitating grassroots outreach for the Sanjeevani Free Mega Medical Camps and supporting the development of the DevPrabha Memorial Hospital in Sugauli, ensuring that quality medical care and schooling reach the most underserved families.",
+          },
+        ],
+      },
+    ],
+    closingNote: {
+      heading: "Vision for Rural India",
+      text: "Shri Kunwar believes that lasting national development begins in the villages. By empowering farmers with sustainable tools, fair opportunities, and essential social infrastructure, he works tirelessly to foster self-reliant, dignified, and prosperous rural communities.",
+    },
     socials: {
       linkedin: "https://linkedin.com",
       facebook: "https://www.facebook.com/devprabhafoundation/",

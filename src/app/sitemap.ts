@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PROJECTS, WORKING_AREAS, GALLERY_IMAGES } from "@/data";
+import { PROJECTS, WORKING_AREAS, GALLERY_IMAGES, FOUNDERS } from "@/data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
 
@@ -98,5 +98,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.75,
     },
+    ...FOUNDERS.map((leader) => ({
+      url: `${BASE_URL}/leadership/${leader.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
   ];
 }
