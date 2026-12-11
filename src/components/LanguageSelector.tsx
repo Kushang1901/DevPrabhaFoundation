@@ -53,15 +53,23 @@ export default function LanguageSelector({ variant = "navbar" }: LanguageSelecto
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync active language from cookie on mount
+  // Sync active language across instances and from cookie on mount
   useEffect(() => {
     if (typeof document !== "undefined") {
       const match = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);
-      if (match && match[1]) {
+      if (match && match[1] && match[1] !== "en") {
         const found = INDIAN_LANGUAGES.find((l) => l.code === match[1]);
         if (found) setCurrentLang(found);
       }
     }
+
+    const handleSync = (e: Event) => {
+      const customEvent = e as CustomEvent<Language>;
+      if (customEvent.detail) {
+        setCurrentLang(customEvent.detail);
+      }
+    };
+    window.addEventListener("dpf-translate-language", handleSync);
 
     // Reset back to English only on browser unload/reload
     const handleBeforeUnload = () => {
@@ -69,7 +77,10 @@ export default function LanguageSelector({ variant = "navbar" }: LanguageSelecto
       document.cookie = "googtrans=/en/en; path=/;";
     };
     window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      window.removeEventListener("dpf-translate-language", handleSync);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
   }, []);
 
   // Ensure body top offset remains 0px without deleting Google's translation worker iframes
@@ -100,7 +111,13 @@ export default function LanguageSelector({ variant = "navbar" }: LanguageSelecto
     if (typeof window === "undefined") return;
 
     window.googleTranslateElementInit = () => {
-      if (!window.__googleTranslateInitialized && window.google?.translate?.TranslateElement) {
+      const container = document.getElementById("google_translate_element");
+      if (
+        container &&
+        !container.hasChildNodes() &&
+        !window.__googleTranslateInitialized &&
+        window.google?.translate?.TranslateElement
+      ) {
         new window.google.translate.TranslateElement(
           {
             pageLanguage: "en",
@@ -154,17 +171,40 @@ export default function LanguageSelector({ variant = "navbar" }: LanguageSelecto
     const targetCode = lang.code;
     const cookieVal = targetCode === "en" ? "/en/en" : `/en/${targetCode}`;
 
-    // Set Google Translate cookie on root path and domain
-    document.cookie = `googtrans=${cookieVal}; path=/;`;
-    document.cookie = `googtrans=${cookieVal}; domain=${window.location.hostname}; path=/;`;
+    // Set Google Translate cookie on root path (and domain if not localhost)
+    if (targetCode === "en") {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      document.cookie = "googtrans=/en/en; path=/;";
+    } else {
+      document.cookie = `googtrans=${cookieVal}; path=/;`;
+      if (window.location.hostname !== "localhost" && !window.location.hostname.startsWith("127.")) {
+        document.cookie = `googtrans=${cookieVal}; domain=${window.location.hostname}; path=/;`;
+      }
+    }
 
-    // Trigger select element change
+    // Trigger select element change with bubbling event
     const triggerCombo = () => {
       const select = document.querySelector<HTMLSelectElement>(".goog-te-combo");
       if (select) {
-        select.value = targetCode;
-        select.dispatchEvent(new Event("change"));
-        select.dispatchEvent(new Event("input"));
+        if (targetCode === "en") {
+          // Try Google's own restore button inside the banner iframe first, else reset select
+          const bannerIframe = document.querySelector<HTMLIFrameElement>(
+            "iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd"
+          );
+          const restoreBtn = bannerIframe?.contentDocument?.querySelector<HTMLElement>(
+            "button[id*='restore'], a[id*='restore']"
+          );
+          if (restoreBtn) {
+            restoreBtn.click();
+            return true;
+          }
+          select.value = "en";
+          if (select.value !== "en") select.value = "";
+        } else {
+          select.value = targetCode;
+        }
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        select.dispatchEvent(new Event("input", { bubbles: true }));
         return true;
       }
       return false;

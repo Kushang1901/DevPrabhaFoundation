@@ -303,7 +303,7 @@ export default function HomePage() {
 
                       {/* Main Headline */}
                       <h1
-                        className={`font-display font-black text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] text-white tracking-tight leading-[1.14] drop-shadow-md transition-all duration-700 delay-200 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                        className={`font-hero font-bold text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] text-white tracking-tight leading-[1.12] drop-shadow-md transition-all duration-700 delay-200 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                           }`}
                       >
                         {slide.desktopHeadline}
@@ -408,7 +408,7 @@ export default function HomePage() {
                   <div className="lg:hidden relative z-10 w-full flex-1 flex flex-col justify-center items-center text-center px-4 sm:px-6 py-10 sm:py-14 pb-14 sm:pb-18 space-y-3.5 sm:space-y-4 my-auto">
                     {/* Main Headline */}
                     <h1
-                      className={`font-display font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-[1.2] drop-shadow-md transition-all duration-700 delay-200 ease-out px-1 max-w-sm sm:max-w-md`}
+                      className={`font-hero font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-[1.18] drop-shadow-md transition-all duration-700 delay-200 ease-out px-1 max-w-sm sm:max-w-md`}
                     >
                       {slide.mobileHeadline}
                     </h1>

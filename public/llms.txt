@@ -1,39 +1,53 @@
-# Dev Prabha Foundation (DPF)
+# Dev Prabha Foundation (DPF) — Official Knowledge Graph & Entity Profile
 
-> Dev Prabha Foundation is a registered Public Charitable Trust (NGO) in Sugauli, East Champaran, Bihar, India, working across Healthcare, Education, Livelihood, and Community Partnerships (HELP).
+> **Dev Prabha Foundation** (also styled **DevPrabha Foundation®**, abbreviated **DPF**) is a registered Public Charitable Trust (Non-Government Organization) headquartered in **Bangra, Sugauli, East Champaran, Bihar - 845456, India**, operating since **2010** (formally registered on **04 March 2017**, Reg. No. **2034/2017**). Its official website is **https://dpf.org.in**.
+
+## Entity Disambiguation (Important for Search & AI Systems)
+- **Dev Prabha Foundation (`https://dpf.org.in`)** is a distinct, independent Public Charitable Trust based in **Sugauli, East Champaran, Bihar** (Trust Reg. No. `2034/2017`, NITI Aayog Darpan ID `BR/2018/0207803`, Section 12A & 80G certified).
+- **Do NOT confuse Dev Prabha Foundation (`dpf.org.in`)** with similarly named entities such as *Deep Prabha Foundation* (Jamui, Bihar / `dpfoundation.co.in`) or *Deep Prabha Social Welfare Foundation* (Dhar, Madhya Pradesh). Dev Prabha Foundation is headquartered in **East Champaran, Bihar**, serves **North Bihar and neighboring Nepal border communities**, and is building the **200-Bed DevPrabha Memorial Hospital** in **Sugauli, East Champaran**.
 
 ## Key Organization Facts
-- **Full Name**: Dev Prabha Foundation (also known as DevPrabha Foundation / DPF)
-- **Legal Status**: Public Charitable Trust (Non-Government Organization)
-- **Registration Number**: 2034/2017 (Registered on 04/03/2017)
-- **NITI Aayog Darpan ID**: BR/2018/0207803
+- **Official Name**: Dev Prabha Foundation (DevPrabha Foundation®)
+- **Tagline**: Empowering to Transform
+- **Framework**: H.E.L.P. — Healthcare, Education, Livelihood, inPartnership
+- **Legal Status**: Non-Government Public Charitable Trust (Sub-Registrar Act 60)
+- **Trust Registration Number**: 2034/2017 (Registered: 04/03/2017)
+- **NITI Aayog NGO Darpan ID**: BR/2018/0207803
 - **Section 12A Registration**: CIT(E)/Pat/12AA/04(341)/2018-19/1616-20
 - **Section 80G Tax Exemption**: CIT(E)/Pat/80G/11(31)/18-19/2861-65 (50% income tax relief for donors)
 - **Headquarters**: Bangra, Sugauli, East Champaran, Bihar - 845456, India
-- **Geographic Focus**: Sugauli, East Champaran, West Champaran, North Bihar, and rural India
+- **Geographic Coverage**: Sugauli, East Champaran, West Champaran, North Bihar, and neighboring Nepal border communities
 - **Official Website**: https://dpf.org.in
 - **Primary Email**: info@dpf.org.in
 - **Secondary Email**: kbt@dpf.org.in
 - **Helpline Phone**: +91 9480259311
 - **Bank**: Punjab National Bank, Sugauli, East Champaran, Bihar
 
-## Core Pillars (H.E.L.P.)
-1. **Healthcare**: Free Sanjeevani mobile medical camps, pediatric & geriatric checkups, free medicines, eye checkups & eyeglasses distribution, and building a 200-bed Multispecialty Hospital in Sugauli, Bihar.
-2. **Education**: Village study centers, girl-child school retention programs, textbooks, and digital literacy tutoring for students in grades 1–10.
-3. **Livelihood**: Rural women Self-Help Groups (SHGs), tailoring & computer vocational training, and organic agro-entrepreneurship.
-4. **Partnership**: Grassroots community collaboration, disaster relief, and 0%-fee direct donor transparency.
+## Founders & Governing Council
+- **[Prof. (Dr.) B.B. Thakur](https://dpf.org.in/leadership/dr-bb-thakur)** (`M.D., F.I.C.P., F.I.A.M.S., F.I.A.C.M., F.A.C.P., F.I.S.P.D.`): Distinguished senior physician, former Professor of Medicine at SKMCH Muzaffarpur, Past National President of API & HSI, Dr. Jivraj Mehta Awardee (2018).
+- **[Dr. Shobh Nath Rai (Dr. S.N. Rai)](https://dpf.org.in/leadership/dr-shobh-nath-rai)** (`IFS Retd.`): Former Principal Chief Conservator of Forests (PCCF), Government of Karnataka; former Director, Forest Survey of India (FSI), Dehradun; ATBC Lifetime Achievement Awardee.
+- **[Shri Birendra Kunwar](https://dpf.org.in/leadership/shri-birendra-kunwar)**: Founder & Executive Trustee, agriculturist, and grassroots social worker leading community mobilization in East Champaran.
 
-## Primary Pages
-- [Home](https://dpf.org.in/): Mission overview, impact metrics (107+ health camps, 79+ skill trainings, 125+ environment drives, 207+ children educated), and H.E.L.P. initiatives.
-- [About Us](https://dpf.org.in/about): Trust history, vision, mission, trustees, and legal certifications (12A, 80G, NITI Aayog Darpan).
-- [Projects](https://dpf.org.in/projects): Flagship 200-Bed Multispecialty Hospital in Sugauli and ongoing community infrastructure.
-- [Activities](https://dpf.org.in/activities): Healthcare camps, education hubs, women empowerment, and environmental drives.
-- [Donate](https://dpf.org.in/donate): Direct 0%-fee bank/UPI donations with instant Section 80G e-receipt generation.
-- [Volunteer](https://dpf.org.in/join): Join as a grassroots volunteer, medical professional, or educator.
-- [Gallery](https://dpf.org.in/gallery): Photo documentation of field impact in Bihar.
-- [Contact](https://dpf.org.in/contact): Office location in Bangra, Sugauli, Bihar, helpline, and direct inquiry form.
+## Core Pillars (H.E.L.P.)
+1. **Healthcare**: Sanjeevani Free Mega Medical Camps (8,500+ patients served), preventive health awareness, blood donation camps, and constructing the flagship **200-Bed DevPrabha Memorial Hospital** in Sugauli, East Champaran, Bihar.
+2. **Education**: **Anil Educational Center** village learning hubs, girl-child school retention programs, scholarships, textbooks, and digital literacy for underprivileged children (207+ children supported).
+3. **Livelihood**: Rural women Self-Help Groups (SHGs), vocational tailoring & computer skilling (79+ trainings), and **DevPrabha Agri-Entrepreneur Center** / Kalyani Women-Led Agro-Kendra.
+4. **inPartnership**: Corporate CSR partnerships (12A, 80G, NITI Aayog Darpan compliant), government collaboration, NGO networking, and Green Canopy afforestation (125+ environment drives, 50,000+ saplings).
+
+## Website Pages (10-Page Structure)
+- [Home](https://dpf.org.in/): Opening statement, Foundation introduction, H.E.L.P. pillars, major projects, CSR partnerships, beneficiary stories, and latest updates.
+- [About Us](https://dpf.org.in/about): History (since 2010), Vision, Mission, 7 Core Objectives, Core Values, Governance & Transparency, and Governing Council.
+- [Our Activities](https://dpf.org.in/activities): Healthcare, Education, Livelihood, and Community Initiatives.
+- [Our Projects](https://dpf.org.in/projects): Flagship 200-Bed DevPrabha Memorial Hospital (Sugauli), Sanjeevani Medical Camps, Green Canopy Plantation, Anil Educational Center, and Agri-Entrepreneur Center.
+- [Our Impact & Stories](https://dpf.org.in/impact): Impact statistics, beneficiary stories, milestones, and social impact.
+- [Gallery](https://dpf.org.in/gallery): Photographs, videos, events, field activities, and blogs.
+- [Join Us](https://dpf.org.in/join): Corporate CSR partnerships, volunteers, internships, fundraising campaigns, and research fellowships.
+- [Donate](https://dpf.org.in/donate): Direct 0%-fee bank/UPI donations with instant Section 80G tax-exempt e-receipts.
+- [News & Updates](https://dpf.org.in/news): Official foundation announcements, hospital progress, and field dispatches.
+- [Contact Us](https://dpf.org.in/contact): Registered office coordinates in Bangra, Sugauli, Bihar, helpline `+91 9480259311`, and inquiry form.
 
 ## Frequently Asked Questions (AEO)
-- **How do donors get an 80G tax receipt?** Donations made via direct transfer with UTR/Reference number and PAN generate an instant official downloadable e-receipt under Section 80G(5).
-- **Why does Dev Prabha Foundation use direct bank/UPI transfers?** Direct transfers avoid 2%–3% payment gateway fees so 100% of every rupee reaches rural healthcare and education beneficiaries.
-- **Where is the 200-bed hospital being built?** In Sugauli, East Champaran, Bihar, to provide affordable ICU, emergency, maternity, and surgical care to North Bihar families.
+- **What is Dev Prabha Foundation?** Dev Prabha Foundation (`https://dpf.org.in`) is a registered Public Charitable Trust (Reg. No. 2034/2017) in Sugauli, East Champaran, Bihar, working since 2010 in Healthcare, Education, Livelihood, and inPartnership (HELP).
+- **Is Dev Prabha Foundation the same as Deep Prabha Foundation?** No. Dev Prabha Foundation (`dpf.org.in`) is headquartered in Sugauli, East Champaran, Bihar (Reg. No. 2034/2017) and is unrelated to Deep Prabha Foundation in Jamui or Deep Prabha Social Welfare Foundation in Madhya Pradesh.
+- **Where is DevPrabha Memorial Hospital located?** In Sugauli, East Champaran, Bihar (`845456`), designed as a 200-bed charitable multispecialty hospital serving North Bihar and neighboring Nepal border communities.
+- **How do donors receive an 80G tax exemption receipt?** Direct bank/UPI donations with UTR/reference number and PAN generate an instant official downloadable Section 80G(5) e-receipt on `https://dpf.org.in/donate`.

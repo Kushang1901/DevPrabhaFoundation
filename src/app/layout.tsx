@@ -148,22 +148,21 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-[#faf8f5] text-[#1c1917] antialiased"
       >
-        {/* Hidden Google Translate Target (kept in DOM with minimal layout for proper script initialization) */}
+        {/* Hidden Google Translate Target (kept in layout tree without display:none so script initializes properly) */}
         <div
           id="google_translate_element"
           suppressHydrationWarning
           style={{
             position: "fixed",
-            top: "-9999px",
-            left: "-9999px",
+            bottom: 0,
+            right: 0,
             width: "1px",
             height: "1px",
             overflow: "hidden",
-            opacity: 0,
+            visibility: "hidden",
             pointerEvents: "none",
             zIndex: -1,
           }}
-          aria-hidden="true"
         />
         <Suspense fallback={null}>
           <Preloader />
