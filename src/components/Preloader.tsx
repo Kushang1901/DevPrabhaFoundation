@@ -26,7 +26,7 @@ export default function Preloader() {
         setLoading(false);
         try {
           sessionStorage.setItem("dpf_preloaded", "1");
-        } catch {}
+        } catch { }
       }, 120);
 
       const unmountTimer = setTimeout(() => {
@@ -70,11 +70,10 @@ export default function Preloader() {
   return (
     <div
       aria-hidden={!loading}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf8f5] select-none transition-all duration-300 ease-out ${
-        loading
-          ? "opacity-100 pointer-events-auto"
-          : "opacity-0 pointer-events-none scale-105"
-      }`}
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf8f5] select-none transition-all duration-300 ease-out ${loading
+        ? "opacity-100 pointer-events-auto"
+        : "opacity-0 pointer-events-none scale-105"
+        }`}
     >
       <div className="relative flex flex-col items-center">
         {/* Animated Emblem Badge */}

@@ -278,9 +278,8 @@ export default function LanguageSelector({ variant = "navbar" }: LanguageSelecto
                   <button
                     key={lang.code}
                     onClick={() => handleSelectLanguage(lang)}
-                    className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
-                      isSelected ? "bg-emerald-50 text-emerald-800 font-bold" : "hover:bg-stone-50 text-stone-700"
-                    }`}
+                    className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${isSelected ? "bg-emerald-50 text-emerald-800 font-bold" : "hover:bg-stone-50 text-stone-700"
+                      }`}
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-semibold">{lang.native}</span>
@@ -344,11 +343,10 @@ export default function LanguageSelector({ variant = "navbar" }: LanguageSelecto
                   <button
                     key={lang.code}
                     onClick={() => handleSelectLanguage(lang)}
-                    className={`w-full flex items-center justify-between px-3.5 py-2 text-left transition-colors ${
-                      isSelected
-                        ? "bg-emerald-50 text-emerald-800 font-bold"
-                        : "hover:bg-stone-50 text-stone-700"
-                    }`}
+                    className={`w-full flex items-center justify-between px-3.5 py-2 text-left transition-colors ${isSelected
+                      ? "bg-emerald-50 text-emerald-800 font-bold"
+                      : "hover:bg-stone-50 text-stone-700"
+                      }`}
                   >
                     <div className="flex flex-col">
                       <span className="text-xs font-semibold">{lang.native}</span>

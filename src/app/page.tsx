@@ -943,11 +943,10 @@ export default function HomePage() {
               <Link
                 href="/gallery"
                 key={index}
-                className={`relative rounded-3xl overflow-hidden bg-[#f5f2eb] group border border-[#e7e5e4] hover:border-[#168BDE] shadow-soft hover:shadow-soft-lg transition-all duration-300 ${
-                  isHeroTile
-                    ? "col-span-2 lg:row-span-2 min-h-[240px] sm:min-h-[300px] lg:min-h-0"
-                    : "col-span-1 aspect-[4/3] lg:aspect-auto"
-                }`}
+                className={`relative rounded-3xl overflow-hidden bg-[#f5f2eb] group border border-[#e7e5e4] hover:border-[#168BDE] shadow-soft hover:shadow-soft-lg transition-all duration-300 ${isHeroTile
+                  ? "col-span-2 lg:row-span-2 min-h-[240px] sm:min-h-[300px] lg:min-h-0"
+                  : "col-span-1 aspect-[4/3] lg:aspect-auto"
+                  }`}
               >
                 <img
                   src={img.src}

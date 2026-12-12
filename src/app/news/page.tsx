@@ -72,11 +72,10 @@ export default function NewsPage() {
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id)}
-                className={`inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#1b4332] text-white shadow-soft"
-                    : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
-                }`}
+                className={`inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${isActive
+                  ? "bg-[#1b4332] text-white shadow-soft"
+                  : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
+                  }`}
               >
                 <Icon size={14} className={isActive ? "text-amber-300" : "text-[#b45309]"} />
                 <span>{tab.label}</span>
@@ -163,9 +162,8 @@ export default function NewsPage() {
           </form>
           {subStatus && (
             <div
-              className={`inline-flex items-center space-x-1.5 text-xs font-semibold ${
-                subStatus.success ? "text-emerald-700" : "text-rose-600"
-              }`}
+              className={`inline-flex items-center space-x-1.5 text-xs font-semibold ${subStatus.success ? "text-emerald-700" : "text-rose-600"
+                }`}
             >
               {subStatus.success ? <CheckCircle size={14} /> : <AlertCircle size={14} />}
               <span>{subStatus.message}</span>

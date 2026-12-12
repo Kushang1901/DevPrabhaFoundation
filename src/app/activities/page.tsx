@@ -120,11 +120,10 @@ export default function ActivitiesPage() {
               <button
                 key={tab.id}
                 onClick={() => setActivePillar(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#1b4332] text-white shadow-soft"
-                    : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
-                }`}
+                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${isActive
+                  ? "bg-[#1b4332] text-white shadow-soft"
+                  : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
+                  }`}
               >
                 {tab.label}
               </button>

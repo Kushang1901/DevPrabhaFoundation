@@ -79,7 +79,7 @@ export default function DonatePage() {
 
         {/* Main Donation Container */}
         <div className="max-w-4xl mx-auto">
-          <DonationModal isOpen={true} onClose={() => {}} embedMode={true} />
+          <DonationModal isOpen={true} onClose={() => { }} embedMode={true} />
         </div>
 
         {/* Transparency & Direct Account Summary Cards */}
@@ -171,11 +171,10 @@ export default function DonatePage() {
               return (
                 <div
                   key={index}
-                  className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
-                    isOpen
-                      ? "border-[#1b4332]/40 shadow-soft"
-                      : "border-[#e7e5e4] hover:border-stone-300 shadow-2xs hover:shadow-soft"
-                  }`}
+                  className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen
+                    ? "border-[#1b4332]/40 shadow-soft"
+                    : "border-[#e7e5e4] hover:border-stone-300 shadow-2xs hover:shadow-soft"
+                    }`}
                 >
                   <button
                     type="button"
@@ -184,31 +183,28 @@ export default function DonatePage() {
                     aria-expanded={isOpen}
                   >
                     <span
-                      className={`font-bold text-sm sm:text-[15px] transition-colors pr-4 ${
-                        isOpen
-                          ? "text-[#1b4332]"
-                          : "text-stone-900 group-hover:text-[#1b4332]"
-                      }`}
+                      className={`font-bold text-sm sm:text-[15px] transition-colors pr-4 ${isOpen
+                        ? "text-[#1b4332]"
+                        : "text-stone-900 group-hover:text-[#1b4332]"
+                        }`}
                     >
                       {faq.question}
                     </span>
                     <div
-                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isOpen
-                          ? "bg-[#1b4332] text-white rotate-180"
-                          : "bg-stone-100 text-stone-500 group-hover:bg-stone-200 group-hover:text-stone-800"
-                      }`}
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${isOpen
+                        ? "bg-[#1b4332] text-white rotate-180"
+                        : "bg-stone-100 text-stone-500 group-hover:bg-stone-200 group-hover:text-stone-800"
+                        }`}
                     >
                       <ChevronDown size={18} />
                     </div>
                   </button>
 
                   <div
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }`}
+                    className={`grid transition-all duration-300 ease-in-out ${isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <div className="px-5 pb-5 sm:px-6 sm:pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100/90">

@@ -204,11 +204,10 @@ export default async function LeadershipProfilePage({ params }: PageProps) {
                 <section
                   key={idx}
                   id={`section-${idx}`}
-                  className={`rounded-3xl p-6 sm:p-8 border shadow-soft space-y-5 ${
-                    isWarmAccent
-                      ? "bg-[#f5f2eb]/70 border-[#e7e5e4]"
-                      : "bg-white border-[#e7e5e4]"
-                  }`}
+                  className={`rounded-3xl p-6 sm:p-8 border shadow-soft space-y-5 ${isWarmAccent
+                    ? "bg-[#f5f2eb]/70 border-[#e7e5e4]"
+                    : "bg-white border-[#e7e5e4]"
+                    }`}
                 >
                   <div className="flex items-center justify-between border-b border-stone-200/80 pb-3">
                     <h2 className="font-display font-bold text-xl sm:text-2xl text-[#1b4332]">
