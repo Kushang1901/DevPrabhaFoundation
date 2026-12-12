@@ -8,10 +8,6 @@ import Preloader from "@/components/Preloader";
 import TranslationLoader from "@/components/TranslationLoader";
 import BackToTop from "@/components/BackToTop";
 import StructuredData from "@/components/StructuredData";
-import ServiceDownPage from "@/components/ServiceDownPage";
-
-// Set NEXT_PUBLIC_SITE_ACTIVE=true in environment variables (or change this to false) to restore the site.
-const SITE_DOWN = process.env.NEXT_PUBLIC_SITE_ACTIVE !== "true";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
 
@@ -19,7 +15,7 @@ export const viewport: Viewport = {
   themeColor: "#1b4332",
 };
 
-const siteMetadata: Metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Dev Prabha Foundation | Healthcare, Education & Livelihood in Bihar",
@@ -123,34 +119,11 @@ const siteMetadata: Metadata = {
   },
 };
 
-export function generateMetadata(): Metadata {
-  if (SITE_DOWN) {
-    return {
-      title: "404: Service Unavailable",
-      description: "This website is temporarily down due to pending service payment.",
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
-  }
-  return siteMetadata;
-}
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  if (SITE_DOWN) {
-    return (
-      <html lang="en">
-        <body className="min-h-screen bg-[#0a0a0a] text-[#ededed] antialiased">
-          <ServiceDownPage />
-        </body>
-      </html>
-    );
-  }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
