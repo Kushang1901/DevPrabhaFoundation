@@ -164,7 +164,7 @@ export default function ImpactPage() {
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
             <Link
               href="/donate"
-              className="inline-flex items-center justify-center space-x-2 bg-[#b45309] hover:bg-[#92400e] text-white font-bold px-6 py-3.5 rounded-full shadow-lg text-xs uppercase tracking-wider transition-all"
+              className="inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold px-6 py-3.5 rounded-full shadow-lg text-xs uppercase tracking-wider transition-all"
             >
               <HeartHandshake size={15} />
               <span>Support Our Impact</span>

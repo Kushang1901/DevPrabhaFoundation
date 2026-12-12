@@ -388,7 +388,7 @@ export default function HomePage() {
                       >
                         <Link
                           href={slide.primaryCtaLink}
-                          className="inline-flex items-center justify-center space-x-2 bg-[#b45309] hover:bg-[#92400e] text-white font-bold px-7 py-3.5 rounded-full shadow-lg transition-all hover:scale-105 active:scale-95 text-xs uppercase tracking-wider"
+                          className="inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold px-7 py-3.5 rounded-full shadow-lg transition-all hover:scale-105 active:scale-95 text-xs uppercase tracking-wider"
                         >
                           <Heart size={14} className="fill-white" />
                           <span>{slide.primaryCtaText}</span>
@@ -492,7 +492,7 @@ export default function HomePage() {
                     >
                       <Link
                         href={slide.primaryCtaLink}
-                        className="w-full inline-flex items-center justify-center space-x-2 bg-[#b45309] hover:bg-[#92400e] text-white font-bold py-3 px-5 rounded-full shadow-md text-xs uppercase tracking-wider active:scale-95 transition-transform"
+                        className="w-full inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold py-3 px-5 rounded-full shadow-md text-xs uppercase tracking-wider active:scale-95 transition-transform"
                       >
                         <Heart size={14} className="fill-white" />
                         <span>{slide.primaryCtaText}</span>
@@ -646,7 +646,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/donate"
-              className="inline-flex items-center justify-center space-x-2 bg-[#b45309] hover:bg-[#92400e] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+              className="inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
             >
               <Heart size={14} className="fill-white" />
               <span>Support Our Mission</span>
@@ -792,15 +792,13 @@ export default function HomePage() {
                 <Link
                   key={area.id}
                   href="/activities"
-                  className={`bg-white rounded-3xl border border-[#e7e5e4] hover:border-[#1b4332]/35 overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group ${
-                    isFeatured ? "lg:col-span-3 sm:flex-row" : "lg:col-span-2"
-                  }`}
+                  className={`bg-white rounded-3xl border border-[#e7e5e4] hover:border-[#1b4332]/35 overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group ${isFeatured ? "lg:col-span-3 sm:flex-row" : "lg:col-span-2"
+                    }`}
                 >
                   {/* Image Container */}
                   <div
-                    className={`relative overflow-hidden shrink-0 ${
-                      isFeatured ? "h-48 sm:h-auto sm:w-5/12" : "h-44 w-full"
-                    }`}
+                    className={`relative overflow-hidden shrink-0 ${isFeatured ? "h-48 sm:h-auto sm:w-5/12" : "h-44 w-full"
+                      }`}
                   >
                     <img
                       src={area.image}
@@ -819,8 +817,8 @@ export default function HomePage() {
                   <div className={`p-5 sm:p-6 flex-1 flex flex-col justify-between relative ${isFeatured ? "" : ""}`}>
                     <div>
                       <div className="flex items-center space-x-3 mb-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#fef3c7] border border-[#b45309]/20 flex items-center justify-center shrink-0 group-hover:bg-[#1b4332] transition-colors">
-                          {getIconWidget(area.icon, "text-[#b45309] group-hover:text-amber-300 transition-colors", 19)}
+                        <div className="w-10 h-10 rounded-xl bg-[#168BDE]/10 border border-[#168BDE]/25 flex items-center justify-center shrink-0 group-hover:bg-[#168BDE] transition-colors">
+                          {getIconWidget(area.icon, "text-[#168BDE] group-hover:text-white transition-colors", 19)}
                         </div>
                         <h3 className="font-display font-bold text-base sm:text-lg text-[#1b4332] leading-snug group-hover:text-[#b45309] transition-colors">
                           {area.title}
@@ -873,7 +871,7 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#1b4332] flex items-center space-x-1 shadow">
-                  <MapPin size={11} className="text-[#b45309]" />
+                  <MapPin size={11} className="text-[#168BDE]" />
                   <span>{project.location}</span>
                 </div>
               </div>
@@ -897,7 +895,7 @@ export default function HomePage() {
                   </span>
                   <Link
                     href="/projects"
-                    className="text-xs font-bold text-[#b45309] hover:underline flex items-center space-x-1"
+                    className="text-xs font-bold text-[#168BDE] hover:underline flex items-center space-x-1"
                   >
                     <span>Read Details</span>
                     <ArrowRight size={13} />
@@ -945,7 +943,7 @@ export default function HomePage() {
               <Link
                 href="/gallery"
                 key={index}
-                className={`relative rounded-3xl overflow-hidden bg-[#f5f2eb] group border border-[#e7e5e4] hover:border-[#1b4332]/40 shadow-soft hover:shadow-soft-lg transition-all duration-300 ${
+                className={`relative rounded-3xl overflow-hidden bg-[#f5f2eb] group border border-[#e7e5e4] hover:border-[#168BDE] shadow-soft hover:shadow-soft-lg transition-all duration-300 ${
                   isHeroTile
                     ? "col-span-2 lg:row-span-2 min-h-[240px] sm:min-h-[300px] lg:min-h-0"
                     : "col-span-1 aspect-[4/3] lg:aspect-auto"

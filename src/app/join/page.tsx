@@ -195,11 +195,10 @@ export default function JoinPage() {
               <div
                 key={track.id}
                 onClick={() => setVolunteerForm({ ...volunteerForm, track: track.id })}
-                className={`cursor-pointer rounded-3xl p-6 border transition-all flex flex-col justify-between space-y-4 ${
-                  isSelected
-                    ? "bg-white border-[#1b4332] ring-2 ring-[#1b4332]/15 shadow-soft"
-                    : "bg-white border-[#e7e5e4] hover:border-stone-300 shadow-soft"
-                }`}
+                className={`cursor-pointer rounded-3xl p-6 border transition-all flex flex-col justify-between space-y-4 ${isSelected
+                  ? "bg-white border-[#1b4332] ring-2 ring-[#1b4332]/15 shadow-soft"
+                  : "bg-white border-[#e7e5e4] hover:border-stone-300 shadow-soft"
+                  }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -207,11 +206,10 @@ export default function JoinPage() {
                       <Icon size={20} />
                     </div>
                     <span
-                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
-                        isSelected
-                          ? "bg-[#1b4332] text-white"
-                          : "bg-[#f5f2eb] text-stone-600"
-                      }`}
+                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${isSelected
+                        ? "bg-[#1b4332] text-white"
+                        : "bg-[#f5f2eb] text-stone-600"
+                        }`}
                     >
                       {isSelected ? "Selected" : "Select Track"}
                     </span>
@@ -439,11 +437,10 @@ export default function JoinPage() {
 
               {volunteerStatus && (
                 <div
-                  className={`p-3.5 rounded-2xl text-xs font-bold space-y-2 ${
-                    volunteerStatus.success
-                      ? "bg-emerald-50 text-emerald-800 border border-emerald-100"
-                      : "bg-rose-50 text-rose-500 border border-rose-100"
-                  }`}
+                  className={`p-3.5 rounded-2xl text-xs font-bold space-y-2 ${volunteerStatus.success
+                    ? "bg-emerald-50 text-emerald-800 border border-emerald-100"
+                    : "bg-rose-50 text-rose-500 border border-rose-100"
+                    }`}
                 >
                   <div className="flex items-center space-x-2">
                     {volunteerStatus.success ? (
@@ -473,7 +470,7 @@ export default function JoinPage() {
                 <button
                   type="submit"
                   disabled={isVolunteering}
-                  className="w-full sm:w-3/4 md:w-2/3 bg-[#1b4332] hover:bg-[#143527] text-white py-3.5 px-8 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-soft active:scale-95 text-xs sm:text-sm cursor-pointer"
+                  className="w-full sm:w-3/4 md:w-2/3 bg-[#071A57] hover:bg-[#0a2472] text-white py-3.5 px-8 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-soft active:scale-95 text-xs sm:text-sm cursor-pointer"
                 >
                   {isVolunteering ? (
                     <span className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin block" />

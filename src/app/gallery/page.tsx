@@ -100,11 +100,11 @@ export default function GalleryPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#1b4332] text-white shadow-soft"
-                    : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
+                    ? "bg-[#168BDE] text-white shadow-soft"
+                    : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#168BDE]/50 hover:text-[#168BDE]"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-amber-300" : "text-[#b45309]"} />
+                <Icon size={14} className={isActive ? "text-white" : "text-[#168BDE]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -118,7 +118,7 @@ export default function GalleryPage() {
               <div
                 key={index}
                 onClick={() => openLightbox(index)}
-                className="group relative overflow-hidden rounded-3xl bg-stone-900 border border-[#e7e5e4] shadow-soft hover:shadow-soft-lg hover:-translate-y-1 cursor-pointer transition-all duration-300"
+                className="group relative overflow-hidden rounded-3xl bg-stone-900 border border-[#e7e5e4] hover:border-[#168BDE] shadow-soft hover:shadow-soft-lg hover:-translate-y-1 cursor-pointer transition-all duration-300"
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
@@ -394,7 +394,7 @@ export default function GalleryPage() {
                     onClick={() => setDisplayIndex(idx)}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       displayIndex === idx
-                        ? "w-6 bg-[#b45309]"
+                        ? "w-6 bg-[#168BDE]"
                         : "w-1.5 bg-white/25 hover:bg-white/50"
                     }`}
                     aria-label={`View photo ${idx + 1}`}

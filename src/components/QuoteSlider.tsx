@@ -64,9 +64,8 @@ export default function QuoteSlider() {
                 <div
                   key={originalIndex}
                   id={`quote-slide-${originalIndex}`}
-                  className={`w-full shrink-0 px-2 sm:px-6 min-h-[115px] sm:min-h-[125px] flex flex-col items-center justify-center transition-all duration-700 ${
-                    isActive ? "opacity-100 scale-100" : "opacity-30 scale-95"
-                  }`}
+                  className={`w-full shrink-0 px-2 sm:px-6 min-h-[115px] sm:min-h-[125px] flex flex-col items-center justify-center transition-all duration-700 ${isActive ? "opacity-100 scale-100" : "opacity-30 scale-95"
+                    }`}
                 >
                   <blockquote className="font-serif text-lg sm:text-xl md:text-2xl italic leading-relaxed text-stone-100 max-w-3xl mx-auto">
                     &ldquo;{quote.text}&rdquo;
@@ -107,9 +106,8 @@ export default function QuoteSlider() {
                 id={`quote-dot-${index}`}
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
-                  currentIndex === index ? "w-6 bg-[#b45309]" : "w-2 bg-stone-600 hover:bg-stone-500"
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${currentIndex === index ? "w-6 bg-[#b45309]" : "w-2 bg-stone-600 hover:bg-stone-500"
+                  }`}
                 title={`Skip to quote ${index + 1}`}
                 aria-label={`Go to quote ${index + 1}`}
               />

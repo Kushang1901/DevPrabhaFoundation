@@ -159,7 +159,7 @@ export default function Navbar() {
                 <LanguageSelector variant="navbar" />
                 <Link
                   href="/donate"
-                  className="px-3.5 xl:px-4 py-1.5 xl:py-2 rounded-full bg-[#b45309] hover:bg-[#92400e] text-white font-bold text-[10.5px] xl:text-[11.5px] uppercase tracking-wider shadow-soft hover:shadow-soft-lg active:scale-95 transition-all flex items-center space-x-1.5 whitespace-nowrap"
+                  className="px-3.5 xl:px-4 py-1.5 xl:py-2 rounded-full bg-[#071A57] hover:bg-[#0a2472] text-white font-bold text-[10.5px] xl:text-[11.5px] uppercase tracking-wider shadow-soft hover:shadow-soft-lg active:scale-95 transition-all flex items-center space-x-1.5 whitespace-nowrap"
                 >
                   <Heart size={13} className="fill-white" />
                   <span>Donate Direct</span>
@@ -275,7 +275,7 @@ export default function Navbar() {
           <Link
             href="/donate"
             onClick={() => setIsOpen(false)}
-            className="w-full py-3.5 px-4 rounded-2xl bg-[#b45309] hover:bg-[#92400e] text-white font-bold text-xs uppercase tracking-wider shadow-soft flex items-center justify-center space-x-2 transition-all active:scale-95"
+            className="w-full py-3.5 px-4 rounded-2xl bg-[#071A57] hover:bg-[#0a2472] text-white font-bold text-xs uppercase tracking-wider shadow-soft flex items-center justify-center space-x-2 transition-all active:scale-95"
           >
             <Heart size={15} className="fill-white" />
             <span>Donate Direct & Get 80G Receipt</span>

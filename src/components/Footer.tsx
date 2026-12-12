@@ -148,7 +148,7 @@ export default function Footer() {
                   >
                     {TRUST_DETAILS.contactEmail}
                   </a>
-                 
+
                 </div>
               </div>
 
@@ -201,7 +201,7 @@ export default function Footer() {
 
               <Link
                 href="/donate"
-                className="w-full mt-2 inline-flex items-center justify-center space-x-1.5 bg-[#b45309] hover:bg-[#92400e] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all shadow-soft"
+                className="w-full mt-2 inline-flex items-center justify-center space-x-1.5 bg-[#071A57] hover:bg-[#0a2472] border border-white/15 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all shadow-soft"
               >
                 <Heart size={13} className="fill-white" />
                 <span>Donate Direct & Get 80G Receipt</span>

@@ -46,18 +46,17 @@ export default function ProjectsPage() {
             <div
               key={project.id}
               className={`bg-white rounded-3xl p-6 md:p-8 border shadow-soft grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${
-                index === 0 ? "border-[#b45309]/40 ring-1 ring-[#b45309]/10" : "border-[#e7e5e4]"
+                index === 0 ? "border-[#168BDE]/40 ring-1 ring-[#168BDE]/15" : "border-[#e7e5e4]"
               }`}
             >
               {/* Project Details */}
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span
-                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                      project.status === "ongoing"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-amber-100 text-[#b45309]"
-                    }`}
+                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${project.status === "ongoing"
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-amber-100 text-[#b45309]"
+                      }`}
                   >
                     {project.status === "ongoing" ? "Ongoing Project" : "Proposed Project"}
                   </span>
@@ -67,7 +66,7 @@ export default function ProjectsPage() {
                     </span>
                   )}
                   <div className="flex items-center space-x-1.5 text-xs font-mono text-stone-500">
-                    <MapPin size={13} className="text-[#b45309] shrink-0" />
+                    <MapPin size={13} className="text-[#168BDE] shrink-0" />
                     <span>{project.location}</span>
                   </div>
                 </div>
@@ -83,7 +82,7 @@ export default function ProjectsPage() {
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Link
                     href="/donate"
-                    className="bg-[#b45309] hover:bg-[#92400e] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-soft hover:scale-[1.01] transition-all flex items-center space-x-1.5"
+                    className="bg-[#071A57] hover:bg-[#0a2472] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-soft hover:scale-[1.01] transition-all flex items-center space-x-1.5"
                   >
                     <span>Fund This Project</span>
                     <ArrowRight size={14} />
@@ -129,7 +128,7 @@ export default function ProjectsPage() {
               </div>
               <Link
                 href="/donate"
-                className="bg-[#b45309] hover:bg-[#92400e] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-soft transition-all inline-flex items-center space-x-1.5 self-start md:self-center shrink-0"
+                className="bg-[#071A57] hover:bg-[#0a2472] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow-soft transition-all inline-flex items-center space-x-1.5 self-start md:self-center shrink-0"
               >
                 <span>Support Education</span>
                 <ArrowRight size={14} />

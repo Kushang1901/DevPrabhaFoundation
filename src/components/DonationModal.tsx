@@ -455,8 +455,8 @@ export default function DonationModal({
         >
           <span
             className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === "details"
-                ? "bg-[#b45309] text-white"
-                : "bg-stone-200 text-stone-700"
+              ? "bg-[#b45309] text-white"
+              : "bg-stone-200 text-stone-700"
               }`}
           >
             1
@@ -470,8 +470,8 @@ export default function DonationModal({
         >
           <span
             className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === "payment"
-                ? "bg-[#b45309] text-white"
-                : "bg-stone-200 text-stone-700"
+              ? "bg-[#b45309] text-white"
+              : "bg-stone-200 text-stone-700"
               }`}
           >
             2
@@ -485,8 +485,8 @@ export default function DonationModal({
         >
           <span
             className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${step === "success"
-                ? "bg-emerald-600 text-white"
-                : "bg-slate-200 text-slate-700"
+              ? "bg-emerald-600 text-white"
+              : "bg-slate-200 text-slate-700"
               }`}
           >
             3
@@ -519,11 +519,10 @@ export default function DonationModal({
                       setCustomAmount("");
                       setAmount(cur === "INR" ? 1001 : 50);
                     }}
-                    className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
-                      currency === cur
-                        ? "bg-[#1b4332] text-white border-[#1b4332] shadow-soft"
-                        : "bg-[#faf8f5] text-stone-700 border-[#e7e5e4] hover:bg-[#f5f2eb]"
-                    }`}
+                    className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition-all cursor-pointer ${currency === cur
+                      ? "bg-[#1b4332] text-white border-[#1b4332] shadow-soft"
+                      : "bg-[#faf8f5] text-stone-700 border-[#e7e5e4] hover:bg-[#f5f2eb]"
+                      }`}
                   >
                     {cur === "INR" ? "₹ INR (Indian)" : "$ USD (USA)"}
                   </button>
@@ -541,11 +540,10 @@ export default function DonationModal({
                     key={freq}
                     type="button"
                     onClick={() => setFrequency(freq)}
-                    className={`py-2.5 px-2 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
-                      frequency === freq
-                        ? "bg-[#fef3c7] text-[#b45309] border-[#b45309] shadow-soft"
-                        : "bg-[#faf8f5] text-stone-700 border-[#e7e5e4] hover:bg-[#f5f2eb]"
-                    }`}
+                    className={`py-2.5 px-2 rounded-xl font-bold text-xs border transition-all cursor-pointer ${frequency === freq
+                      ? "bg-[#fef3c7] text-[#b45309] border-[#b45309] shadow-soft"
+                      : "bg-[#faf8f5] text-stone-700 border-[#e7e5e4] hover:bg-[#f5f2eb]"
+                      }`}
                   >
                     {freq}
                   </button>
@@ -569,8 +567,8 @@ export default function DonationModal({
                   type="button"
                   onClick={() => handlePresetSelect(preset)}
                   className={`py-3 px-3 rounded-2xl font-bold text-center border transition-all cursor-pointer ${amount === preset && !customAmount
-                      ? "bg-[#fef3c7] border-[#b45309] text-[#b45309] shadow-soft scale-[1.02]"
-                      : "bg-[#faf8f5] border-[#e7e5e4] text-stone-700 hover:bg-[#f5f2eb] hover:border-stone-300"
+                    ? "bg-[#fef3c7] border-[#b45309] text-[#b45309] shadow-soft scale-[1.02]"
+                    : "bg-[#faf8f5] border-[#e7e5e4] text-stone-700 hover:bg-[#f5f2eb] hover:border-stone-300"
                     }`}
                 >
                   {currency === "INR"
@@ -597,8 +595,8 @@ export default function DonationModal({
                 value={customAmount}
                 onChange={(e) => handleCustomChange(e.target.value)}
                 className={`w-full pl-9 pr-10 py-3 bg-[#faf8f5] border rounded-2xl text-sm font-semibold focus:outline-none transition-all text-stone-800 ${customAmount && amount > 0
-                    ? "border-[#b45309] bg-[#fffbeb] ring-2 ring-amber-500/20"
-                    : "border-[#e7e5e4] focus:border-[#b45309] focus:ring-2 focus:ring-amber-500/20"
+                  ? "border-[#b45309] bg-[#fffbeb] ring-2 ring-amber-500/20"
+                  : "border-[#e7e5e4] focus:border-[#b45309] focus:ring-2 focus:ring-amber-500/20"
                   }`}
               />
               {customAmount && (
@@ -798,7 +796,7 @@ export default function DonationModal({
             type="button"
             disabled={isCreatingSession}
             onClick={handleProceedToPayment}
-            className="w-full bg-[#b45309] hover:bg-[#92400e] disabled:opacity-75 text-white font-bold py-3.5 px-6 rounded-2xl shadow-soft-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] cursor-pointer"
+            className="w-full bg-[#071A57] hover:bg-[#0a2472] disabled:opacity-75 text-white font-bold py-3.5 px-6 rounded-2xl shadow-soft-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] cursor-pointer"
           >
             <span>
               {isCreatingSession
@@ -866,11 +864,10 @@ export default function DonationModal({
                       Scan with any UPI App
                     </span>
                     <div
-                      className={`mt-2 inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold ${
-                        qrTimeLeft <= 60
-                          ? "bg-rose-50 text-rose-700 border border-rose-200"
-                          : "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                      }`}
+                      className={`mt-2 inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold ${qrTimeLeft <= 60
+                        ? "bg-rose-50 text-rose-700 border border-rose-200"
+                        : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                        }`}
                     >
                       <Clock size={12} />
                       <span>QR Valid: {formatTimer(qrTimeLeft)}</span>
