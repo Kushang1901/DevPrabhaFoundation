@@ -247,7 +247,10 @@ export default function DonationModal({
       const res = await fetch("/api/donate/confirm-mobile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: donationId, phone: confirmPhone }),
+        body: JSON.stringify({
+          ...(donationId ? { id: donationId } : {}),
+          phone: confirmPhone,
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data?.invoice) {
@@ -266,13 +269,13 @@ export default function DonationModal({
         dedicateTo: data.invoice.dedicateTo || "",
         isAnonymous: Boolean(data.invoice.isAnonymous),
         name: data.invoice.donorName || (isAnonymous ? "Anonymous Well-Wisher" : fullName),
-        email: formData.email,
-        phone: formData.phone,
-        pan: formData.pan || "N/A",
-        address: formData.address || "N/A",
+        email: data.invoice.email || formData.email,
+        phone: data.invoice.phone || formData.phone || confirmPhone,
+        pan: data.invoice.pan || formData.pan || "N/A",
+        address: data.invoice.address || formData.address || "N/A",
         utrNumber: data.invoice.upiRef,
         paymentMode: "Direct UPI Transfer",
-        downloadUrl: data.invoice.downloadUrl || `/api/invoice/${encodeURIComponent(donationId)}`,
+        downloadUrl: data.invoice.downloadUrl || `/api/invoice/${encodeURIComponent(data.invoice.id)}`,
       });
       setStep("success");
       setShowSuccessPopup(true);
@@ -805,6 +808,46 @@ export default function DonationModal({
             </span>
             <ArrowRight size={16} />
           </button>
+
+          {/* Post-Payment Mobile Confirmation for Immediate Invoice (First Stage) */}
+          <form
+            onSubmit={handleConfirmMobile}
+            className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3"
+          >
+            <div className="flex items-start space-x-2.5">
+              <CheckCircle size={16} className="text-emerald-700 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-xs font-bold text-emerald-950 block">
+                  Completed Payment? Enter Mobile Number to Download Invoice
+                </strong>
+                <p className="text-[11px] text-emerald-900/80 leading-relaxed mt-0.5">
+                  Enter the 10-digit mobile number you provided in donor details to generate and download your official 80G invoice PDF immediately.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="tel"
+                inputMode="numeric"
+                maxLength={15}
+                placeholder="Enter your 10-digit mobile number"
+                value={confirmPhone}
+                onChange={(e) => setConfirmPhone(e.target.value)}
+                className="flex-1 px-4 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs font-mono tracking-wider text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              />
+              <button
+                type="submit"
+                disabled={isConfirmingMobile}
+                className="bg-[#1b4332] hover:bg-[#143527] disabled:opacity-70 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-soft transition-all flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer"
+              >
+                <Download size={14} className="text-emerald-300" />
+                <span>
+                  {isConfirmingMobile ? "Generating Invoice..." : "Get Invoice PDF"}
+                </span>
+              </button>
+            </div>
+          </form>
         </div>
       )}
 
@@ -983,52 +1026,6 @@ export default function DonationModal({
               </div>
             </div>
           </div>
-
-          {/* Post-Payment Mobile Confirmation for Immediate Invoice */}
-          <form
-            onSubmit={handleConfirmMobile}
-            className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3"
-          >
-            <div className="flex items-start space-x-2.5">
-              <CheckCircle size={16} className="text-emerald-700 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-xs font-bold text-emerald-950 block">
-                  {qrTimeLeft > 0
-                    ? "Completed Payment? Enter Mobile Number to Download Invoice"
-                    : "Payment Session Expired"}
-                </strong>
-                <p className="text-[11px] text-emerald-900/80 leading-relaxed mt-0.5">
-                  {qrTimeLeft > 0
-                    ? "Enter the 10-digit mobile number you provided in donor details to generate and download your official 80G invoice PDF immediately."
-                    : "This 15-minute QR session has expired. Click 'Generate New QR' above to start a fresh payment session."}
-                </p>
-              </div>
-            </div>
-
-            {qrTimeLeft > 0 && (
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={15}
-                  placeholder="Enter your 10-digit mobile number"
-                  value={confirmPhone}
-                  onChange={(e) => setConfirmPhone(e.target.value)}
-                  className="flex-1 px-4 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs font-mono tracking-wider text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
-                />
-                <button
-                  type="submit"
-                  disabled={isConfirmingMobile}
-                  className="bg-[#1b4332] hover:bg-[#143527] disabled:opacity-70 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-soft transition-all flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer"
-                >
-                  <Download size={14} className="text-emerald-300" />
-                  <span>
-                    {isConfirmingMobile ? "Generating Invoice..." : "Get Invoice PDF"}
-                  </span>
-                </button>
-              </div>
-            )}
-          </form>
 
           {errorMsg && (
             <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center space-x-2 text-rose-700 text-xs font-semibold">

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const phoneInput = sanitizeText(body?.phone, 20);
     const normalizedInput = normalizePhoneLast10(phoneInput);
 
-    if (!id || !ObjectId.isValid(id)) {
+    if (id && !ObjectId.isValid(id)) {
       return NextResponse.json({ error: "Invalid donation session ID." }, { status: 400 });
     }
 
@@ -42,12 +42,52 @@ export async function POST(req: Request) {
 
     await ensureDonationIndexes(db);
     const donations = db.collection("donations");
-    const doc = await donations.findOne({ _id: new ObjectId(id) });
+    let doc = id
+      ? await donations.findOne({ _id: new ObjectId(id) })
+      : await donations
+          .find({
+            phone: { $regex: `${normalizedInput}$` },
+            $or: [
+              { status: "paid" },
+              { status: "verified" },
+              { paid: true },
+              { payment: true },
+            ],
+          })
+          .sort({ paidAt: -1, createdAt: -1 })
+          .limit(1)
+          .next();
 
-    if (!doc) {
-      return NextResponse.json({ error: "Donation session not found." }, { status: 404 });
+    if (!doc && !id) {
+      const pendingDoc = await donations
+        .find({ phone: { $regex: `${normalizedInput}$` } })
+        .sort({ createdAt: -1 })
+        .limit(1)
+        .next();
+
+      if (pendingDoc) {
+        return NextResponse.json(
+          {
+            error:
+              "Payment has not been completed or verified yet for this mobile number. Please complete your UPI payment first.",
+          },
+          { status: 402 }
+        );
+      }
     }
 
+    if (!doc) {
+      return NextResponse.json(
+        {
+          error: id
+            ? "Donation session not found."
+            : "No completed payment found for this mobile number. Please complete your donor details and payment first.",
+        },
+        { status: 404 }
+      );
+    }
+
+    const resolvedId = doc._id.toString();
     const registeredPhone = normalizePhoneLast10(String(doc.phone || ""));
     if (registeredPhone !== normalizedInput) {
       return NextResponse.json(
@@ -56,86 +96,73 @@ export async function POST(req: Request) {
       );
     }
 
-    // If already paid (e.g. via bank alert or repeat click), return existing invoice idempotently
-    if (doc.status === "paid") {
-      const paidDate = doc.paidAt ? new Date(doc.paidAt) : new Date();
-      return NextResponse.json({
-        success: true,
-        status: "paid",
-        invoice: {
-          id,
-          invoiceNumber: doc.invoiceNumber,
-          date: paidDate.toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          }),
-          amount: doc.amount,
-          payableAmount: doc.payableAmount ?? doc.amount,
-          currency: doc.currency || "INR",
-          usdAmount: doc.usdAmount,
-          frequency: doc.frequency || "One Time",
-          dedicateTo: doc.dedicateTo || "",
-          isAnonymous: Boolean(doc.isAnonymous),
-          donorName: doc.isAnonymous ? "Anonymous Well-Wisher" : doc.name,
-          upiRef: doc.upiRef,
-          downloadUrl: `/api/invoice/${encodeURIComponent(id)}`,
-        },
-      });
-    }
+    const isPaid = Boolean(
+      doc.status === "paid" ||
+        doc.status === "verified" ||
+        doc.paid === true ||
+        doc.payment === true
+    );
 
-    if (doc.expiresAt && new Date(doc.expiresAt).getTime() < Date.now()) {
+    if (!isPaid) {
       return NextResponse.json(
-        { error: "This QR session has expired. Please generate a new QR code." },
-        { status: 410 }
+        {
+          error:
+            "Payment has not been completed or verified yet for this mobile number. Please complete your UPI payment first.",
+        },
+        { status: 402 }
       );
     }
 
-    const paidAt = new Date();
-    const invoiceNumber = await getNextInvoiceNumber(db, paidAt);
-    const selfRef = `DPF-${id.slice(-8).toUpperCase()}`;
+    const paidDate = doc.paidAt ? new Date(doc.paidAt) : new Date();
+    let invoiceNumber = doc.invoiceNumber;
 
-    const updated = await donations.findOneAndUpdate(
-      { _id: doc._id, status: "pending" },
-      {
-        $set: {
-          status: "paid",
-          paid: true,
-          upiRef: selfRef,
-          invoiceNumber,
-          paidAt,
-          verificationMethod: "mobile_confirmation",
+    if (!invoiceNumber || doc.status !== "paid" || doc.paid !== true) {
+      const nextInv = invoiceNumber || (await getNextInvoiceNumber(db, paidDate));
+      const updated = await donations.findOneAndUpdate(
+        { _id: doc._id },
+        {
+          $set: {
+            status: "paid",
+            paid: true,
+            paidAt: doc.paidAt || paidDate,
+            invoiceNumber: nextInv,
+          },
         },
-      },
-      { returnDocument: "after" }
-    );
-
-    const finalDoc = updated || (await donations.findOne({ _id: doc._id }));
-    const finalPaidAt = finalDoc?.paidAt ? new Date(finalDoc.paidAt) : paidAt;
+        { returnDocument: "after" }
+      );
+      if (updated) {
+        doc = updated;
+        invoiceNumber = updated.invoiceNumber || nextInv;
+      } else {
+        invoiceNumber = nextInv;
+      }
+    }
 
     return NextResponse.json({
       success: true,
       status: "paid",
       invoice: {
-        id,
-        invoiceNumber: finalDoc?.invoiceNumber || invoiceNumber,
-        date: finalPaidAt.toLocaleDateString("en-IN", {
+        id: resolvedId,
+        invoiceNumber,
+        date: paidDate.toLocaleDateString("en-IN", {
           day: "2-digit",
           month: "short",
           year: "numeric",
         }),
-        amount: finalDoc?.amount ?? doc.amount,
-        payableAmount: finalDoc?.payableAmount ?? doc.payableAmount ?? doc.amount,
-        currency: finalDoc?.currency || doc.currency || "INR",
-        usdAmount: finalDoc?.usdAmount ?? doc.usdAmount,
-        frequency: finalDoc?.frequency || doc.frequency || "One Time",
-        dedicateTo: finalDoc?.dedicateTo || doc.dedicateTo || "",
-        isAnonymous: Boolean(finalDoc?.isAnonymous ?? doc.isAnonymous),
-        donorName: (finalDoc?.isAnonymous ?? doc.isAnonymous)
-          ? "Anonymous Well-Wisher"
-          : finalDoc?.name || doc.name,
-        upiRef: finalDoc?.upiRef || selfRef,
-        downloadUrl: `/api/invoice/${encodeURIComponent(id)}`,
+        amount: doc.amount,
+        payableAmount: doc.payableAmount ?? doc.amount,
+        currency: doc.currency || "INR",
+        usdAmount: doc.usdAmount,
+        frequency: doc.frequency || "One Time",
+        dedicateTo: doc.dedicateTo || "",
+        isAnonymous: Boolean(doc.isAnonymous),
+        donorName: doc.isAnonymous ? "Anonymous Well-Wisher" : doc.name,
+        email: doc.email || "",
+        phone: doc.phone || "",
+        pan: doc.pan || "N/A",
+        address: doc.address || "N/A",
+        upiRef: doc.upiRef || `DPF-${resolvedId.slice(-8).toUpperCase()}`,
+        downloadUrl: `/api/invoice/${encodeURIComponent(resolvedId)}`,
       },
     });
   } catch (error: any) {
