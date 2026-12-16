@@ -55,24 +55,24 @@ export default function HomePage() {
       alt: "Dev Prabha Foundation Rural Education & Student Retention",
     },
     {
-      image: "/images/medicalcamp.jpg",
-      alt: "Dev Prabha Foundation Free Medical Camp in East Champaran",
-    },
-    {
-      image: "/images/Aboutus.jpeg",
-      alt: "DevPrabha Memorial 200-Bed Hospital & Community Outreach",
-    },
-    {
       image: "/images/slider3.png",
       alt: "Women Skilling and Self-Help Group Livelihood Program",
     },
+    {
+      image: "/images/slider4.png",
+      alt: "Dev Prabha Foundation Community Outreach & Social Welfare",
+    },
+    {
+      image: "/images/slider5.png",
+      alt: "DevPrabha Memorial 200-Bed Hospital & Rural Empowerment",
+    },
   ];
 
-  // Auto-slide only the right-side featured image every 5.5 seconds
+  // Auto-slide smoothly through all 4 images every 4.5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setSliderIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 5500);
+    }, 4500);
     return () => clearInterval(timer);
   }, [sliderIndex, heroSlides.length]);
 
@@ -99,9 +99,9 @@ export default function HomePage() {
     touchStartX.current = null;
   };
 
-  // Show 3 thumbnails below the main photo (always starting with the next/other slides or first 3)
-  const thumbnailSlides = [1, 2, 3].map((offset) => {
-    const idx = offset % heroSlides.length;
+  // Show 3 thumbnails below the main photo synced with the active slide
+  const thumbnailSlides = [0, 1, 2].map((offset) => {
+    const idx = (sliderIndex + offset) % heroSlides.length;
     return { ...heroSlides[idx], idx };
   });
 
@@ -318,18 +318,19 @@ export default function HomePage() {
                 onTouchEnd={handleTouchEnd}
                 className="space-y-3"
               >
-                {/* Main Organic Rounded Photo with Sharp Orange Border */}
+                {/* Main Organic Rounded Photo with Smooth Horizontal Auto-Slider */}
                 <div className="relative aspect-[16/10] w-full max-h-[380px] lg:max-h-[410px] xl:max-h-[450px] rounded-tl-[48px] sm:rounded-tl-[64px] rounded-tr-[20px] rounded-br-[48px] sm:rounded-br-[64px] rounded-bl-[20px] overflow-hidden border-[3.5px] border-[#EA580C] shadow-soft-xl bg-slate-200">
-                  {heroSlides.map((slide, idx) => {
-                    const isActive = sliderIndex === idx;
-                    return (
+                  <div
+                    className="flex w-full h-full transition-transform duration-1000"
+                    style={{
+                      transform: `translateX(-${sliderIndex * 100}%)`,
+                      transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+                    }}
+                  >
+                    {heroSlides.map((slide, idx) => (
                       <div
                         key={slide.image}
-                        className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                          isActive
-                            ? "opacity-100 z-10"
-                            : "opacity-0 z-0 pointer-events-none"
-                        }`}
+                        className="relative w-full h-full shrink-0"
                       >
                         <Image
                           src={slide.image}
@@ -340,8 +341,8 @@ export default function HomePage() {
                           className="object-cover object-center"
                         />
                       </div>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
 
                 {/* 3 Clickable Thumbnail Cards Row */}
