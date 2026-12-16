@@ -167,21 +167,21 @@ export default function JoinPage() {
   return (
     <div
       id="join-tab-content"
-      className="py-16 md:py-24 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-16 md:py-24 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#EA580C] font-bold bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
             Healthcare • Education • Livelihood • inPartnership
           </span>
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Join Us &amp; Partner with DPF
           </h1>
-          <p className="text-stone-700 text-sm md:text-base font-semibold italic">
+          <p className="text-slate-700 text-sm md:text-base font-semibold italic">
             &ldquo;Join DPF in our drive to &lsquo;Empower people to transform their lives through HELP&rsquo;&rdquo;
           </p>
-          <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
+          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
             Collaborate with us as a Partner, Associate (Volunteer), DP Research Fellow, Career Applicant, or Project Proposal Collaborator.
           </p>
         </div>
@@ -196,19 +196,19 @@ export default function JoinPage() {
                 key={track.id}
                 onClick={() => setVolunteerForm({ ...volunteerForm, track: track.id })}
                 className={`cursor-pointer rounded-3xl p-6 border transition-all flex flex-col justify-between space-y-4 ${isSelected
-                  ? "bg-white border-[#1b4332] ring-2 ring-[#1b4332]/15 shadow-soft"
-                  : "bg-white border-[#e7e5e4] hover:border-stone-300 shadow-soft"
+                  ? "bg-white border-[#071A57] ring-2 ring-[#071A57]/15 shadow-soft"
+                  : "bg-white border-slate-200 hover:border-slate-300 shadow-soft"
                   }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-2xl bg-[#1b4332]/10 text-[#1b4332] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#071A57] flex items-center justify-center">
                       <Icon size={20} />
                     </div>
                     <span
                       className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${isSelected
-                        ? "bg-[#1b4332] text-white"
-                        : "bg-[#f5f2eb] text-stone-600"
+                        ? "bg-[#071A57] text-white"
+                        : "bg-slate-100 text-slate-600"
                         }`}
                     >
                       {isSelected ? "Selected" : "Select Track"}

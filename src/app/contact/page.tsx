@@ -94,15 +94,15 @@ export default function ContactPage() {
   return (
     <div
       id="contact-tab-content"
-      className="py-16 md:py-24 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-16 md:py-24 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Contact Dev Prabha Foundation Office
           </h1>
-          <p className="text-stone-600 text-sm md:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed">
             Reach out for patient camp referrals, volunteer queries, CSR collaborations, or 80G tax receipt assistance.
           </p>
         </div>
@@ -110,27 +110,27 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
           {/* Contact Details */}
           <div className="space-y-6">
-            <h2 className="font-display font-bold text-2xl text-[#1b4332] tracking-tight">
+            <h2 className="font-display font-bold text-2xl text-[#071A57] tracking-tight">
               Reach Our Office
             </h2>
 
             <div className="space-y-4">
-              <div className="bg-white p-5 rounded-3xl border border-[#e7e5e4] flex items-start space-x-3 shadow-soft">
-                <div className="p-3 bg-[#b45309]/10 text-[#b45309] rounded-2xl">
+              <div className="bg-white p-5 rounded-3xl border border-slate-200 flex items-start space-x-3 shadow-soft">
+                <div className="p-3 bg-orange-50 text-[#EA580C] rounded-2xl">
                   <MapPin size={18} />
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-stone-400 font-extrabold">
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 font-extrabold">
                     Office Location
                   </span>
-                  <strong className="text-stone-800 text-sm">
+                  <strong className="text-[#071A57] text-sm">
                     Bangra, Sugauli, East Champaran, Bihar - 845456.
                   </strong>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-3xl border border-[#e7e5e4] flex items-start space-x-3 shadow-soft">
-                <div className="p-3 bg-[#1b4332]/10 text-[#1b4332] rounded-2xl">
+              <div className="bg-white p-5 rounded-3xl border border-slate-200 flex items-start space-x-3 shadow-soft">
+                <div className="p-3 bg-blue-50 text-[#071A57] rounded-2xl">
                   <Phone size={18} />
                 </div>
                 <div>

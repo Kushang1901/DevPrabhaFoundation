@@ -29,12 +29,12 @@ export default function FloatingActions() {
       <a
         id="floating-calling-btn"
         href="tel:+919480259311"
-        className="w-14 h-14 bg-[#b45309] hover:bg-[#92400e] hover:scale-110 active:scale-95 text-white rounded-full flex items-center justify-center shadow-soft-lg transition-all duration-300 animate-float group"
+        className="w-14 h-14 bg-[#EA580C] hover:bg-[#C2410C] hover:scale-110 active:scale-95 text-white rounded-full flex items-center justify-center shadow-soft-lg transition-all duration-300 animate-float group"
         style={{ animationDelay: "1s" }}
         title="Call Us Now"
       >
         <PhoneCall size={24} className="block group-hover:animate-bounce" />
-        <span className="absolute right-16 scale-0 group-hover:scale-100 bg-[#143527] text-white font-semibold text-xs py-1.5 px-3 rounded-lg shadow-md whitespace-nowrap origin-right transition-all">
+        <span className="absolute right-16 scale-0 group-hover:scale-100 bg-[#071A57] text-white font-semibold text-xs py-1.5 px-3 rounded-lg shadow-md whitespace-nowrap origin-right transition-all">
           Call Now
         </span>
       </a>

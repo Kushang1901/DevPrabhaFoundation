@@ -21,18 +21,18 @@ export default function ImpactPage() {
   return (
     <div
       id="impact-tab-content"
-      className="py-12 md:py-20 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-12 md:py-20 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#EA580C] font-bold bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full">
             Measurable Grassroots Change
           </span>
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Our Impact &amp; Stories
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Real stories from rural families, verified milestones since 2010, and measurable outcomes across Healthcare, Education, Livelihood, and Community Initiatives.
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function ImpactPage() {
         {/* 1. Statistics */}
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A57] tracking-tight">
               Impact Statistics
             </h2>
           </div>
@@ -48,12 +48,12 @@ export default function ImpactPage() {
             {IMPACT_COUNTERS.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-3xl p-6 border border-[#e7e5e4] shadow-soft text-center space-y-2"
+                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft text-center space-y-2"
               >
-                <div className="font-display font-black text-3xl sm:text-4xl text-[#1b4332]">
+                <div className="font-display font-black text-3xl sm:text-4xl text-[#071A57]">
                   <AnimatedCounter target={item.count} suffix={item.suffix} />
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-stone-600">{item.label}</p>
+                <p className="text-xs sm:text-sm font-semibold text-slate-600">{item.label}</p>
               </div>
             ))}
           </div>
@@ -62,10 +62,10 @@ export default function ImpactPage() {
         {/* 2. Beneficiary Stories */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A57] tracking-tight">
               Beneficiary Stories
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600">
+            <p className="text-xs sm:text-sm text-slate-600">
               Voices of resilience from the communities we serve in East Champaran and rural Bihar.
             </p>
           </div>
@@ -83,19 +83,19 @@ export default function ImpactPage() {
                       alt={story.name}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-3 left-3 bg-white/95 text-[#1b4332] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                    <span className="absolute top-3 left-3 bg-white/95 text-[#071A57] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
                       {story.pillar}
                     </span>
                   </div>
 
                   <div className="p-6 space-y-3">
-                    <div className="flex items-center space-x-1.5 text-[11px] font-mono text-stone-500">
-                      <MapPin size={12} className="text-[#b45309]" />
+                    <div className="flex items-center space-x-1.5 text-[11px] font-mono text-slate-500">
+                      <MapPin size={12} className="text-[#EA580C]" />
                       <span>{story.location}</span>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-[#1b4332]">{story.name}</h3>
-                    <blockquote className="text-xs italic text-stone-700 bg-[#faf8f5] border-l-2 border-[#b45309] pl-3 py-2 rounded-r-lg flex items-start space-x-2">
-                      <Quote size={14} className="text-[#b45309] shrink-0 mt-0.5" />
+                    <h3 className="font-display font-bold text-lg text-[#071A57]">{story.name}</h3>
+                    <blockquote className="text-xs italic text-slate-700 bg-blue-50/70 border-l-2 border-[#EA580C] pl-3 py-2 rounded-r-lg flex items-start space-x-2">
+                      <Quote size={14} className="text-[#EA580C] shrink-0 mt-0.5" />
                       <span>&ldquo;{story.quote}&rdquo;</span>
                     </blockquote>
                     <p className="text-xs text-stone-600 leading-relaxed">{story.story}</p>

@@ -99,15 +99,15 @@ export default function ActivitiesPage() {
   return (
     <div
       id="activities-tab-content"
-      className="py-16 md:py-24 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-16 md:py-24 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Our Activities
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Focused grassroots action across Healthcare, Education, Livelihood, and Community Initiatives.
           </p>
         </div>
@@ -121,8 +121,8 @@ export default function ActivitiesPage() {
                 key={tab.id}
                 onClick={() => setActivePillar(tab.id)}
                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${isActive
-                  ? "bg-[#1b4332] text-white shadow-soft"
-                  : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
+                  ? "bg-[#071A57] text-white shadow-soft"
+                  : "bg-white text-slate-700 border border-slate-200 hover:border-[#071A57]/40 hover:text-[#071A57]"
                   }`}
               >
                 {tab.label}
@@ -144,14 +144,14 @@ export default function ActivitiesPage() {
                   alt={act.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#1b4332] uppercase tracking-wider shadow">
+                <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#071A57] uppercase tracking-wider shadow">
                   {act.category}
                 </span>
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
-                  <h3 className="font-display font-bold text-xl text-[#1b4332] tracking-tight">
+                  <h3 className="font-display font-bold text-xl text-[#071A57] tracking-tight">
                     {act.title}
                   </h3>
                   <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">

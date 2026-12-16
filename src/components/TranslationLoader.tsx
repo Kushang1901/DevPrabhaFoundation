@@ -53,9 +53,9 @@ export default function TranslationLoader() {
             style={{ animationDuration: "6s" }}
           />
 
-          {/* Smooth spinning amber accent ring */}
+          {/* Smooth spinning orange accent ring */}
           <div
-            className="absolute inset-0 rounded-full border-t-2 border-r-2 border-[#b45309] animate-spin"
+            className="absolute inset-0 rounded-full border-t-2 border-r-2 border-[#EA580C] animate-spin"
             style={{ animationDuration: "1.2s" }}
           />
 

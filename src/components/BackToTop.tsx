@@ -36,7 +36,7 @@ export default function BackToTop() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#1b4332] hover:bg-[#143527] text-white shadow-soft-lg flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 border border-white/20 group relative ${
+        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#071A57] hover:bg-[#0a2472] text-white shadow-soft-lg flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 border border-white/20 group relative ${
           isVisible
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-6 pointer-events-none"
@@ -48,7 +48,7 @@ export default function BackToTop() {
         />
 
         {/* Hover Tooltip on Right of Button */}
-        <span className="absolute left-14 scale-0 group-hover:scale-100 bg-[#143527] text-white font-medium text-[11px] py-1 px-2.5 rounded-lg shadow-md whitespace-nowrap origin-left transition-all duration-200 pointer-events-none hidden sm:inline-block">
+        <span className="absolute left-14 scale-0 group-hover:scale-100 bg-[#071A57] text-white font-medium text-[11px] py-1 px-2.5 rounded-lg shadow-md whitespace-nowrap origin-left transition-all duration-200 pointer-events-none hidden sm:inline-block">
           Back to top
         </span>
       </button>

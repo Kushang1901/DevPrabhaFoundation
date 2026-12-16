@@ -70,7 +70,7 @@ export default function Preloader() {
   return (
     <div
       aria-hidden={!loading}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf8f5] select-none transition-all duration-300 ease-out ${loading
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#f8fafc] select-none transition-all duration-300 ease-out ${loading
         ? "opacity-100 pointer-events-auto"
         : "opacity-0 pointer-events-none scale-105"
         }`}
@@ -86,7 +86,7 @@ export default function Preloader() {
 
           {/* Smooth accent spinning arc */}
           <div
-            className="absolute inset-0 rounded-full border-t-2 border-r-2 border-[#b45309] animate-spin"
+            className="absolute inset-0 rounded-full border-t-2 border-r-2 border-[#EA580C] animate-spin"
             style={{ animationDuration: "1.6s" }}
           />
 
@@ -102,17 +102,17 @@ export default function Preloader() {
 
         {/* Brand Text */}
         <div className="text-center mt-5 space-y-1">
-          <h2 className="font-display font-black text-lg sm:text-xl text-[#1b4332] tracking-wider uppercase">
+          <h2 className="font-display font-black text-lg sm:text-xl text-[#071A57] tracking-wider uppercase">
             Dev Prabha Foundation
           </h2>
-          <p className="text-[11px] sm:text-xs text-stone-500 font-medium tracking-widest uppercase">
+          <p className="text-[11px] sm:text-xs text-slate-500 font-medium tracking-widest uppercase">
             Transforming Lives • 80G Certified Trust
           </p>
         </div>
 
         {/* Minimal Progress Bar */}
-        <div className="w-32 sm:w-40 h-1 bg-stone-200/80 rounded-full overflow-hidden mt-4 relative">
-          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#1b4332] via-[#b45309] to-[#1b4332] w-full animate-pulse" />
+        <div className="w-32 sm:w-40 h-1 bg-slate-200/80 rounded-full overflow-hidden mt-4 relative">
+          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#071A57] via-[#EA580C] to-[#15803D] w-full animate-pulse" />
         </div>
       </div>
     </div>

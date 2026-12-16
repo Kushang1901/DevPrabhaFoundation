@@ -34,18 +34,18 @@ export default function QuoteSlider() {
       id="quotes-slider-section"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative py-10 sm:py-12 bg-[#143527] text-white overflow-hidden border-y border-[#0f291e]"
+      className="relative py-10 sm:py-12 bg-[#071A57] text-white overflow-hidden border-y border-white/10"
     >
       {/* Subtle Ambient Accent Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.08)_0%,transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(234,88,12,0.1)_0%,transparent_65%)]"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Compact Quote Badge */}
         <div className="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center mx-auto mb-4 border border-white/15 shadow-soft">
-          <Quote size={20} className="text-amber-400 fill-amber-400/20 rotate-180" />
+          <Quote size={20} className="text-orange-400 fill-orange-400/20 rotate-180" />
         </div>
 
         {/* Smooth Left-to-Right Sliding Viewport */}
@@ -72,7 +72,7 @@ export default function QuoteSlider() {
                   </blockquote>
 
                   <div className="mt-3.5">
-                    <h4 className="font-display font-bold text-base sm:text-lg text-amber-300 tracking-tight">
+                    <h4 className="font-display font-bold text-base sm:text-lg text-orange-300 tracking-tight">
                       — {quote.author}
                     </h4>
                     {quote.role && (
@@ -106,7 +106,7 @@ export default function QuoteSlider() {
                 id={`quote-dot-${index}`}
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${currentIndex === index ? "w-6 bg-[#b45309]" : "w-2 bg-stone-600 hover:bg-stone-500"
+                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${currentIndex === index ? "w-6 bg-[#EA580C]" : "w-2 bg-white/30 hover:bg-white/50"
                   }`}
                 title={`Skip to quote ${index + 1}`}
                 aria-label={`Go to quote ${index + 1}`}

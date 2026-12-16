@@ -33,12 +33,12 @@ export default function Footer() {
   return (
     <footer
       id="main-dpf-footer"
-      className="bg-[#112a1f] text-stone-300 font-sans pt-16 pb-8 border-t border-[#0d2319]"
+      className="bg-[#05123D] text-blue-100 font-sans pt-16 pb-8 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div
           id="footer-top-grid"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#1b3d2f]"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10"
         >
           {/* Column 1: Brand & Bio */}
           <div className="space-y-4">
@@ -53,7 +53,7 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="text-xs leading-relaxed text-stone-300">
+            <p className="text-xs leading-relaxed text-blue-100/90">
               DevPrabha Foundation ® has started its journey in 2010, aiming to
               transform lives by advancing Health, Education, Women Empowerment,
               and sustainable Livelihoods across rural India.
@@ -64,7 +64,7 @@ export default function Footer() {
                 href="https://www.facebook.com/devprabhafoundation/"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 bg-[#1b4332] hover:bg-[#b45309] hover:text-white rounded-xl transition-colors text-stone-300"
+                className="p-2 bg-[#071A57] hover:bg-[#EA580C] hover:text-white rounded-xl transition-colors text-blue-100 border border-white/10"
                 title="Facebook"
               >
                 <Facebook size={16} />
@@ -73,7 +73,7 @@ export default function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 bg-[#1b4332] hover:bg-[#b45309] hover:text-white rounded-xl transition-colors text-stone-300"
+                className="p-2 bg-[#071A57] hover:bg-[#EA580C] hover:text-white rounded-xl transition-colors text-blue-100 border border-white/10"
                 title="Twitter"
               >
                 <Twitter size={16} />
@@ -82,7 +82,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 bg-[#1b4332] hover:bg-[#b45309] hover:text-white rounded-xl transition-colors text-stone-300"
+                className="p-2 bg-[#071A57] hover:bg-[#EA580C] hover:text-white rounded-xl transition-colors text-blue-100 border border-white/10"
                 title="LinkedIn"
               >
                 <Linkedin size={16} />
@@ -93,7 +93,7 @@ export default function Footer() {
           {/* Column 2: Navigation Links */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
-              <span className="w-2 h-2 bg-[#b45309] rounded-full" />
+              <span className="w-2 h-2 bg-[#EA580C] rounded-full" />
               <span>Quick Navigation</span>
             </h4>
 
@@ -102,11 +102,11 @@ export default function Footer() {
                 <Link
                   key={link.path}
                   href={link.path}
-                  className="text-stone-300 hover:text-white transition-colors flex items-center space-x-2 group"
+                  className="text-blue-100/90 hover:text-white transition-colors flex items-center space-x-2 group"
                 >
                   <ChevronRight
                     size={13}
-                    className="text-[#b45309] opacity-80 group-hover:translate-x-1 group-hover:opacity-100 transition-all"
+                    className="text-[#EA580C] opacity-90 group-hover:translate-x-1 group-hover:opacity-100 transition-all"
                   />
                   <span>{link.label}</span>
                 </Link>
@@ -117,20 +117,20 @@ export default function Footer() {
           {/* Column 3: Contact Coordinates */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
-              <span className="w-2 h-2 bg-[#b45309] rounded-full" />
+              <span className="w-2 h-2 bg-[#EA580C] rounded-full" />
               <span>Registered Coordinates</span>
             </h4>
 
-            <div className="space-y-3 text-xs text-stone-300">
+            <div className="space-y-3 text-xs text-blue-100/90">
               <div className="flex items-start space-x-2.5">
-                <MapPin size={16} className="text-amber-400 shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-orange-400 shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   {TRUST_DETAILS.registeredOffice}
                 </span>
               </div>
 
               <div className="flex items-center space-x-2.5">
-                <Phone size={15} className="text-amber-400 shrink-0" />
+                <Phone size={15} className="text-orange-400 shrink-0" />
                 <a
                   href="tel:+919480259311"
                   className="hover:text-white transition-colors"
@@ -140,7 +140,7 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start space-x-2.5">
-                <Mail size={15} className="text-amber-400 shrink-0 mt-0.5" />
+                <Mail size={15} className="text-orange-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <a
                     href={`mailto:${TRUST_DETAILS.contactEmail}`}
@@ -152,13 +152,13 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="pt-2 text-[11px] space-y-1 border-t border-[#1b3d2f] text-stone-400">
+              <div className="pt-2 text-[11px] space-y-1 border-t border-white/10 text-blue-200/80">
                 <div>
-                  <strong className="text-stone-300">NGO Darpan ID:</strong>{" "}
+                  <strong className="text-white">NGO Darpan ID:</strong>{" "}
                   {TRUST_DETAILS.darpanId}
                 </div>
                 <div>
-                  <strong className="text-stone-300">Trust Reg No:</strong>{" "}
+                  <strong className="text-white">Trust Reg No:</strong>{" "}
                   {TRUST_DETAILS.registrationNumber}
                 </div>
               </div>
@@ -168,12 +168,12 @@ export default function Footer() {
           {/* Column 4: Accreditations, 80G & Welfare Updates */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center space-x-2">
-              <span className="w-2 h-2 bg-emerald-500 rounded-full" />
+              <span className="w-2 h-2 bg-[#16A34A] rounded-full" />
               <span>Accreditations & Impact</span>
             </h4>
 
-            <div className="bg-[#0b1f16] border border-[#1b3d2f] rounded-2xl p-4 space-y-3 text-xs">
-              <div className="space-y-2.5 text-stone-300">
+            <div className="bg-[#071A57] border border-white/15 rounded-2xl p-4 space-y-3 text-xs">
+              <div className="space-y-2.5 text-blue-100">
                 <div className="flex items-start space-x-2">
                   <ShieldCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />
                   <span className="leading-snug text-[11px]">
@@ -194,14 +194,14 @@ export default function Footer() {
                   <CheckCircle size={16} className="text-emerald-400 shrink-0 mt-0.5" />
                   <span className="leading-snug text-[11px]">
                     <strong className="text-white block">NITI Aayog Darpan:</strong>
-                    Unique ID: <code className="text-amber-400 font-mono">{TRUST_DETAILS.darpanId}</code>
+                    Unique ID: <code className="text-orange-300 font-mono">{TRUST_DETAILS.darpanId}</code>
                   </span>
                 </div>
               </div>
 
               <Link
                 href="/donate"
-                className="w-full mt-2 inline-flex items-center justify-center space-x-1.5 bg-[#071A57] hover:bg-[#0a2472] border border-white/15 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all shadow-soft"
+                className="w-full mt-2 inline-flex items-center justify-center space-x-1.5 bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all shadow-soft"
               >
                 <Heart size={13} className="fill-white" />
                 <span>Donate Direct & Get 80G Receipt</span>
@@ -211,7 +211,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright and Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-400 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-blue-200/80 gap-4">
           <p suppressHydrationWarning className="text-center sm:text-left">
             © {new Date().getFullYear()} {TRUST_DETAILS.ngoName} ®. All rights
             reserved. Designed and Developed by{" "}
@@ -219,13 +219,13 @@ export default function Footer() {
               href="https://kushangacharya.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 transition-colors"
+              className="text-orange-400 hover:text-orange-300 font-semibold underline underline-offset-2 transition-colors"
             >
               Kushang Acharya
             </a>
           </p>
 
-          <div className="text-stone-300 text-center sm:text-right">
+          <div className="text-blue-200 text-center sm:text-right">
             Registered Indian Public Charitable Trust.
           </div>
         </div>

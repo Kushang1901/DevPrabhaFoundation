@@ -8,45 +8,45 @@
   --font-serif: "Lora", serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 
-  /* Authentic Human Foundation Palette (Grounded, Warm, Non-AI, Non-Cyber) */
-  --color-forest: #1b4332;
-  --color-forest-dark: #0f291e;
-  --color-forest-light: #2d6a4f;
+  /* Corporate Blue & White Brand Palette + High-Res Logo Colors (Navy #071A57, Orange #EA580C, Green #15803D) */
+  --color-forest: #15803d;
+  --color-forest-dark: #166534;
+  --color-forest-light: #16a34a;
 
-  --color-ochre: #b45309;
-  --color-ochre-light: #b45309;
-  --color-ochre-dark: #92400e;
+  --color-ochre: #ea580c;
+  --color-ochre-light: #f97316;
+  --color-ochre-dark: #c2410c;
 
-  --color-paper: #faf8f5;
-  --color-paper-warm: #f5f2eb;
+  --color-paper: #f8fafc;
+  --color-paper-warm: #eff6ff;
 
-  --color-ink: #1c1917;
-  --color-ink-muted: #57534e;
-  --color-ink-subtle: #78716c;
+  --color-ink: #071a57;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
 
-  --color-stone-border: #e7e5e4;
+  --color-stone-border: #e2e8f0;
 
   --color-sage: #ecfdf5;
-  --color-sage-text: #065f46;
-  --color-sage-border: #a7f3d0;
+  --color-sage-text: #15803d;
+  --color-sage-border: #86efac;
 
-  /* Aliases for compatibility */
-  --color-brand-navy: #1b4332;
-  --color-brand-navy-dark: #0f291e;
-  --color-brand-navy-light: #2d6a4f;
-  --color-brand-orange: #b45309;
-  --color-brand-orange-light: #b45309;
-  --color-brand-emerald: #1b4332;
-  --color-brand-blue-dark: #1b4332;
-  --color-brand-blue-light: #2d6a4f;
-  --color-brand-purple: #1b4332;
-  --color-brand-cyan: #1b4332;
+  /* Corporate Brand Aliases */
+  --color-brand-navy: #071a57;
+  --color-brand-navy-dark: #05123d;
+  --color-brand-navy-light: #1d4ed8;
+  --color-brand-orange: #ea580c;
+  --color-brand-orange-light: #f97316;
+  --color-brand-emerald: #15803d;
+  --color-brand-blue-dark: #071a57;
+  --color-brand-blue-light: #168bde;
+  --color-brand-purple: #071a57;
+  --color-brand-cyan: #168bde;
 }
 
 @layer base {
   body {
-    background-color: #faf8f5;
-    color: #1c1917;
+    background-color: #f8fafc;
+    color: #0f172a;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
@@ -66,23 +66,23 @@
   box-shadow: 0 20px 35px -6px rgba(28, 25, 23, 0.1), 0 8px 16px -4px rgba(28, 25, 23, 0.05);
 }
 
-/* Custom Scrollbar - Natural Stone */
+/* Custom Scrollbar - Corporate Slate & Navy */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5f2eb;
+  background: #eff6ff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
+  background: #94a3b8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #071a57;
 }
 
 /* Clean Print Styles for 80G Receipts */

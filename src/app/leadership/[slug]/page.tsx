@@ -59,19 +59,19 @@ export default async function LeadershipProfilePage({ params }: PageProps) {
   const otherLeaders = FOUNDERS.filter((f) => f.slug !== leader.slug);
 
   return (
-    <div className="py-10 md:py-16 bg-[#faf8f5] animate-in fade-in duration-300">
+    <div className="py-10 md:py-16 bg-[#f8fafc] animate-in fade-in duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-xs font-medium text-stone-500">
-          <Link href="/" className="hover:text-[#1b4332] transition-colors">
+        <nav className="flex items-center space-x-2 text-xs font-medium text-slate-500">
+          <Link href="/" className="hover:text-[#071A57] transition-colors">
             Home
           </Link>
           <ChevronRight size={13} />
-          <Link href="/about" className="hover:text-[#1b4332] transition-colors">
+          <Link href="/about" className="hover:text-[#071A57] transition-colors">
             About Us &amp; Governing Council
           </Link>
           <ChevronRight size={13} />
-          <span className="text-[#1b4332] font-semibold truncate">{leader.name}</span>
+          <span className="text-[#071A57] font-semibold truncate">{leader.name}</span>
         </nav>
 
         {/* Main 2-Column Editorial Grid: Sticky Left Profile + Right Content */}

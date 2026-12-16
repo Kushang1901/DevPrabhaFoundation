@@ -28,15 +28,15 @@ export default function ProjectsPage() {
   return (
     <div
       id="projects-tab-content"
-      className="py-16 md:py-24 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-16 md:py-24 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Our Projects
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Flagship 200-Bed DevPrabha Memorial Hospital in Sugauli alongside our Ongoing and Proposed community projects across Bihar.
           </p>
         </div>
@@ -61,17 +61,17 @@ export default function ProjectsPage() {
                     {project.status === "ongoing" ? "Ongoing Project" : "Proposed Project"}
                   </span>
                   {index === 0 && (
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#1b4332] text-white">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#071A57] text-white">
                       Flagship Hospital
                     </span>
                   )}
-                  <div className="flex items-center space-x-1.5 text-xs font-mono text-stone-500">
+                  <div className="flex items-center space-x-1.5 text-xs font-mono text-slate-500">
                     <MapPin size={13} className="text-[#168BDE] shrink-0" />
                     <span>{project.location}</span>
                   </div>
                 </div>
 
-                <h3 className="font-display font-bold text-2xl text-[#1b4332] tracking-tight leading-snug">
+                <h3 className="font-display font-bold text-2xl text-[#071A57] tracking-tight leading-snug">
                   {project.title}
                 </h3>
 

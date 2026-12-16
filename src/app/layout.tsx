@@ -12,7 +12,7 @@ import StructuredData from "@/components/StructuredData";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
 
 export const viewport: Viewport = {
-  themeColor: "#1b4332",
+  themeColor: "#071a57",
 };
 
 export const metadata: Metadata = {
@@ -146,7 +146,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-[#faf8f5] text-[#1c1917] antialiased"
+        className="min-h-screen flex flex-col bg-[#f8fafc] text-[#0f172a] antialiased"
       >
         {/* Hidden Google Translate Target (kept in layout tree without display:none so script initializes properly) */}
         <div

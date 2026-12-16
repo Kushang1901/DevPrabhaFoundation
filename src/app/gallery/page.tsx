@@ -70,15 +70,15 @@ export default function GalleryPage() {
   return (
     <div
       id="gallery-tab-content"
-      className="py-16 md:py-24 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-16 md:py-24 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Gallery &amp; Media Hub
           </h1>
-          <p className="text-stone-600 text-sm md:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed">
             Explore our Photographs, Videos, Events, Field Activities, and Blogs from East Champaran and rural Bihar.
           </p>
         </div>

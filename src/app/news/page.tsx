@@ -43,18 +43,18 @@ export default function NewsPage() {
   return (
     <div
       id="news-tab-content"
-      className="py-12 md:py-20 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-12 md:py-20 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#b45309] font-bold bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#EA580C] font-bold bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full">
             Announcements &amp; Field Dispatches
           </span>
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             News &amp; Updates
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Stay informed with official foundation news, project milestones, and latest updates from our field camps in Bihar.
           </p>
         </div>
@@ -73,11 +73,11 @@ export default function NewsPage() {
                 key={tab.id}
                 onClick={() => setFilter(tab.id)}
                 className={`inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${isActive
-                  ? "bg-[#1b4332] text-white shadow-soft"
-                  : "bg-white text-stone-700 border border-[#e7e5e4] hover:border-[#1b4332]/40 hover:text-[#1b4332]"
+                  ? "bg-[#071A57] text-white shadow-soft"
+                  : "bg-white text-slate-700 border border-slate-200 hover:border-[#071A57]/40 hover:text-[#071A57]"
                   }`}
               >
-                <Icon size={14} className={isActive ? "text-amber-300" : "text-[#b45309]"} />
+                <Icon size={14} className={isActive ? "text-orange-300" : "text-[#EA580C]"} />
                 <span>{tab.label}</span>
               </button>
             );

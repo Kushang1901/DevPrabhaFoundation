@@ -29,16 +29,16 @@ export default function AboutPage() {
   return (
     <div
       id="about-tab-content"
-      className="py-12 md:py-20 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-12 md:py-20 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
 
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight">
             Biography & Social Welfare Mission
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Registered Non-Government Public Charitable Trust operating since
             2010 to foster health, education, and livelihood security in rural India.
           </p>
@@ -46,8 +46,8 @@ export default function AboutPage() {
 
         {/* Foundation Story & Image Grid */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-4 text-stone-700 text-sm leading-relaxed">
-            <p className="text-base font-semibold text-[#1b4332]">
+          <div className="lg:col-span-7 space-y-4 text-slate-700 text-sm leading-relaxed">
+            <p className="text-base font-semibold text-[#071A57]">
               Dev Prabha Foundation started its journey in 2010 with the
               objective of &ldquo;Bringing change in the lives of people&rdquo;
               through individual and social development across Healthcare,
@@ -69,9 +69,9 @@ export default function AboutPage() {
             </p>
 
             {/* Official Legal Credentials Card */}
-            <div className="bg-white rounded-2xl p-5 border border-[#e7e5e4] shadow-soft space-y-3 mt-4">
-              <div className="flex items-center space-x-2 text-[#1b4332] font-bold text-xs uppercase tracking-wider">
-                <ShieldCheck size={16} className="text-emerald-600" />
+            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-soft space-y-3 mt-4">
+              <div className="flex items-center space-x-2 text-[#071A57] font-bold text-xs uppercase tracking-wider">
+                <ShieldCheck size={16} className="text-[#15803D]" />
                 <span>Statutory Registrations & Legal Identity</span>
               </div>
 
@@ -123,87 +123,87 @@ export default function AboutPage() {
         {/* Operational Objectives */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A57] tracking-tight">
               History, Vision, Mission &amp; Objectives
             </h2>
           </div>
 
           {/* History Timeline */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e7e5e4] shadow-soft space-y-4">
-            <div className="flex items-center space-x-2.5 text-[#1b4332]">
-              <History size={20} className="text-[#b45309]" />
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft space-y-4">
+            <div className="flex items-center space-x-2.5 text-[#071A57]">
+              <History size={20} className="text-[#EA580C]" />
               <h3 className="font-display font-bold text-xl">Our History</h3>
             </div>
-            <p className="text-stone-600 text-sm leading-relaxed">
+            <p className="text-slate-600 text-sm leading-relaxed">
               Started in <strong>2010</strong> in East Champaran, Bihar, Dev Prabha Foundation began as a grassroots community effort addressing preventive healthcare and foundational education. Formalized as a Public Charitable Trust in <strong>2017</strong> (Reg. No. 2034/2017) with Section 12A, 80G, and NITI Aayog Darpan recognition, the foundation has grown into a multi-pillar movement spanning medical camps, village study centers, women&apos;s self-help groups, environmental drives, and the proposed 200-bed DevPrabha Memorial Hospital in Sugauli.
             </p>
           </div>
 
           {/* Vision & Mission */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-[#1b4332] text-white rounded-3xl p-7 shadow-soft space-y-3">
-              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
+            <div className="bg-[#071A57] text-white rounded-3xl p-7 shadow-soft space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-orange-400">
                 <Eye size={22} />
               </div>
               <h3 className="font-display font-bold text-xl">{VISION_MISSION.vision.title}</h3>
-              <p className="text-stone-200 text-sm leading-relaxed">
+              <p className="text-blue-100 text-sm leading-relaxed">
                 {VISION_MISSION.vision.description}
               </p>
             </div>
-            <div className="bg-[#1b4332] text-white rounded-3xl p-7 shadow-soft space-y-3">
-              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-white">
+            <div className="bg-[#15803D] text-white rounded-3xl p-7 shadow-soft space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-white">
                 <Compass size={22} />
               </div>
               <h3 className="font-display font-bold text-xl">{VISION_MISSION.mission.title}</h3>
-              <p className="text-emerald-100 text-sm leading-relaxed">
+              <p className="text-emerald-50 text-sm leading-relaxed">
                 {VISION_MISSION.mission.description}
               </p>
             </div>
           </div>
 
           <div className="text-center max-w-2xl mx-auto pt-4 space-y-2">
-            <h3 className="font-display font-black text-xl sm:text-2xl text-[#1b4332] tracking-tight">
+            <h3 className="font-display font-black text-xl sm:text-2xl text-[#071A57] tracking-tight">
               Operational Objectives
             </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-3xl p-7 border border-[#e7e5e4] shadow-soft hover:shadow-soft-lg transition-all space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#fef3c7] flex items-center justify-center text-[#b45309]">
+            <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft hover:shadow-soft-lg transition-all space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-[#EA580C]">
                 <HeartPulse size={24} />
               </div>
-              <h3 className="font-display font-bold text-lg text-[#1b4332]">
+              <h3 className="font-display font-bold text-lg text-[#071A57]">
                 Health Objectives
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 Strengthening local health systems, organizing diagnostic mega
                 camps, providing pediatric vitamins, and building the upcoming
                 200-bed multispecialty hospital in Sugauli.
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-7 border border-[#e7e5e4] shadow-soft hover:shadow-soft-lg transition-all space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#1b4332]/10 flex items-center justify-center text-[#1b4332]">
+            <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft hover:shadow-soft-lg transition-all space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-[#071A57]">
                 <BookOpen size={24} />
               </div>
-              <h3 className="font-display font-bold text-lg text-[#1b4332]">
+              <h3 className="font-display font-bold text-lg text-[#071A57]">
                 Educational Objectives
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 Empowering children through digitized reading materials,
                 girl-child school retention bicycles, evening study circles,
                 and technical career guidance for rural youth.
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-7 border border-[#e7e5e4] shadow-soft hover:shadow-soft-lg transition-all space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+            <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft hover:shadow-soft-lg transition-all space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-[#15803D]">
                 <Sprout size={24} />
               </div>
-              <h3 className="font-display font-bold text-lg text-[#1b4332]">
+              <h3 className="font-display font-bold text-lg text-[#071A57]">
                 Livelihood Objectives
               </h3>
-              <p className="text-stone-600 text-xs leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 Creating sustainable livelihood opportunities through women
                 tailoring centers, organic composting agro-cooperatives, and
                 micro-lending self-help groups.
@@ -215,7 +215,7 @@ export default function AboutPage() {
         {/* Core Values */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A57] tracking-tight">
               Our Core Values
             </h2>
           </div>
@@ -223,13 +223,13 @@ export default function AboutPage() {
             {CORE_VALUES.map((val) => (
               <div
                 key={val.id}
-                className="bg-white rounded-3xl p-6 border border-[#e7e5e4] shadow-soft space-y-3"
+                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft space-y-3"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[#fef3c7] flex items-center justify-center">
-                  {getIconWidget(val.icon, "text-[#b45309]", 20)}
+                <div className="w-11 h-11 rounded-2xl bg-orange-50 flex items-center justify-center">
+                  {getIconWidget(val.icon, "text-[#EA580C]", 20)}
                 </div>
-                <h3 className="font-display font-bold text-base text-[#1b4332]">{val.title}</h3>
-                <p className="text-stone-600 text-xs leading-relaxed">{val.description}</p>
+                <h3 className="font-display font-bold text-base text-[#071A57]">{val.title}</h3>
+                <p className="text-slate-600 text-xs leading-relaxed">{val.description}</p>
               </div>
             ))}
           </div>
@@ -238,7 +238,7 @@ export default function AboutPage() {
         {/* Pillars / Leadership */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1b4332] tracking-tight">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#071A57] tracking-tight">
               Founders &amp; Leadership (Governing Council)
             </h2>
           </div>
@@ -248,10 +248,10 @@ export default function AboutPage() {
               <Link
                 key={member.slug}
                 href={`/leadership/${member.slug}`}
-                className="group bg-white rounded-3xl border border-[#e7e5e4] hover:border-[#1b4332]/40 p-6 flex flex-col items-center text-center justify-between shadow-soft hover:shadow-soft-lg transition-all space-y-3"
+                className="group bg-white rounded-3xl border border-slate-200 hover:border-[#071A57]/40 p-6 flex flex-col items-center text-center justify-between shadow-soft hover:shadow-soft-lg transition-all space-y-3"
               >
                 <div className="flex flex-col items-center space-y-3">
-                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#b45309]/30 shadow-inner">
+                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#EA580C]/35 shadow-inner">
                     <img
                       src={member.image}
                       alt={member.name}
@@ -260,20 +260,20 @@ export default function AboutPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-display font-bold text-base text-[#1b4332] group-hover:text-[#b45309] transition-colors">
+                    <h3 className="font-display font-bold text-base text-[#071A57] group-hover:text-[#EA580C] transition-colors">
                       {member.name}
                     </h3>
-                    <span className="text-[11px] font-semibold text-[#b45309] block mt-0.5">
+                    <span className="text-[11px] font-semibold text-[#15803D] block mt-0.5">
                       {member.role}
                     </span>
                   </div>
 
-                  <p className="text-xs text-stone-600 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     {member.bio}
                   </p>
                 </div>
 
-                <span className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-[#1b4332] group-hover:text-[#b45309] pt-2">
+                <span className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-[#071A57] group-hover:text-[#EA580C] pt-2">
                   <span>View Full Profile</span>
                   <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                 </span>

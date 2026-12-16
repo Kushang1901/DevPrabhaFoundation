@@ -41,37 +41,37 @@ export default function DonatePage() {
   return (
     <div
       id="donate-tab-content"
-      className="py-16 md:py-24 bg-[#faf8f5] animate-in fade-in duration-300"
+      className="py-16 md:py-24 bg-[#f8fafc] animate-in fade-in duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Page Hero Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#1b4332] tracking-tight leading-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-[#071A57] tracking-tight leading-tight">
             Support Dev Prabha Foundation Directly
           </h1>
 
-          <p className="text-sm md:text-base font-semibold italic text-[#b45309]">
+          <p className="text-sm md:text-base font-semibold italic text-[#EA580C]">
             &ldquo;Those who want to serve God must serve humanity first&rdquo;
           </p>
 
-          <p className="text-stone-600 text-sm md:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed">
             Every single rupee of your contribution goes directly into our official
             trust bank account to fund free medical camps, 200-bed hospital construction,
             underprivileged child education, and women skilling centers.
           </p>
 
           {/* Trust Highlights Strip */}
-          <div className="pt-2 flex flex-wrap justify-center gap-4 text-xs font-semibold text-stone-700">
-            <div className="flex items-center space-x-1.5 bg-white border border-[#e7e5e4] px-3 py-1.5 rounded-full shadow-soft">
-              <ShieldCheck size={16} className="text-emerald-700" />
+          <div className="pt-2 flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-700">
+            <div className="flex items-center space-x-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-soft">
+              <ShieldCheck size={16} className="text-[#15803D]" />
               <span>Section 80G Tax Exemption</span>
             </div>
-            <div className="flex items-center space-x-1.5 bg-white border border-[#e7e5e4] px-3 py-1.5 rounded-full shadow-soft">
-              <Building2 size={16} className="text-[#1b4332]" />
+            <div className="flex items-center space-x-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-soft">
+              <Building2 size={16} className="text-[#071A57]" />
               <span>Direct PNB Account Transfer</span>
             </div>
-            <div className="flex items-center space-x-1.5 bg-white border border-[#e7e5e4] px-3 py-1.5 rounded-full shadow-soft">
-              <QrCode size={16} className="text-[#b45309]" />
+            <div className="flex items-center space-x-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-soft">
+              <QrCode size={16} className="text-[#EA580C]" />
               <span>Zero Intermediary Gateway Fees</span>
             </div>
           </div>

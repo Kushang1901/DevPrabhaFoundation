@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Public Charitable Trust (Reg: 2034/2017, 80G & 12A Certified) advancing healthcare, 200-bed hospital construction, child education, and women empowerment in Sugauli, East Champaran, Bihar.",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf8f5",
-    theme_color: "#1b4332",
+    background_color: "#f8fafc",
+    theme_color: "#071a57",
     icons: [
       {
         src: "/icon-48x48.png",

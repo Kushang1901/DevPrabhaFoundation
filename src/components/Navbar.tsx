@@ -76,20 +76,20 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
-      {/* Top Utility Bar (Subtle, Grounded Forest - Responsive for Tablet & Desktop) */}
-      <div className="hidden md:block bg-[#143527] text-stone-200 text-[10px] lg:text-[10.5px] py-1 border-b border-[#0d2319]">
+      {/* Top Utility Bar (Corporate Deep Navy Blue) */}
+      <div className="hidden md:block bg-[#071A57] text-blue-100 text-[10px] lg:text-[10.5px] py-1 border-b border-[#05123d]">
         <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 flex justify-between items-center">
           <div className="flex items-center space-x-3 lg:space-x-5">
-            <span className="flex items-center space-x-1.5 text-stone-300">
-              <MapPin size={11} className="text-amber-400 shrink-0" />
+            <span className="flex items-center space-x-1.5 text-blue-100">
+              <MapPin size={11} className="text-orange-400 shrink-0" />
               <span className="truncate max-w-[180px] lg:max-w-none">Sugauli, East Champaran, Bihar</span>
             </span>
-            <span className="text-stone-500">•</span>
+            <span className="text-blue-400">•</span>
             <a
               href="tel:+919480259311"
-              className="flex items-center space-x-1.5 hover:text-white transition-colors text-stone-300 shrink-0"
+              className="flex items-center space-x-1.5 hover:text-white transition-colors text-blue-100 shrink-0"
             >
-              <Phone size={11} className="text-amber-400" />
+              <Phone size={11} className="text-orange-400" />
               <span>Helpline: +91 9480259311</span>
             </a>
           </div>
@@ -99,19 +99,19 @@ export default function Navbar() {
               <ShieldCheck size={12} />
               <span>80G Certified (Reg: 2034/2017)</span>
             </span>
-            <span className="text-stone-500 hidden xl:inline">•</span>
-            <span className="text-amber-300 font-medium hidden xl:inline">
+            <span className="text-blue-400 hidden xl:inline">•</span>
+            <span className="text-orange-300 font-medium hidden xl:inline">
               Direct Account Donation (0% Fee)
             </span>
           </div>
         </div>
       </div>
 
-      {/* Main Navbar: Comfortable Mobile Height, Sleek Desktop Height */}
+      {/* Main Navbar: Pure White Background for Sharp Orange, Navy & Green Logo */}
       <nav
         className={`w-full transition-all duration-300 overflow-visible ${isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-soft py-1.5 lg:py-0.5 border-b border-[#e7e5e4]"
-          : "bg-white/95 backdrop-blur-md shadow-sm py-2 sm:py-2 lg:py-1 border-b border-[#f0eee9]"
+          ? "bg-white shadow-soft py-1.5 lg:py-0.5 border-b border-slate-200"
+          : "bg-white shadow-sm py-2 sm:py-2 lg:py-1 border-b border-slate-100"
           }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6">
@@ -144,8 +144,8 @@ export default function Navbar() {
                       key={link.path}
                       href={link.path}
                       className={`px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-lg text-[10.5px] xl:text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${isActive
-                        ? "bg-[#1b4332] text-white shadow-soft"
-                        : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
+                        ? "bg-[#071A57] text-white shadow-soft"
+                        : "text-slate-700 hover:text-[#071A57] hover:bg-blue-50"
                         }`}
                     >
                       {link.label}
@@ -171,7 +171,7 @@ export default function Navbar() {
             <div className="lg:hidden flex items-center shrink-0">
               <button
                 onClick={() => setIsOpen(true)}
-                className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl hover:bg-[#f5f2eb] text-[#1b4332] transition-colors border border-stone-200/80 bg-stone-50 shrink-0 flex items-center justify-center cursor-pointer"
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl hover:bg-blue-50 text-[#071A57] transition-colors border border-slate-200 bg-slate-50 shrink-0 flex items-center justify-center cursor-pointer"
                 aria-label="Open Navigation Drawer"
               >
                 <Menu size={21} className="sm:hidden" />
@@ -239,14 +239,14 @@ export default function Navbar() {
                 href={link.path}
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all ${isActive
-                  ? "bg-[#1b4332] text-white shadow-soft"
-                  : "text-stone-700 hover:text-[#1b4332] hover:bg-[#f5f2eb]"
+                  ? "bg-[#071A57] text-white shadow-soft"
+                  : "text-slate-700 hover:text-[#071A57] hover:bg-blue-50"
                   }`}
               >
                 <div className="flex items-center space-x-3">
                   <Icon
                     size={16}
-                    className={isActive ? "text-amber-400" : "text-stone-400"}
+                    className={isActive ? "text-orange-400" : "text-slate-400"}
                   />
                   <span>{link.label}</span>
                 </div>
@@ -283,9 +283,9 @@ export default function Navbar() {
 
           <a
             href="tel:+919480259311"
-            className="w-full py-2.5 px-3 rounded-xl border border-stone-200 bg-white text-stone-700 hover:text-[#1b4332] text-xs font-semibold flex items-center justify-center space-x-2 transition-colors shadow-2xs"
+            className="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#071A57] text-xs font-semibold flex items-center justify-center space-x-2 transition-colors shadow-2xs"
           >
-            <Phone size={13} className="text-amber-600" />
+            <Phone size={13} className="text-[#EA580C]" />
             <span>Helpline: +91 9480259311</span>
           </a>
         </div>
