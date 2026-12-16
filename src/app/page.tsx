@@ -42,6 +42,9 @@ import {
   BANK_DETAILS,
   VISION_MISSION,
   CORE_VALUES,
+  BENEFICIARY_STORIES,
+  NEWS_UPDATES,
+  IMPACT_COUNTERS,
 } from "@/data";
 import { getIconWidget } from "@/utils/getIconWidget";
 
@@ -158,105 +161,94 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-4 sm:space-y-5 xl:space-y-6 text-left">
               {/* Trust Pill */}
               <div className="inline-flex flex-wrap items-center gap-2 bg-white border border-slate-200/90 shadow-2xs rounded-full px-3.5 py-1.5">
-                <ShieldCheck size={14} className="text-[#168BDE] shrink-0" />
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#071A57]">
+                <ShieldCheck size={14} className="text-[#26966A] shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#123B60]">
                   80G &amp; 12A Public Trust
                 </span>
                 <span className="text-slate-300">|</span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#EA580C]">
+                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#D5A64A]">
                   Empowering to Transform
                 </span>
               </div>
 
               {/* Main Headline */}
               <div className="space-y-2.5">
-                <h1 className="font-display font-black text-[28px] sm:text-4xl lg:text-[34px] xl:text-[42px] text-[#071A57] tracking-tight leading-[1.12]">
-                  Transforming Rural Lives
+                <h1 className="font-display font-black text-[28px] sm:text-4xl lg:text-[34px] xl:text-[42px] text-[#123B60] tracking-tight leading-[1.12]">
+                  Together, Building a
                   <br />
-                  Through <span className="text-[#EA580C]">Healthcare,</span>
+                  <span className="text-[#26966A]">Healthier, Educated</span>
                   <br />
-                  Education &amp; Self-Reliance
+                  &amp; Empowered Society
                 </h1>
 
-                {/* Tri-Color Corporate Bar (Navy • Orange • Green) */}
+                {/* Tri-Color Corporate Bar (Navy • Gold • Green) */}
                 <div className="flex items-center space-x-1.5 pt-0.5">
-                  <span className="w-11 h-1 bg-[#071A57] rounded-full" />
-                  <span className="w-8 h-1 bg-[#EA580C] rounded-full" />
-                  <span className="w-6 h-1 bg-[#15803D] rounded-full" />
+                  <span className="w-11 h-1 bg-[#123B60] rounded-full" />
+                  <span className="w-8 h-1 bg-[#D5A64A] rounded-full" />
+                  <span className="w-6 h-1 bg-[#26966A] rounded-full" />
                 </div>
               </div>
 
-              {/* Description */}
+              {/* Description (Verified Official Facts) */}
               <p className="text-slate-600 text-xs sm:text-sm xl:text-[15px] leading-relaxed max-w-xl">
-                Headquartered in Sugauli, East Champaran, Bihar,{" "}
-                <strong className="text-[#071A57]">Dev Prabha Foundation</strong>{" "}
-                delivers free diagnostic medical camps, rural child education,
-                women&apos;s skill centres, and the proposed{" "}
-                <strong className="text-[#EA580C]">
-                  200-bed multispecialty hospital
+                Headquartered in Bangra, Sugauli, East Champaran, Bihar,{" "}
+                <strong className="text-[#123B60]">Dev Prabha Foundation</strong>{" "}
+                (Reg. No. 2034/2017) advances rural development through its{" "}
+                <strong className="text-[#26966A]">H.E.L.P.</strong> framework,
+                Sanjeevani Free Medical Camps, and the{" "}
+                <strong className="text-[#123B60]">
+                  200-bed DevPrabha Memorial Hospital
                 </strong>
                 .
               </p>
 
-              {/* 4 H.E.L.P. Focus Cards */}
+              {/* 4 H.E.L.P. Focus Cards (Official Pillar Names Only) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 xl:gap-3 pt-0.5">
                 <Link
                   href="/activities"
-                  className="bg-white rounded-2xl p-3 border border-slate-200/80 border-b-[3px] border-b-[#EA580C] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-1.5 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#26966A] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-sky-50 text-[#168BDE] flex items-center justify-center group-hover:bg-[#168BDE] group-hover:text-white transition-colors">
+                  <div className="w-9 h-9 rounded-full bg-emerald-50 text-[#26966A] flex items-center justify-center group-hover:bg-[#26966A] group-hover:text-white transition-colors">
                     <Stethoscope size={17} />
                   </div>
-                  <span className="font-display font-bold text-xs text-[#071A57]">
+                  <span className="font-display font-bold text-xs text-[#123B60]">
                     Healthcare
                   </span>
-                  <span className="text-[10px] text-slate-500 font-medium leading-none">
-                    Medical Care
-                  </span>
                 </Link>
 
                 <Link
                   href="/activities"
-                  className="bg-white rounded-2xl p-3 border border-slate-200/80 border-b-[3px] border-b-[#168BDE] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-1.5 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#123B60] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-blue-50 text-[#168BDE] flex items-center justify-center group-hover:bg-[#071A57] group-hover:text-white transition-colors">
+                  <div className="w-9 h-9 rounded-full bg-blue-50 text-[#123B60] flex items-center justify-center group-hover:bg-[#123B60] group-hover:text-white transition-colors">
                     <BookOpen size={17} />
                   </div>
-                  <span className="font-display font-bold text-xs text-[#071A57]">
+                  <span className="font-display font-bold text-xs text-[#123B60]">
                     Education
-                  </span>
-                  <span className="text-[10px] text-slate-500 font-medium leading-none">
-                    Rural Schools
                   </span>
                 </Link>
 
                 <Link
                   href="/activities"
-                  className="bg-white rounded-2xl p-3 border border-slate-200/80 border-b-[3px] border-b-[#EA580C] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-1.5 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#D5A64A] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-orange-50 text-[#EA580C] flex items-center justify-center group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
+                  <div className="w-9 h-9 rounded-full bg-amber-50 text-[#b88b32] flex items-center justify-center group-hover:bg-[#D5A64A] group-hover:text-white transition-colors">
                     <Sprout size={17} />
                   </div>
-                  <span className="font-display font-bold text-xs text-[#071A57]">
+                  <span className="font-display font-bold text-xs text-[#123B60]">
                     Livelihood
-                  </span>
-                  <span className="text-[10px] text-slate-500 font-medium leading-none">
-                    Women SHGs
                   </span>
                 </Link>
 
                 <Link
                   href="/join"
-                  className="bg-white rounded-2xl p-3 border border-slate-200/80 border-b-[3px] border-b-[#168BDE] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-1.5 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#123B60] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-sky-50 text-[#168BDE] flex items-center justify-center group-hover:bg-[#168BDE] group-hover:text-white transition-colors">
+                  <div className="w-9 h-9 rounded-full bg-blue-50 text-[#123B60] flex items-center justify-center group-hover:bg-[#123B60] group-hover:text-white transition-colors">
                     <Users size={17} />
                   </div>
-                  <span className="font-display font-bold text-xs text-[#071A57]">
+                  <span className="font-display font-bold text-xs text-[#123B60]">
                     inPartnership
-                  </span>
-                  <span className="text-[10px] text-slate-500 font-medium leading-none">
-                    CSR &amp; NGOs
                   </span>
                 </Link>
               </div>
@@ -443,35 +435,33 @@ export default function HomePage() {
           <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#EA580C] font-bold bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full">
             Opening Statement
           </span>
-          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#071A57] tracking-tight leading-snug max-w-4xl mx-auto">
-            Transforming Lives. Empowering Communities. Building a Better Tomorrow.
+          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#123B60] tracking-tight leading-snug max-w-4xl mx-auto">
+            Together, Building a Healthier, Educated and Empowered Society.
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-            Committed to creating an inclusive and empowered society through accessible healthcare,
-            quality education, sustainable livelihood opportunities and meaningful partnership that
-            drives lasting social transformation.
+            Working towards a healthier, educated, and economically empowered society through sustainable development, meaningful partnerships, and community participation.
           </p>
           {/* 3 Inline CTAs */}
           <div className="pt-2 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/activities"
-              className="inline-flex items-center justify-center space-x-2 bg-[#15803D] hover:bg-[#166534] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+              className="inline-flex items-center justify-center space-x-2 bg-[#26966A] hover:bg-[#1d7a55] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
             >
               <span>Explore Our Work</span>
               <ArrowRight size={14} />
             </Link>
             <Link
               href="/join"
-              className="inline-flex items-center justify-center space-x-2 bg-blue-50 hover:bg-blue-100 text-[#071A57] font-bold px-6 py-3 rounded-full border border-blue-200 hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+              className="inline-flex items-center justify-center space-x-2 bg-blue-50 hover:bg-blue-100 text-[#123B60] font-bold px-6 py-3 rounded-full border border-blue-200 hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
             >
-              <Handshake size={14} className="text-[#EA580C]" />
+              <Handshake size={14} className="text-[#D5A64A]" />
               <span>Partner With Us</span>
             </Link>
             <Link
               href="/donate"
-              className="inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
+              className="inline-flex items-center justify-center space-x-2 bg-[#123B60] hover:bg-[#0c2944] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
             >
-              <Heart size={14} className="fill-white" />
+              <Heart size={14} className="fill-[#D5A64A] text-[#D5A64A]" />
               <span>Support Our Mission</span>
             </Link>
           </div>
@@ -609,28 +599,28 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Vision Statement, Mission Statement, and Objectives */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Vision Statement */}
-          <div className="bg-[#071A57] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 border border-[#0a2472]">
+        {/* Vision Statement (Blue #123B60), Mission Statement (Green #26966A), and All 7 Objectives */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Vision Statement — Blue Background (#123B60) */}
+          <div className="lg:col-span-4 bg-[#123B60] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300 border border-[#0c2944]">
             <div>
-              <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-orange-400">
-                {getIconWidget("Eye", "text-orange-400", 24)}
+              <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-[#D5A64A]">
+                {getIconWidget("Eye", "text-[#D5A64A]", 24)}
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-orange-300 font-bold block mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#D5A64A] font-bold block mb-1">
                 Vision Statement
               </span>
               <h3 className="font-display font-bold text-xl tracking-tight mb-3">
                 {VISION_MISSION.vision.title}
               </h3>
               <p className="text-blue-100 text-sm leading-relaxed">
-                {VISION_MISSION.vision.description}
+                &ldquo;{VISION_MISSION.vision.description}&rdquo;
               </p>
             </div>
           </div>
 
-          {/* Mission Statement */}
-          <div className="bg-[#15803D] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 border border-emerald-600">
+          {/* Mission Statement — Foundation Green (#26966A) */}
+          <div className="lg:col-span-4 bg-[#26966A] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300 border border-[#1d7a55]">
             <div>
               <div className="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center mb-6 text-white">
                 {getIconWidget("Compass", "text-white", 24)}
@@ -642,26 +632,35 @@ export default function HomePage() {
                 {VISION_MISSION.mission.title}
               </h3>
               <p className="text-emerald-50 text-sm leading-relaxed">
-                {VISION_MISSION.mission.description}
+                &ldquo;{VISION_MISSION.mission.description}&rdquo;
               </p>
             </div>
           </div>
 
-          {/* Objectives */}
-          <div className="bg-[#EA580C] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 border border-orange-500">
+          {/* 7 Core Objectives — White with Gold (#D5A64A) & Navy (#123B60) Accent */}
+          <div className="lg:col-span-4 bg-white text-[#123B60] rounded-3xl p-7 shadow-soft-lg flex flex-col justify-between border-2 border-[#D5A64A]/60">
             <div>
-              <div className="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center mb-6 text-white">
-                {getIconWidget("Target", "text-white", 24)}
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-[#D5A64A]/15 rounded-xl flex items-center justify-center text-[#b88b32]">
+                  {getIconWidget("Target", "text-[#b88b32]", 22)}
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#b88b32] font-bold block">
+                    7 Strategic Pillars
+                  </span>
+                  <h3 className="font-display font-bold text-lg tracking-tight text-[#123B60]">
+                    {VISION_MISSION.objectives.title}
+                  </h3>
+                </div>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-orange-100 font-bold block mb-1">
-                Core Objectives
-              </span>
-              <h3 className="font-display font-bold text-xl tracking-tight mb-3">
-                {VISION_MISSION.objectives.title}
-              </h3>
-              <p className="text-orange-50 text-sm leading-relaxed">
-                {VISION_MISSION.objectives.description}
-              </p>
+              <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
+                {VISION_MISSION.objectivesList.map((obj, idx) => (
+                  <li key={idx} className="flex items-start space-x-2">
+                    <CheckCircle2 size={14} className="text-[#26966A] shrink-0 mt-0.5" />
+                    <span>{obj}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -946,9 +945,160 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <span className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-[#071A57] group-hover:text-[#EA580C] pt-2">
+                <span className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-[#123B60] group-hover:text-[#D5A64A] pt-2">
                   <span>View Full Profile</span>
                   <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          9. IMPACT COUNTERS & CORPORATE CSR PARTNERSHIP
+      ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Impact Counters */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {IMPACT_COUNTERS.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft text-center space-y-1.5"
+            >
+              <div className="font-display font-black text-3xl sm:text-4xl text-[#123B60]">
+                <AnimatedCounter target={item.count} suffix={item.suffix} />
+              </div>
+              <p className="text-xs sm:text-sm font-semibold text-slate-600">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Corporate CSR Partnership Banner */}
+        <div className="bg-[#123B60] text-white rounded-3xl p-8 sm:p-10 md:p-12 border border-[#0c2944] shadow-soft-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#D5A64A] font-bold bg-white/10 border border-[#D5A64A]/30 px-3.5 py-1 rounded-full">
+              Corporate Social Responsibility (CSR)
+            </span>
+            <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight">
+              Partner With DevPrabha Foundation for High-Impact CSR Initiatives
+            </h2>
+            <p className="text-blue-100 text-sm leading-relaxed">
+              We collaborate with corporations, PSUs, and institutional donors to deliver measurable, transparent grassroots programs in rural healthcare, girl-child education, and women&apos;s livelihoods—backed by Section 12A, Section 80G, and NITI Aayog Darpan (<code className="text-[#D5A64A]">BR/2018/0207803</code>) compliance.
+            </p>
+          </div>
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <Link
+              href="/join"
+              className="inline-flex items-center justify-center space-x-2 bg-[#D5A64A] hover:bg-[#b88b32] text-[#123B60] font-bold px-6 py-3.5 rounded-full shadow-soft transition-all text-xs uppercase tracking-wider"
+            >
+              <Handshake size={15} />
+              <span>Partner With Us (CSR)</span>
+            </Link>
+            <Link
+              href="/donate"
+              className="inline-flex items-center justify-center space-x-2 bg-[#26966A] hover:bg-[#1d7a55] text-white font-bold px-6 py-3.5 rounded-full shadow-soft transition-all text-xs uppercase tracking-wider"
+            >
+              <Heart size={15} className="fill-white" />
+              <span>Donate Direct (80G)</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          10. BENEFICIARY STORIES & LATEST NEWS PREVIEW
+      ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-12">
+        {/* Beneficiary Stories */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
+            <div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#123B60] tracking-tight">
+                Voices of Impact &amp; Beneficiary Stories
+              </h2>
+              <p className="text-slate-600 text-xs sm:text-sm mt-1">
+                Real outcomes from families across East Champaran and rural Bihar.
+              </p>
+            </div>
+            <Link
+              href="/impact"
+              className="text-xs font-bold uppercase tracking-wider text-[#123B60] hover:text-[#26966A] flex items-center space-x-1.5"
+            >
+              <span>All Impact Stories</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {BENEFICIARY_STORIES.slice(0, 3).map((story) => (
+              <div
+                key={story.id}
+                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-[#26966A] border border-emerald-200">
+                    {story.pillar}
+                  </span>
+                  <p className="text-xs italic text-slate-700 leading-relaxed">
+                    &ldquo;{story.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-slate-100">
+                  <div className="font-display font-bold text-sm text-[#123B60]">
+                    {story.name}
+                  </div>
+                  <div className="text-[11px] text-slate-500">{story.location}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Latest News & Announcements */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
+            <div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-[#123B60] tracking-tight">
+                Latest News &amp; Field Updates
+              </h2>
+              <p className="text-slate-600 text-xs sm:text-sm mt-1">
+                Recent milestones, medical camps, and hospital progress announcements.
+              </p>
+            </div>
+            <Link
+              href="/news"
+              className="text-xs font-bold uppercase tracking-wider text-[#123B60] hover:text-[#26966A] flex items-center space-x-1.5"
+            >
+              <span>View All Updates</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {NEWS_UPDATES.slice(0, 3).map((news) => (
+              <Link
+                key={news.id}
+                href="/news"
+                className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-[#123B60]/40 shadow-soft hover:shadow-soft-lg transition-all flex flex-col justify-between space-y-3 group"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                    <span className="font-bold text-[#26966A]">{news.tag}</span>
+                    <span>{news.date}</span>
+                  </div>
+                  <h3 className="font-display font-bold text-base text-[#123B60] group-hover:text-[#26966A] transition-colors leading-snug">
+                    {news.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                    {news.summary}
+                  </p>
+                </div>
+                <span className="inline-flex items-center space-x-1 text-xs font-bold text-[#123B60] pt-1">
+                  <span>Read More</span>
+                  <ArrowRight size={13} />
                 </span>
               </Link>
             ))}

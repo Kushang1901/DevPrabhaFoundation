@@ -34,7 +34,7 @@ export default function QuoteSlider() {
       id="quotes-slider-section"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative py-10 sm:py-12 bg-[#071A57] text-white overflow-hidden border-y border-white/10"
+      className="relative py-10 sm:py-12 bg-[#123B60] text-white overflow-hidden border-y border-white/10"
     >
       {/* Subtle Ambient Accent Glow */}
       <div

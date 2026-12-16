@@ -33,7 +33,7 @@ export default function Footer() {
   return (
     <footer
       id="main-dpf-footer"
-      className="bg-[#05123D] text-blue-100 font-sans pt-16 pb-8 border-t border-white/10"
+      className="bg-[#0C2944] text-blue-100 font-sans pt-16 pb-8 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div
@@ -172,7 +172,7 @@ export default function Footer() {
               <span>Accreditations & Impact</span>
             </h4>
 
-            <div className="bg-[#071A57] border border-white/15 rounded-2xl p-4 space-y-3 text-xs">
+            <div className="bg-[#123B60] border border-white/15 rounded-2xl p-4 space-y-3 text-xs">
               <div className="space-y-2.5 text-blue-100">
                 <div className="flex items-start space-x-2">
                   <ShieldCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />

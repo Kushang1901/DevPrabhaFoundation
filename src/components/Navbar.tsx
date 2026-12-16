@@ -76,12 +76,12 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
-      {/* Top Utility Bar (Corporate Deep Navy Blue) */}
-      <div className="hidden md:block bg-[#071A57] text-blue-100 text-[10px] lg:text-[10.5px] py-1 border-b border-[#05123d]">
+      {/* Top Utility Bar (Official Navy Blue #123B60) */}
+      <div className="hidden md:block bg-[#123B60] text-blue-100 text-[10px] lg:text-[10.5px] py-1 border-b border-[#0c2944]">
         <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 flex justify-between items-center">
           <div className="flex items-center space-x-3 lg:space-x-5">
             <span className="flex items-center space-x-1.5 text-blue-100">
-              <MapPin size={11} className="text-orange-400 shrink-0" />
+              <MapPin size={11} className="text-[#D5A64A] shrink-0" />
               <span className="truncate max-w-[180px] lg:max-w-none">Sugauli, East Champaran, Bihar</span>
             </span>
             <span className="text-blue-400">•</span>
@@ -89,18 +89,18 @@ export default function Navbar() {
               href="tel:+919480259311"
               className="flex items-center space-x-1.5 hover:text-white transition-colors text-blue-100 shrink-0"
             >
-              <Phone size={11} className="text-orange-400" />
+              <Phone size={11} className="text-[#D5A64A]" />
               <span>Helpline: +91 9480259311</span>
             </a>
           </div>
 
           <div className="flex items-center space-x-3 lg:space-x-4">
-            <span className="flex items-center space-x-1 text-emerald-300 font-medium shrink-0">
+            <span className="flex items-center space-x-1 text-[#6ee7b7] font-medium shrink-0">
               <ShieldCheck size={12} />
               <span>80G Certified (Reg: 2034/2017)</span>
             </span>
             <span className="text-blue-400 hidden xl:inline">•</span>
-            <span className="text-orange-300 font-medium hidden xl:inline">
+            <span className="text-[#D5A64A] font-medium hidden xl:inline">
               Direct Account Donation (0% Fee)
             </span>
           </div>
@@ -144,8 +144,8 @@ export default function Navbar() {
                       key={link.path}
                       href={link.path}
                       className={`px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-lg text-[10.5px] xl:text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${isActive
-                        ? "bg-[#071A57] text-white shadow-soft"
-                        : "text-slate-700 hover:text-[#071A57] hover:bg-blue-50"
+                        ? "bg-[#123B60] text-white shadow-soft"
+                        : "text-slate-700 hover:text-[#123B60] hover:bg-blue-50"
                         }`}
                     >
                       {link.label}
@@ -159,9 +159,9 @@ export default function Navbar() {
                 <LanguageSelector variant="navbar" />
                 <Link
                   href="/donate"
-                  className="px-3.5 xl:px-4 py-1.5 xl:py-2 rounded-full bg-[#071A57] hover:bg-[#0a2472] text-white font-bold text-[10.5px] xl:text-[11.5px] uppercase tracking-wider shadow-soft hover:shadow-soft-lg active:scale-95 transition-all flex items-center space-x-1.5 whitespace-nowrap"
+                  className="px-3.5 xl:px-4 py-1.5 xl:py-2 rounded-full bg-[#123B60] hover:bg-[#0c2944] text-white font-bold text-[10.5px] xl:text-[11.5px] uppercase tracking-wider shadow-soft hover:shadow-soft-lg active:scale-95 transition-all flex items-center space-x-1.5 whitespace-nowrap"
                 >
-                  <Heart size={13} className="fill-white" />
+                  <Heart size={13} className="fill-[#D5A64A] text-[#D5A64A]" />
                   <span>Donate Direct</span>
                 </Link>
               </div>

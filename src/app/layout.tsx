@@ -12,7 +12,7 @@ import StructuredData from "@/components/StructuredData";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
 
 export const viewport: Viewport = {
-  themeColor: "#071a57",
+  themeColor: "#123b60",
 };
 
 export const metadata: Metadata = {

@@ -266,6 +266,36 @@ export default function ProjectsPage() {
             </div>
           </section>
         </div>
+
+        {/* Prominent CSR CTA: Partner With Us in Building DevPrabha Hospital */}
+        <section className="bg-[#123B60] text-white rounded-3xl p-8 sm:p-10 md:p-12 border border-[#0c2944] shadow-soft-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#D5A64A] font-bold bg-white/10 border border-[#D5A64A]/30 px-3.5 py-1 rounded-full">
+              CSR &amp; Institutional Partnership Opportunity
+            </span>
+            <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight">
+              Partner With Us in Building DevPrabha Hospital
+            </h2>
+            <p className="text-blue-100 text-sm leading-relaxed">
+              Help us create accessible and affordable 200-bed multispecialty healthcare infrastructure in Sugauli, East Champaran—serving underserved families across North Bihar and adjoining Nepal. Eligible for Section 80G tax exemption &amp; CSR funding.
+            </p>
+          </div>
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <Link
+              href="/donate"
+              className="inline-flex items-center justify-center space-x-2 bg-[#D5A64A] hover:bg-[#b88b32] text-[#123B60] font-bold px-6 py-3.5 rounded-full shadow-soft transition-all text-xs uppercase tracking-wider"
+            >
+              <span>Fund Hospital Construction</span>
+              <ArrowRight size={14} />
+            </Link>
+            <Link
+              href="/join"
+              className="inline-flex items-center justify-center space-x-2 bg-[#26966A] hover:bg-[#1d7a55] text-white font-bold px-6 py-3.5 rounded-full shadow-soft transition-all text-xs uppercase tracking-wider"
+            >
+              <span>CSR &amp; Institutional Inquiry</span>
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

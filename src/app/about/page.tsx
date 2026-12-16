@@ -141,23 +141,38 @@ export default function AboutPage() {
 
           {/* Vision & Mission */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-[#071A57] text-white rounded-3xl p-7 shadow-soft space-y-3">
-              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-orange-400">
+            <div className="bg-[#123B60] text-white rounded-3xl p-7 shadow-soft space-y-3 border border-[#0c2944]">
+              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-[#D5A64A]">
                 <Eye size={22} />
               </div>
               <h3 className="font-display font-bold text-xl">{VISION_MISSION.vision.title}</h3>
               <p className="text-blue-100 text-sm leading-relaxed">
-                {VISION_MISSION.vision.description}
+                &ldquo;{VISION_MISSION.vision.description}&rdquo;
               </p>
             </div>
-            <div className="bg-[#15803D] text-white rounded-3xl p-7 shadow-soft space-y-3">
+            <div className="bg-[#26966A] text-white rounded-3xl p-7 shadow-soft space-y-3 border border-[#1d7a55]">
               <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-white">
                 <Compass size={22} />
               </div>
               <h3 className="font-display font-bold text-xl">{VISION_MISSION.mission.title}</h3>
               <p className="text-emerald-50 text-sm leading-relaxed">
-                {VISION_MISSION.mission.description}
+                &ldquo;{VISION_MISSION.mission.description}&rdquo;
               </p>
+            </div>
+          </div>
+
+          {/* All 7 Strategic Objectives */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D5A64A]/50 shadow-soft space-y-4">
+            <h3 className="font-display font-bold text-xl text-[#123B60]">
+              Our Key Objectives
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
+              {VISION_MISSION.objectivesList.map((obj, idx) => (
+                <div key={idx} className="flex items-start space-x-2.5 bg-[#f8fafc] p-3.5 rounded-2xl border border-slate-200">
+                  <CheckCircle2 size={16} className="text-[#26966A] shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">{obj}</span>
+                </div>
+              ))}
             </div>
           </div>
 

@@ -8,39 +8,39 @@
   --font-serif: "Lora", serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 
-  /* Corporate Blue & White Brand Palette + High-Res Logo Colors (Navy #071A57, Orange #EA580C, Green #15803D) */
-  --color-forest: #15803d;
-  --color-forest-dark: #166534;
-  --color-forest-light: #16a34a;
+  /* DevPrabha Foundation Official Palette: Navy #123B60 • Green #26966A • Gold #D5A64A • White #FFFFFF */
+  --color-forest: #26966a;
+  --color-forest-dark: #1d7a55;
+  --color-forest-light: #34b380;
 
-  --color-ochre: #ea580c;
-  --color-ochre-light: #f97316;
-  --color-ochre-dark: #c2410c;
+  --color-ochre: #d5a64a;
+  --color-ochre-light: #e0b865;
+  --color-ochre-dark: #b88b32;
 
-  --color-paper: #f8fafc;
-  --color-paper-warm: #eff6ff;
+  --color-paper: #ffffff;
+  --color-paper-warm: #f4f7fa;
 
-  --color-ink: #071a57;
+  --color-ink: #123b60;
   --color-ink-muted: #475569;
   --color-ink-subtle: #64748b;
 
   --color-stone-border: #e2e8f0;
 
   --color-sage: #ecfdf5;
-  --color-sage-text: #15803d;
-  --color-sage-border: #86efac;
+  --color-sage-text: #26966a;
+  --color-sage-border: #a7f3d0;
 
   /* Corporate Brand Aliases */
-  --color-brand-navy: #071a57;
-  --color-brand-navy-dark: #05123d;
-  --color-brand-navy-light: #1d4ed8;
-  --color-brand-orange: #ea580c;
-  --color-brand-orange-light: #f97316;
-  --color-brand-emerald: #15803d;
-  --color-brand-blue-dark: #071a57;
-  --color-brand-blue-light: #168bde;
-  --color-brand-purple: #071a57;
-  --color-brand-cyan: #168bde;
+  --color-brand-navy: #123b60;
+  --color-brand-navy-dark: #0c2944;
+  --color-brand-navy-light: #1a4f80;
+  --color-brand-orange: #d5a64a;
+  --color-brand-orange-light: #e0b865;
+  --color-brand-emerald: #26966a;
+  --color-brand-blue-dark: #123b60;
+  --color-brand-blue-light: #26966a;
+  --color-brand-purple: #123b60;
+  --color-brand-cyan: #26966a;
 }
 
 @layer base {

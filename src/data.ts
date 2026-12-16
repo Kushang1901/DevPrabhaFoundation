@@ -25,21 +25,30 @@ export const VISION_MISSION = {
   vision: {
     title: "Our Vision",
     description:
-      "An inclusive, equitable, and progressive society where quality healthcare, vocational education, livelihood opportunities, and environmental safety are accessible to every individual, enabling them to lead a life of self-reliance and dignity.",
+      "To build an inclusive, healthy, educated, and empowered society where every individual has the opportunity to live with dignity, equality, and self-reliance.",
     icon: "Eye",
   },
   mission: {
     title: "Our Mission",
     description:
-      "To design and execute participatory community-driven projects in medical support, foundational/career-oriented education, women’s vocational skill centers, tree plantations, and micro-agro-entrepreneurships to foster sustainable rural and social progression.",
+      "To bring sustainable social transformation through accessible healthcare, quality education, livelihood opportunities, and collaborative partnerships with corporates, government institutions, and communities.",
     icon: "Compass",
   },
   objectives: {
     title: "Our Objectives",
     description:
-      "To expand child-centric educational reach, promote preventive healthcare systems, setup micro-level self-help groups for rural women, maintain tree ecosystems, provide quick response disaster relief support, and support youth with employment guidance.",
+      "Strengthening local healthcare infrastructure, establishing an affordable multispecialty hospital for Champaran and adjoining Nepal, conducting preventive health campaigns, advancing underprivileged child education, empowering women, conserving the environment, and fostering vocational entrepreneurship.",
     icon: "Target",
   },
+  objectivesList: [
+    "Strengthening local healthcare infrastructure across rural blocks;",
+    "Establishing an affordable multispecialty hospital providing cost-effective quality care to the people of Champaran and adjoining Nepal;",
+    "Conducting preventive healthcare and hygiene awareness campaigns;",
+    "Advancing quality education and retention support for underprivileged children;",
+    "Empowering women through self-help groups and financial literacy;",
+    "Promoting environmental conservation and climate-resilient agroforestry;",
+    "Fostering entrepreneurship development through vocational skill training.",
+  ],
 };
 
 export const QUOTES: Quote[] = [
