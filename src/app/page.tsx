@@ -55,7 +55,7 @@ export default function HomePage() {
       alt: "Dev Prabha Foundation Rural Education & Student Retention",
     },
     {
-      image: "/images/slider3.png",
+      image: "/images/slider3.png?v=2",
       alt: "Women Skilling and Self-Help Group Livelihood Program",
     },
     {
@@ -98,12 +98,6 @@ export default function HomePage() {
     }
     touchStartX.current = null;
   };
-
-  // Show 3 thumbnails below the main photo synced with the active slide
-  const thumbnailSlides = [0, 1, 2].map((offset) => {
-    const idx = (sliderIndex + offset) % heroSlides.length;
-    return { ...heroSlides[idx], idx };
-  });
 
   return (
     <div id="home-page-container" className="space-y-14 sm:space-y-20 bg-[#f8fafc]">
@@ -311,61 +305,84 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Main Featured Photo + 3 Thumbnail Strip + Dots */}
+            {/* RIGHT COLUMN: Main Featured Photo + Arrows + 4 Thumbnails + Dots */}
             <div className="lg:col-span-6">
               <div
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
                 className="space-y-3"
               >
-                {/* Main Organic Rounded Photo with Smooth Horizontal Auto-Slider */}
-                <div className="relative aspect-[16/10] w-full max-h-[380px] lg:max-h-[410px] xl:max-h-[450px] rounded-tl-[48px] sm:rounded-tl-[64px] rounded-tr-[20px] rounded-br-[48px] sm:rounded-br-[64px] rounded-bl-[20px] overflow-hidden border-[3.5px] border-[#EA580C] shadow-soft-xl bg-slate-200">
-                  <div
-                    className="flex w-full h-full transition-transform duration-1000"
-                    style={{
-                      transform: `translateX(-${sliderIndex * 100}%)`,
-                      transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                  >
-                    {heroSlides.map((slide, idx) => (
-                      <div
-                        key={slide.image}
-                        className="relative w-full h-full shrink-0"
-                      >
-                        <Image
-                          src={slide.image}
-                          alt={slide.alt}
-                          fill
-                          priority={idx === 0}
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover object-center"
-                        />
-                      </div>
-                    ))}
+                {/* Main Organic Rounded Photo with Smooth Horizontal Auto-Slider & Arrows */}
+                <div className="relative">
+                  <div className="relative aspect-[16/10] w-full max-h-[380px] lg:max-h-[410px] xl:max-h-[450px] rounded-tl-[48px] sm:rounded-tl-[64px] rounded-tr-[20px] rounded-br-[48px] sm:rounded-br-[64px] rounded-bl-[20px] overflow-hidden border-[3.5px] border-[#EA580C] shadow-soft-xl bg-slate-200">
+                    <div
+                      className="flex w-full h-full transition-transform duration-700 ease-out"
+                      style={{
+                        transform: `translateX(-${sliderIndex * 100}%)`,
+                      }}
+                    >
+                      {heroSlides.map((slide, idx) => (
+                        <div
+                          key={slide.image}
+                          className="relative flex-none w-full h-full overflow-hidden"
+                        >
+                          <Image
+                            src={slide.image}
+                            alt={slide.alt}
+                            fill
+                            priority={idx === 0}
+                            loading="eager"
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover object-center"
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
+
+                  {/* Left Arrow Button */}
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous featured image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#071A57] text-[#071A57] hover:text-white border border-slate-200 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+
+                  {/* Right Arrow Button */}
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next featured image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#071A57] text-[#071A57] hover:text-white border border-slate-200 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
                 </div>
 
-                {/* 3 Clickable Thumbnail Cards Row */}
-                <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                  {thumbnailSlides.map((thumb) => {
-                    const isSelected = sliderIndex === thumb.idx;
+                {/* 4 Clickable Thumbnail Cards Row (slider1, slider3, slider4, slider5) */}
+                <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
+                  {heroSlides.map((thumb, idx) => {
+                    const isSelected = sliderIndex === idx;
                     return (
                       <button
                         key={thumb.image}
                         type="button"
-                        onClick={() => setSliderIndex(thumb.idx)}
+                        onClick={() => setSliderIndex(idx)}
                         aria-label={`View ${thumb.alt}`}
-                        className={`relative h-16 sm:h-20 lg:h-[74px] xl:h-24 rounded-xl overflow-hidden transition-all cursor-pointer ${
+                        className={`relative h-14 sm:h-18 lg:h-[68px] xl:h-20 rounded-xl overflow-hidden transition-all cursor-pointer bg-slate-100 ${
                           isSelected
                             ? "border-2 border-[#168BDE] ring-2 ring-[#168BDE]/25 shadow-md scale-[1.02]"
-                            : "border-2 border-white shadow-soft opacity-90 hover:opacity-100 hover:border-[#168BDE]/50"
+                            : "border-2 border-white shadow-soft opacity-85 hover:opacity-100 hover:border-[#168BDE]/50"
                         }`}
                       >
                         <Image
                           src={thumb.image}
                           alt={thumb.alt}
                           fill
-                          sizes="(max-width: 1024px) 33vw, 17vw"
+                          loading="eager"
+                          sizes="(max-width: 1024px) 25vw, 13vw"
                           className="object-cover object-center"
                         />
                       </button>
