@@ -272,28 +272,15 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Bottom Impact Stats Strip */}
-              <div className="pt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 border-t border-slate-200/80">
-                <span className="flex items-center space-x-1.5">
-                  <HeartPulse size={15} className="text-[#EA580C] shrink-0" />
-                  <span>
-                    <strong className="text-[#071A57]">107+</strong> Health Camps
-                  </span>
+              {/* Bottom HELP Slogan Strip (Matching Logo) */}
+              <div className="pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-display font-bold text-[#123B60]">
+                <span className="text-[#EA580C] font-black tracking-wide">
+                  HELP:
                 </span>
-                <span className="hidden sm:inline text-slate-300">|</span>
-                <span className="flex items-center space-x-1.5">
-                  <GraduationCap size={15} className="text-[#168BDE] shrink-0" />
-                  <span>
-                    <strong className="text-[#071A57]">207+</strong> Children Educated
-                  </span>
-                </span>
-                <span className="hidden sm:inline text-slate-300">|</span>
-                <span className="flex items-center space-x-1.5">
-                  <Building2 size={15} className="text-[#168BDE] shrink-0" />
-                  <span>
-                    <strong className="text-[#071A57]">200-Bed</strong> Hospital Project
-                  </span>
-                </span>
+                <span>Healthcare;</span>
+                <span>Education;</span>
+                <span>Livelihood;</span>
+                <span className="text-[#26966A]">inPartnership</span>
               </div>
             </div>
 
