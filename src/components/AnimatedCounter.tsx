@@ -20,10 +20,12 @@ export default function AnimatedCounter({
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    let isMounted = true;
     let startTimestamp: number | null = null;
     let animationFrameId: number;
 
     const step = (timestamp: number) => {
+      if (!isMounted) return;
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
 
@@ -42,7 +44,10 @@ export default function AnimatedCounter({
 
     animationFrameId = requestAnimationFrame(step);
 
-    return () => cancelAnimationFrame(animationFrameId);
+    return () => {
+      isMounted = false;
+      cancelAnimationFrame(animationFrameId);
+    };
   }, [target, duration]);
 
   const formattedNumber = formatComma

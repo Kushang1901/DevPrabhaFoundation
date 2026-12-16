@@ -202,14 +202,14 @@ export default function HomePage() {
                 .
               </p>
 
-              {/* 4 H.E.L.P. Focus Cards (Official Pillar Names Only) */}
+              {/* 4 H.E.L.P. Focus Cards (Official Pillar Names & Brand Icon Colors) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 xl:gap-3 pt-0.5">
                 <Link
                   href="/activities"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#26966A] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#2e7d32] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-emerald-50 text-[#26966A] flex items-center justify-center group-hover:bg-[#26966A] group-hover:text-white transition-colors">
-                    <Stethoscope size={17} />
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#43a047] to-[#1b5e20] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <HeartPulse size={19} />
                   </div>
                   <span className="font-display font-bold text-xs text-[#123B60]">
                     Healthcare
@@ -218,10 +218,10 @@ export default function HomePage() {
 
                 <Link
                   href="/activities"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#123B60] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#1d4ed8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-blue-50 text-[#123B60] flex items-center justify-center group-hover:bg-[#123B60] group-hover:text-white transition-colors">
-                    <BookOpen size={17} />
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <BookOpen size={19} />
                   </div>
                   <span className="font-display font-bold text-xs text-[#123B60]">
                     Education
@@ -230,10 +230,10 @@ export default function HomePage() {
 
                 <Link
                   href="/activities"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#D5A64A] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#ea580c] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-amber-50 text-[#b88b32] flex items-center justify-center group-hover:bg-[#D5A64A] group-hover:text-white transition-colors">
-                    <Sprout size={17} />
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#f59e0b] via-[#ea580c] to-[#c2410c] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <TrendingUp size={19} />
                   </div>
                   <span className="font-display font-bold text-xs text-[#123B60]">
                     Livelihood
@@ -242,10 +242,10 @@ export default function HomePage() {
 
                 <Link
                   href="/join"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#123B60] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#6b21a8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
                 >
-                  <div className="w-9 h-9 rounded-full bg-blue-50 text-[#123B60] flex items-center justify-center group-hover:bg-[#123B60] group-hover:text-white transition-colors">
-                    <Users size={17} />
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7e22ce] to-[#4c1d95] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <Handshake size={19} />
                   </div>
                   <span className="font-display font-bold text-xs text-[#123B60]">
                     inPartnership

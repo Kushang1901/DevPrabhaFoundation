@@ -10,19 +10,25 @@ export default function Preloader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
     // Initial site open: keep fast so page opens quickly
     if (prevPathnameRef.current === null || prevPathnameRef.current === pathname) {
       prevPathnameRef.current = pathname;
 
       if (typeof window !== "undefined" && sessionStorage.getItem("dpf_preloaded")) {
         const hideTimer = setTimeout(() => {
+          if (!isMounted) return;
           setLoading(false);
           setVisible(false);
         }, 0);
-        return () => clearTimeout(hideTimer);
+        return () => {
+          isMounted = false;
+          clearTimeout(hideTimer);
+        };
       }
 
       const timer = setTimeout(() => {
+        if (!isMounted) return;
         setLoading(false);
         try {
           sessionStorage.setItem("dpf_preloaded", "1");
@@ -30,10 +36,12 @@ export default function Preloader() {
       }, 120);
 
       const unmountTimer = setTimeout(() => {
+        if (!isMounted) return;
         setVisible(false);
       }, 420);
 
       return () => {
+        isMounted = false;
         clearTimeout(timer);
         clearTimeout(unmountTimer);
       };
@@ -43,6 +51,7 @@ export default function Preloader() {
 
     // Page-to-page navigation: show loader for ~1.4 seconds before revealing the new page
     const showTimer = setTimeout(() => {
+      if (!isMounted) return;
       setVisible(true);
       setLoading(true);
       if (typeof window !== "undefined") {
@@ -51,14 +60,17 @@ export default function Preloader() {
     }, 0);
 
     const fadeTimer = setTimeout(() => {
+      if (!isMounted) return;
       setLoading(false);
     }, 1050);
 
     const unmountTimer = setTimeout(() => {
+      if (!isMounted) return;
       setVisible(false);
     }, 1400);
 
     return () => {
+      isMounted = false;
       clearTimeout(showTimer);
       clearTimeout(fadeTimer);
       clearTimeout(unmountTimer);
