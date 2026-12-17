@@ -159,24 +159,24 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
             {/* LEFT COLUMN: Trust Pill, Headline, 4 Cards, 2 CTAs, 3 Stats */}
             <div className="lg:col-span-6 space-y-4 sm:space-y-5 xl:space-y-6 text-left">
-              {/* Trust Pill */}
-              <div className="inline-flex flex-wrap items-center gap-2 bg-white border border-slate-200/90 shadow-2xs rounded-full px-3.5 py-1.5">
-                <ShieldCheck size={14} className="text-[#26966A] shrink-0" />
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#123B60]">
+              {/* Trust Pill (Crisp Single-Line on Mobile & Desktop) */}
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white border border-slate-200/90 shadow-2xs rounded-full px-3 sm:px-3.5 py-1.5 max-w-full overflow-hidden">
+                <ShieldCheck size={13} className="text-[#26966A] shrink-0 sm:w-[14px] sm:h-[14px]" />
+                <span className="text-[9px] min-[375px]:text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#123B60] whitespace-nowrap">
                   80G &amp; 12A Public Trust
                 </span>
-                <span className="text-slate-300">|</span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#D5A64A]">
+                <span className="text-slate-300 text-[10px] sm:text-xs shrink-0">|</span>
+                <span className="text-[9px] min-[375px]:text-[9.5px] sm:text-[11px] font-extrabold uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#D5A64A] whitespace-nowrap">
                   Empowering to Transform
                 </span>
               </div>
 
-              {/* Main Headline */}
+              {/* Main Headline (Editorial Serif Display Font) */}
               <div className="space-y-2.5">
-                <h1 className="font-display font-black text-[28px] sm:text-4xl lg:text-[34px] xl:text-[42px] text-[#123B60] tracking-tight leading-[1.12]">
+                <h1 className="font-hero font-bold text-[29px] sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#123B60] tracking-tight leading-[1.15]">
                   Together, Building a
                   <br />
-                  <span className="text-[#26966A]">Healthier, Educated</span>
+                  <span className="text-[#26966A] italic">Healthier, Educated</span>
                   <br />
                   &amp; Empowered Society
                 </h1>
