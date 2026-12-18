@@ -32,6 +32,7 @@ import {
 // Components
 import QuoteSlider from "@/components/QuoteSlider";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import PeaceBackground from "@/components/PeaceBackground";
 
 // Data
 import {
@@ -107,53 +108,9 @@ export default function HomePage() {
       {/* ========================================================
           1. CORPORATE HERO SECTION (FITS EVERY LAPTOP & MOBILE SCREEN)
       ======================================================== */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#eaf2ff] via-[#f7faff] to-[#ffffff] pt-5 sm:pt-7 lg:pt-8 xl:pt-10 pb-14 sm:pb-16 lg:pb-20 lg:min-h-[calc(100dvh-90px)] flex flex-col justify-start">
-        {/* Moving Shaded Background Designs (Hardware-Accelerated) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 overflow-hidden"
-        >
-          {/* Subtle Architectural Micro-Dot Grid */}
-          <div
-            className="absolute inset-0 opacity-[0.28]"
-            style={{
-              backgroundImage:
-                "radial-gradient(#168BDE 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-              maskImage:
-                "radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%)",
-            }}
-          />
-
-          {/* Diagonal Sweeping Shading Ribbon 1 (Top-Left to Center) */}
-          <div className="animate-hero-ribbon absolute -top-24 -left-32 w-[680px] h-[240px] rounded-full bg-gradient-to-r from-[#168BDE]/14 via-[#071A57]/6 to-transparent blur-2xl" />
-
-          {/* Diagonal Sweeping Shading Ribbon 2 (Center-Right) */}
-          <div
-            className="animate-hero-ribbon absolute top-1/3 -right-24 w-[620px] h-[220px] rounded-full bg-gradient-to-l from-[#168BDE]/14 via-[#15803D]/8 to-transparent blur-2xl"
-            style={{ animationDelay: "-6s" }}
-          />
-
-          {/* Moving Soft Blue Shading Orb (Top-Left) */}
-          <div className="animate-hero-float-slow absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#168BDE]/[0.11] blur-3xl" />
-
-          {/* Moving Warm Orange Shading Halo (Behind Featured Photo) */}
-          <div className="animate-hero-float-reverse absolute top-10 right-6 w-[440px] h-[440px] rounded-full bg-[#EA580C]/[0.08] blur-3xl" />
-
-          {/* Moving Emerald Green Shading Glow (Bottom-Left) */}
-          <div
-            className="animate-hero-float-slow absolute -bottom-24 left-1/4 w-[420px] h-[340px] rounded-full bg-[#15803D]/[0.08] blur-3xl"
-            style={{ animationDelay: "-5s" }}
-          />
-
-          {/* Subtle Rotating Geometric Ring Behind Right Showcase */}
-          <div
-            className="hidden lg:block absolute top-12 right-12 w-[480px] h-[480px] rounded-full border border-dashed border-[#168BDE]/15 animate-spin"
-            style={{ animationDuration: "45s" }}
-          />
-        </div>
+      <section className="relative w-full overflow-hidden bg-[#eaf4ff] pt-4 sm:pt-5 lg:pt-6 xl:pt-8 pb-16 sm:pb-20 lg:pb-24 lg:min-h-[calc(100dvh-96px)] flex flex-col justify-center">
+        {/* Scenic Sunrise, Rural Fields, Animated Peace Doves & Bottom Wave */}
+        <PeaceBackground />
 
         <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
@@ -272,16 +229,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Bottom HELP Slogan Strip (Matching Logo) */}
-              <div className="pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-display font-bold text-[#123B60]">
-                <span className="text-[#EA580C] font-black tracking-wide">
-                  HELP:
-                </span>
-                <span>Healthcare;</span>
-                <span>Education;</span>
-                <span>Livelihood;</span>
-                <span className="text-[#26966A]">inPartnership</span>
-              </div>
+              
             </div>
 
             {/* RIGHT COLUMN: Main Featured Photo + Arrows + 4 Thumbnails + Dots */}
@@ -350,11 +298,10 @@ export default function HomePage() {
                         type="button"
                         onClick={() => setSliderIndex(idx)}
                         aria-label={`View ${thumb.alt}`}
-                        className={`relative h-14 sm:h-18 lg:h-[68px] xl:h-20 rounded-xl overflow-hidden transition-all cursor-pointer bg-slate-100 ${
-                          isSelected
-                            ? "border-2 border-[#168BDE] ring-2 ring-[#168BDE]/25 shadow-md scale-[1.02]"
-                            : "border-2 border-white shadow-soft opacity-85 hover:opacity-100 hover:border-[#168BDE]/50"
-                        }`}
+                        className={`relative h-14 sm:h-18 lg:h-[68px] xl:h-20 rounded-xl overflow-hidden transition-all cursor-pointer bg-slate-100 ${isSelected
+                          ? "border-2 border-[#168BDE] ring-2 ring-[#168BDE]/25 shadow-md scale-[1.02]"
+                          : "border-2 border-white shadow-soft opacity-85 hover:opacity-100 hover:border-[#168BDE]/50"
+                          }`}
                       >
                         <Image
                           src={thumb.image}
@@ -379,11 +326,10 @@ export default function HomePage() {
                         type="button"
                         onClick={() => setSliderIndex(idx)}
                         aria-label={`Show featured photo ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                          isActive
-                            ? "w-6 bg-[#071A57]"
-                            : "w-2 bg-slate-300 hover:bg-[#168BDE]"
-                        }`}
+                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${isActive
+                          ? "w-6 bg-[#071A57]"
+                          : "w-2 bg-slate-300 hover:bg-[#168BDE]"
+                          }`}
                       />
                     );
                   })}
