@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -27,6 +29,8 @@ import {
   Plus,
   History,
   CheckCircle2,
+  X,
+  Maximize2,
 } from "lucide-react";
 
 // Components
@@ -50,8 +54,13 @@ import {
 import { getIconWidget } from "@/utils/getIconWidget";
 
 export default function HomePage() {
-  const [sliderIndex, setSliderIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxDir, setLightboxDir] = useState<1 | -1>(1);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const heroSlides = [
     {
@@ -72,271 +81,171 @@ export default function HomePage() {
     },
   ];
 
-  // Auto-slide smoothly through all 4 images every 4.5 seconds
+  // Keyboard navigation & scroll lock for full-screen image popup
   useEffect(() => {
-    const timer = setInterval(() => {
-      setSliderIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [sliderIndex, heroSlides.length]);
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-  const nextSlide = () => {
-    setSliderIndex((prev) => (prev + 1) % heroSlides.length);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setLightboxDir(1);
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % heroSlides.length));
+      } else if (e.key === "ArrowLeft") {
+        setLightboxDir(-1);
+        setLightboxIndex((prev) =>
+          prev === null ? null : prev === 0 ? heroSlides.length - 1 : prev - 1
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightboxIndex, heroSlides.length]);
+
+  const openLightbox = (idx: number) => {
+    setLightboxDir(1);
+    setLightboxIndex(idx);
   };
 
-  const prevSlide = () => {
-    setSliderIndex((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
+  const nextLightbox = () => {
+    setLightboxDir(1);
+    setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % heroSlides.length));
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (diff > 50) {
-      nextSlide();
-    } else if (diff < -50) {
-      prevSlide();
-    }
-    touchStartX.current = null;
+  const prevLightbox = () => {
+    setLightboxDir(-1);
+    setLightboxIndex((prev) =>
+      prev === null ? null : prev === 0 ? heroSlides.length - 1 : prev - 1
+    );
   };
 
   return (
     <div id="home-page-container" className="space-y-14 sm:space-y-20 bg-[#f8fafc]">
       {/* ========================================================
-          1. CORPORATE HERO SECTION (FITS EVERY LAPTOP & MOBILE SCREEN)
+          1. CORPORATE HERO SECTION (DEAD-CENTERED ON EVERY SCREEN)
       ======================================================== */}
-      <section className="relative w-full overflow-hidden bg-[#eaf4ff] pt-4 sm:pt-5 lg:pt-6 xl:pt-8 pb-16 sm:pb-20 lg:pb-24 lg:min-h-[calc(100dvh-96px)] flex flex-col justify-center">
+      <section className="relative w-full overflow-hidden bg-[#eaf4ff] py-12 sm:py-16 lg:py-12 min-h-[calc(100dvh-96px)] flex items-center justify-center">
         {/* Scenic Sunrise, Rural Fields, Animated Peace Doves & Bottom Wave */}
         <PeaceBackground />
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
-            {/* LEFT COLUMN: Trust Pill, Headline, 4 Cards, 2 CTAs, 3 Stats */}
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5 xl:space-y-6 text-left">
-              {/* Trust Pill (Crisp Single-Line on Mobile & Desktop) */}
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white border border-slate-200/90 shadow-2xs rounded-full px-3 sm:px-3.5 py-1.5 max-w-full overflow-hidden">
-                <ShieldCheck size={13} className="text-[#26966A] shrink-0 sm:w-[14px] sm:h-[14px]" />
-                <span className="text-[9px] min-[375px]:text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#123B60] whitespace-nowrap">
-                  80G &amp; 12A Public Trust
-                </span>
-                <span className="text-slate-300 text-[10px] sm:text-xs shrink-0">|</span>
-                <span className="text-[9px] min-[375px]:text-[9.5px] sm:text-[11px] font-extrabold uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#D5A64A] whitespace-nowrap">
-                  Empowering to Transform
-                </span>
-              </div>
-
-              {/* Main Headline (Editorial Serif Display Font) */}
-              <div className="space-y-2.5">
-                <h1 className="font-hero font-bold text-[29px] sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#123B60] tracking-tight leading-[1.15]">
-                  Together, Building a
-                  <br />
-                  <span className="text-[#26966A] italic">Healthier, Educated</span>
-                  <br />
-                  &amp; Empowered Society
-                </h1>
-
-                {/* Tri-Color Corporate Bar (Navy • Gold • Green) */}
-                <div className="flex items-center space-x-1.5 pt-0.5">
-                  <span className="w-11 h-1 bg-[#123B60] rounded-full" />
-                  <span className="w-8 h-1 bg-[#D5A64A] rounded-full" />
-                  <span className="w-6 h-1 bg-[#26966A] rounded-full" />
-                </div>
-              </div>
-
-              {/* Description (Verified Official Facts) */}
-              <p className="text-slate-600 text-xs sm:text-sm xl:text-[15px] leading-relaxed max-w-xl">
-                Headquartered in Bangra, Sugauli, East Champaran, Bihar,{" "}
-                <strong className="text-[#123B60]">Dev Prabha Foundation</strong>{" "}
-                (Reg. No. 2034/2017) advances rural development through its{" "}
-                <strong className="text-[#26966A]">H.E.L.P.</strong> framework,
-                Sanjeevani Free Medical Camps, and the{" "}
-                <strong className="text-[#123B60]">
-                  200-bed DevPrabha Memorial Hospital
-                </strong>
-                .
-              </p>
-
-              {/* 4 H.E.L.P. Focus Cards (Official Pillar Names & Brand Icon Colors) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 xl:gap-3 pt-0.5">
-                <Link
-                  href="/activities"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#2e7d32] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#43a047] to-[#1b5e20] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <HeartPulse size={19} />
-                  </div>
-                  <span className="font-display font-bold text-xs text-[#123B60]">
-                    Healthcare
-                  </span>
-                </Link>
-
-                <Link
-                  href="/activities"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#1d4ed8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <BookOpen size={19} />
-                  </div>
-                  <span className="font-display font-bold text-xs text-[#123B60]">
-                    Education
-                  </span>
-                </Link>
-
-                <Link
-                  href="/activities"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#ea580c] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#f59e0b] via-[#ea580c] to-[#c2410c] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <TrendingUp size={19} />
-                  </div>
-                  <span className="font-display font-bold text-xs text-[#123B60]">
-                    Livelihood
-                  </span>
-                </Link>
-
-                <Link
-                  href="/join"
-                  className="bg-white rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#6b21a8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7e22ce] to-[#4c1d95] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <Handshake size={19} />
-                  </div>
-                  <span className="font-display font-bold text-xs text-[#123B60]">
-                    inPartnership
-                  </span>
-                </Link>
-              </div>
-
-              {/* 2 Corporate CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-0.5">
-                <Link
-                  href="/donate"
-                  className="inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold px-6 py-3 rounded-full shadow-soft-lg transition-all hover:scale-[1.02] active:scale-95 text-xs sm:text-[13px] tracking-wide"
-                >
-                  <Heart size={14} className="fill-white shrink-0" />
-                  <span>Support Our Mission</span>
-                </Link>
-
-                <Link
-                  href="/activities"
-                  className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-blue-50 text-[#071A57] border-2 border-[#071A57] font-bold px-6 py-2.5 rounded-full shadow-soft transition-all hover:scale-[1.02] active:scale-95 text-xs sm:text-[13px] tracking-wide"
-                >
-                  <span>Explore Our Work</span>
-                  <ArrowRight size={14} className="shrink-0" />
-                </Link>
-              </div>
-
-              
+        <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center gap-4 sm:gap-5 xl:gap-6">
+            {/* Trust Pill (Crisp Single-Line on Mobile & Desktop) */}
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white border border-slate-200/90 shadow-2xs rounded-full px-3 sm:px-3.5 py-1.5 max-w-full overflow-hidden">
+              <ShieldCheck size={13} className="text-[#26966A] shrink-0 sm:w-[14px] sm:h-[14px]" />
+              <span className="text-[9px] min-[375px]:text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#123B60] whitespace-nowrap">
+                80G &amp; 12A Public Trust
+              </span>
+              <span className="text-slate-300 text-[10px] sm:text-xs shrink-0">|</span>
+              <span className="text-[9px] min-[375px]:text-[9.5px] sm:text-[11px] font-extrabold uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#D5A64A] whitespace-nowrap">
+                Empowering to Transform
+              </span>
             </div>
 
-            {/* RIGHT COLUMN: Main Featured Photo + Arrows + 4 Thumbnails + Dots */}
-            <div className="lg:col-span-6">
-              <div
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
-                className="space-y-3"
+          {/* Main Headline (Editorial Serif Display Font — 2 balanced wide lines) */}
+          <div className="space-y-2.5 w-full">
+            <h1 className="font-hero font-bold text-[28px] sm:text-4xl lg:text-[42px] xl:text-[48px] text-[#123B60] tracking-tight leading-[1.18]">
+              Together, Building a{" "}
+              <span className="text-[#26966A] italic">Healthier,</span>
+              <br className="hidden sm:block" />{" "}
+              <span className="text-[#26966A] italic">Educated</span> &amp; Empowered Society
+            </h1>
+
+              {/* Tri-Color Corporate Bar (Navy • Gold • Green) */}
+              <div className="flex items-center justify-center space-x-1.5 pt-0.5">
+                <span className="w-11 h-1 bg-[#123B60] rounded-full" />
+                <span className="w-8 h-1 bg-[#D5A64A] rounded-full" />
+                <span className="w-6 h-1 bg-[#26966A] rounded-full" />
+              </div>
+            </div>
+
+            {/* Description (Verified Official Facts) */}
+            <p className="text-slate-700 text-xs sm:text-sm xl:text-[15px] leading-relaxed max-w-2xl mx-auto">
+              Headquartered in Bangra, Sugauli, East Champaran, Bihar,{" "}
+              <strong className="text-[#123B60]">Dev Prabha Foundation</strong>{" "}
+              (Reg. No. 2034/2017) advances rural development through its{" "}
+              <strong className="text-[#26966A]">H.E.L.P.</strong> framework,
+              Sanjeevani Free Medical Camps, and the{" "}
+              <strong className="text-[#123B60]">
+                200-bed DevPrabha Memorial Hospital
+              </strong>
+              .
+            </p>
+
+            {/* 4 H.E.L.P. Focus Cards (Official Pillar Names & Brand Icon Colors) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 xl:gap-3 pt-0.5 w-full max-w-2xl mx-auto">
+              <Link
+                href="/activities"
+                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#2e7d32] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
               >
-                {/* Main Organic Rounded Photo with Smooth Horizontal Auto-Slider & Arrows */}
-                <div className="relative">
-                  <div className="relative aspect-[16/10] w-full max-h-[380px] lg:max-h-[410px] xl:max-h-[450px] rounded-tl-[48px] sm:rounded-tl-[64px] rounded-tr-[20px] rounded-br-[48px] sm:rounded-br-[64px] rounded-bl-[20px] overflow-hidden border-[3.5px] border-[#EA580C] shadow-soft-xl bg-slate-200">
-                    <div
-                      className="flex w-full h-full transition-transform duration-700 ease-out"
-                      style={{
-                        transform: `translateX(-${sliderIndex * 100}%)`,
-                      }}
-                    >
-                      {heroSlides.map((slide, idx) => (
-                        <div
-                          key={slide.image}
-                          className="relative flex-none w-full h-full overflow-hidden"
-                        >
-                          <Image
-                            src={slide.image}
-                            alt={slide.alt}
-                            fill
-                            priority={idx === 0}
-                            loading="eager"
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                            className="object-cover object-center"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Left Arrow Button */}
-                  <button
-                    type="button"
-                    onClick={prevSlide}
-                    aria-label="Previous featured image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#071A57] text-[#071A57] hover:text-white border border-slate-200 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <ChevronLeft size={20} />
-                  </button>
-
-                  {/* Right Arrow Button */}
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    aria-label="Next featured image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-[#071A57] text-[#071A57] hover:text-white border border-slate-200 shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <ChevronRight size={20} />
-                  </button>
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#43a047] to-[#1b5e20] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                  <HeartPulse size={19} />
                 </div>
+                <span className="font-display font-bold text-xs text-[#123B60]">
+                  Healthcare
+                </span>
+              </Link>
 
-                {/* 4 Clickable Thumbnail Cards Row (slider1, slider3, slider4, slider5) */}
-                <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
-                  {heroSlides.map((thumb, idx) => {
-                    const isSelected = sliderIndex === idx;
-                    return (
-                      <button
-                        key={thumb.image}
-                        type="button"
-                        onClick={() => setSliderIndex(idx)}
-                        aria-label={`View ${thumb.alt}`}
-                        className={`relative h-14 sm:h-18 lg:h-[68px] xl:h-20 rounded-xl overflow-hidden transition-all cursor-pointer bg-slate-100 ${isSelected
-                          ? "border-2 border-[#168BDE] ring-2 ring-[#168BDE]/25 shadow-md scale-[1.02]"
-                          : "border-2 border-white shadow-soft opacity-85 hover:opacity-100 hover:border-[#168BDE]/50"
-                          }`}
-                      >
-                        <Image
-                          src={thumb.image}
-                          alt={thumb.alt}
-                          fill
-                          loading="eager"
-                          sizes="(max-width: 1024px) 25vw, 13vw"
-                          className="object-cover object-center"
-                        />
-                      </button>
-                    );
-                  })}
+              <Link
+                href="/activities"
+                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#1d4ed8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+              >
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                  <BookOpen size={19} />
                 </div>
+                <span className="font-display font-bold text-xs text-[#123B60]">
+                  Education
+                </span>
+              </Link>
 
-                {/* Indicator Dots Below Thumbnails */}
-                <div className="flex items-center justify-center space-x-2 pt-1">
-                  {heroSlides.map((_, idx) => {
-                    const isActive = sliderIndex === idx;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setSliderIndex(idx)}
-                        aria-label={`Show featured photo ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${isActive
-                          ? "w-6 bg-[#071A57]"
-                          : "w-2 bg-slate-300 hover:bg-[#168BDE]"
-                          }`}
-                      />
-                    );
-                  })}
+              <Link
+                href="/activities"
+                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#ea580c] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+              >
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#f59e0b] via-[#ea580c] to-[#c2410c] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                  <TrendingUp size={19} />
                 </div>
-              </div>
+                <span className="font-display font-bold text-xs text-[#123B60]">
+                  Livelihood
+                </span>
+              </Link>
+
+              <Link
+                href="/join"
+                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#6b21a8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
+              >
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7e22ce] to-[#4c1d95] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                  <Handshake size={19} />
+                </div>
+                <span className="font-display font-bold text-xs text-[#123B60]">
+                  inPartnership
+                </span>
+              </Link>
             </div>
-          </div>
+
+            {/* 2 Corporate CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-0.5 w-full sm:w-auto">
+              <Link
+                href="/donate"
+                className="inline-flex items-center justify-center space-x-2 bg-[#071A57] hover:bg-[#0a2472] text-white font-bold px-6 py-3 rounded-full shadow-soft-lg transition-all hover:scale-[1.02] active:scale-95 text-xs sm:text-[13px] tracking-wide"
+              >
+                <Heart size={14} className="fill-white shrink-0" />
+                <span>Support Our Mission</span>
+              </Link>
+
+              <Link
+                href="/activities"
+                className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-blue-50 text-[#071A57] border-2 border-[#071A57] font-bold px-6 py-2.5 rounded-full shadow-soft transition-all hover:scale-[1.02] active:scale-95 text-xs sm:text-[13px] tracking-wide"
+              >
+                <span>Explore Our Work</span>
+                <ArrowRight size={14} className="shrink-0" />
+              </Link>
+            </div>
         </div>
 
         {/* Bottom Subtle Corporate Blue Wave */}
@@ -363,43 +272,9 @@ export default function HomePage() {
           1B. OPENING STATEMENT & FOUNDATION INTRODUCTION
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Opening Statement */}
-        <div className="bg-white rounded-3xl p-8 sm:p-10 md:p-12 border border-slate-200/80 shadow-soft text-center space-y-5">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-[#EA580C] font-bold bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full">
-            Opening Statement
-          </span>
-          <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#123B60] tracking-tight leading-snug max-w-4xl mx-auto">
-            Together, Building a Healthier, Educated and Empowered Society.
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-            Working towards a healthier, educated, and economically empowered society through sustainable development, meaningful partnerships, and community participation.
-          </p>
-          {/* 3 Inline CTAs */}
-          <div className="pt-2 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <Link
-              href="/activities"
-              className="inline-flex items-center justify-center space-x-2 bg-[#26966A] hover:bg-[#1d7a55] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
-            >
-              <span>Explore Our Work</span>
-              <ArrowRight size={14} />
-            </Link>
-            <Link
-              href="/join"
-              className="inline-flex items-center justify-center space-x-2 bg-blue-50 hover:bg-blue-100 text-[#123B60] font-bold px-6 py-3 rounded-full border border-blue-200 hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
-            >
-              <Handshake size={14} className="text-[#D5A64A]" />
-              <span>Partner With Us</span>
-            </Link>
-            <Link
-              href="/donate"
-              className="inline-flex items-center justify-center space-x-2 bg-[#123B60] hover:bg-[#0c2944] text-white font-bold px-6 py-3 rounded-full shadow-soft hover:scale-[1.02] transition-all text-xs uppercase tracking-wider whitespace-nowrap"
-            >
-              <Heart size={14} className="fill-[#D5A64A] text-[#D5A64A]" />
-              <span>Support Our Mission</span>
-            </Link>
-          </div>
-        </div>
-
+        {/* Compact Featured 4-Image 2×2 Matrix (fits comfortably on any screen) */}
+       
+       
         {/* Foundation Introduction */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#071A57] rounded-3xl p-6 sm:p-10 border border-[#0a2472] shadow-soft-lg">
           <div className="lg:col-span-7 space-y-4">
