@@ -62,7 +62,7 @@ export default function TranslationLoader() {
           {/* Center circular badge with logo */}
           <div className="relative w-16 h-16 rounded-full bg-white shadow-soft flex items-center justify-center p-2 border border-stone-200/90">
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Dev Prabha Foundation"
               className="w-10 h-10 object-contain animate-pulse"
             />

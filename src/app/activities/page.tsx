@@ -50,7 +50,7 @@ export default function ActivitiesPage() {
       description:
         "Sewing schools, digital literacy classes, and sanitary awareness clusters to build female micro-entrepreneurs in villages.",
       category: "livelihood",
-      image: "/images/womenempowerment.jfif",
+      image: "/images/womenempowerment.webp",
       fullContent:
         "Dev Prabha Foundation runs neighborhood tailoring centers and micro-enterprise workshops. By imparting hands-on sewing, design skills, and financial literacy, we help rural women establish home boutiques and artisan cooperatives.",
       impact:
@@ -75,7 +75,7 @@ export default function ActivitiesPage() {
       description:
         "Regular voluntary donor camps linking youth volunteers with district hospital blood banks to tackle emergency shortages.",
       category: "healthcare",
-      image: "/images/bloodonations.jpeg",
+      image: "/images/bloodonations.webp",
       fullContent:
         "Partnering with licensed district government blood banks, DPF mobilizes healthy volunteers to donate blood safely. Every donor is recognized with certificates and health profiling to foster a culture of voluntary life-saving.",
       impact:

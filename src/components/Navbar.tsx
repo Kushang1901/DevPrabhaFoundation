@@ -124,7 +124,7 @@ export default function Navbar() {
               aria-label="DevPrabha Foundation Home"
             >
               <img
-                src="/images/logo_title.png"
+                src="/images/logo_title.webp"
                 alt="DevPrabha Foundation - Empowering to Transform - HELP: Healthcare, Education, Livelihood, inPartnership"
                 fetchPriority="high"
                 decoding="sync"
@@ -203,7 +203,8 @@ export default function Navbar() {
         <div className="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between bg-white">
           <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center notranslate" translate="no" aria-label="DevPrabha Foundation Home">
             <img
-              src="/images/logo_title.png"
+              src="/images/logo_title.webp"
+              loading="lazy"
               alt="DevPrabha Foundation"
               className="h-14 sm:h-16 -my-2 w-auto max-w-[210px] sm:max-w-[240px] object-contain shrink-0 notranslate"
               translate="no"

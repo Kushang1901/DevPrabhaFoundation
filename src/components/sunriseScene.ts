@@ -1,4 +1,4 @@
-export const HERO_BG_SRC = "/images/hero-peace-bg.jpg";
+export const HERO_BG_SRC = "/images/hero-peace-bg.webp";
 export const IMAGE_WIDTH = 1344;
 export const IMAGE_HEIGHT = 756;
 export const IMAGE_ASPECT = IMAGE_WIDTH / IMAGE_HEIGHT;
@@ -172,7 +172,8 @@ const FRAGMENT_SHADER = `
     float microRipple = sin(uv.x * 54.0 + uv.y * 88.0 - t * 3.4) * 0.42
                       + sin(uv.x * 92.0 - uv.y * 44.0 - t * 2.8) * 0.26
                       + sin(uv.x * 32.0 + t * 1.8) * 0.22;
-    float depthCurve = pow(fieldDepth, 1.18);
+    // Avoid pow(0.0, y) NaN on iOS Apple Metal GPUs
+    float depthCurve = pow(max(fieldDepth, 0.0001), 1.18) * step(0.0001, fieldDepth);
     dUv.x -= (gustField * 0.0135 + gustRoll * 0.0052 + microRipple * 0.0028) * depthCurve * fieldMask;
     dUv.y += (abs(gustField) * 0.0030 + sin(uv.x * 28.0 - t * 2.6 + uv.y * 16.0) * 0.0012) * depthCurve * fieldMask;
 
@@ -224,7 +225,9 @@ const FRAGMENT_SHADER = `
     // ------------------------------------------------------------
     // 2. SUNLIT PADDY WIND-SHEEN & SPECULAR MORNING GLINT
     // ------------------------------------------------------------
-    float sunAzimuthGlow = exp(-pow((uv.x - SUN_POS.x) * 2.85, 2.0));
+    // Avoid pow(negative, 2.0) NaN on iOS WebKit / Apple Metal
+    float sunDx = (uv.x - SUN_POS.x) * 2.85;
+    float sunAzimuthGlow = exp(-(sunDx * sunDx));
     // Rolling bright emerald-gold wind ripple across the rice paddy
     float travellingSheen = smoothstep(-0.20, 0.90, gustField * 0.8 + gustRoll * 0.35);
     col += vec3(0.155, 0.165, 0.036) * travellingSheen * fieldMask * (0.30 + 0.70 * fieldDepth) * greenChroma * (0.62 + 0.78 * sunAzimuthGlow);
@@ -233,7 +236,8 @@ const FRAGMENT_SHADER = `
     col *= 1.0 - trough * 0.135;
 
     // Shimmering vertical sun reflection dancing across the central wet paddy
-    float reflectColumn = exp(-pow((uv.x - SUN_POS.x) * (10.5 - fieldDepth * 4.5), 2.0));
+    float refDx = (uv.x - SUN_POS.x) * (10.5 - fieldDepth * 4.5);
+    float reflectColumn = exp(-(refDx * refDx));
     float reflectSparkle = 0.55 + 0.45 * sin(uv.y * 190.0 - t * 2.6 + sin(uv.x * 75.0 + t * 1.4));
     float glintBand = reflectColumn * fieldMask * (1.0 - fieldDepth * 0.55) * reflectSparkle;
     col += vec3(0.24, 0.19, 0.06) * glintBand * 0.42;
@@ -257,7 +261,8 @@ const FRAGMENT_SHADER = `
     // ------------------------------------------------------------
     // 4. DRIFTING VILLAGE MORNING MIST (Along distant tree line & horizon)
     // ------------------------------------------------------------
-    float mistBandY = exp(-pow((uv.y - 0.868) / 0.036, 2.0));
+    float mistDy = (uv.y - 0.868) / 0.036;
+    float mistBandY = exp(-(mistDy * mistDy));
     float mistN1 = fbm2(vec2(uv.x * 5.2 - t * 0.022, uv.y * 16.0));
     float mistN2 = fbm2(vec2(uv.x * 8.8 - t * 0.013 + 7.4, uv.y * 22.0 + 3.1));
     float mistDensity = smoothstep(0.32, 0.78, mistN1 * 0.6 + mistN2 * 0.4) * mistBandY;
@@ -284,10 +289,13 @@ const FRAGMENT_SHADER = `
     float rayMedium = fbm2(rotDir * 8.2 + vec2(-t * 0.070 + 5.1, t * 0.042));
     float rayFine   = fbm2(rotDir * 15.5 + vec2(t * 0.095 - 3.4, t * 0.055));
 
-    // Combine into distinct luminous crepuscular light shafts
-    float shaftsBroad  = pow(smoothstep(0.32, 0.80, rayBroad), 1.45);
-    float shaftsMedium = pow(smoothstep(0.36, 0.82, rayMedium), 2.0);
-    float shaftsFine   = pow(smoothstep(0.42, 0.86, rayFine), 2.45);
+    // Combine into distinct luminous crepuscular light shafts (NaN-safe for iOS Metal GPUs)
+    float sbBase = smoothstep(0.32, 0.80, rayBroad);
+    float smBase = smoothstep(0.36, 0.82, rayMedium);
+    float sfBase = smoothstep(0.42, 0.86, rayFine);
+    float shaftsBroad  = pow(max(sbBase, 0.0001), 1.45) * step(0.0001, sbBase);
+    float shaftsMedium = smBase * smBase;
+    float shaftsFine   = pow(max(sfBase, 0.0001), 2.45) * step(0.0001, sfBase);
 
     // Radial falloff so beams stay soft, subtle, and dissolve gently close to the horizon
     float radialLong = exp(-dist * 2.15);

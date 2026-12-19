@@ -107,7 +107,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden shadow-soft-xl border-4 border-white bg-stone-900">
               <img
-                src="/images/Aboutus.jpeg"
+                src="/images/Aboutus.webp"
                 alt="Dev Prabha Foundation Team and Beneficiaries"
                 className="w-full h-full object-cover"
               />

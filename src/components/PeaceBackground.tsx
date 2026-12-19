@@ -442,6 +442,8 @@ export default function PeaceBackground() {
     if (prefersReducedMotion) return;
 
     let disposed = false;
+    let bootRaf = 0;
+    let bootTimer: ReturnType<typeof setTimeout> | null = null;
     let rafId = 0;
     let isRunning = false;
     let isVisible = true;
@@ -455,6 +457,8 @@ export default function PeaceBackground() {
     let height = container.clientHeight || 720;
     let cover: CoverTransform = computeCoverTransform(width, height);
     let isMobile = width < 768;
+    // Mobile browsers (especially iOS WebKit) open much faster & reliably without WebGL or large pixel scans
+    const allowHeavyBackdropEffects = !isMobile;
 
     let targetMouseX = 0;
     let targetMouseY = 0;
@@ -800,17 +804,16 @@ export default function PeaceBackground() {
       setLiveReady(false);
     };
 
-    // Load exact same image for WebGL shader texture (and clean Canvas 2D branch/rays fallback)
+    // Deferred image src assignment so mobile skips extra decode/WebGL fetch
     const bgImg = new window.Image();
-    bgImg.src = HERO_BG_SRC;
     let fallbackAssets: BranchFallbackAssets | null = null;
 
     const initWebGL = () => {
-      if (disposed || glController) return;
+      if (disposed || glController || !allowHeavyBackdropEffects) return;
       const controller = createSunriseWebGL(glCanvas, bgImg);
       if (controller) {
         glController = controller;
-        cover = controller.resize(width, height, window.devicePixelRatio || 1);
+        cover = controller.resize(width, height, Math.min(window.devicePixelRatio || 1, 1.25));
         controller.render(elapsed, smoothMouseX, smoothMouseY);
         setLiveReady(true);
       } else if (!fallbackAssets) {
@@ -896,11 +899,19 @@ export default function PeaceBackground() {
       fxCtx.globalAlpha = 1;
     };
 
-    if (bgImg.complete && bgImg.naturalWidth > 0) {
-      initWebGL();
-    } else {
-      bgImg.addEventListener("load", initWebGL, { once: true });
-    }
+    // Load texture only on desktop/tablet; defer canvas boot slightly so LCP paints instantaneously on mobile
+    const bootstrapEffects = () => {
+      if (disposed) return;
+      if (allowHeavyBackdropEffects) {
+        bgImg.src = HERO_BG_SRC;
+        if (bgImg.complete && bgImg.naturalWidth > 0) {
+          initWebGL();
+        } else {
+          bgImg.addEventListener("load", initWebGL, { once: true });
+        }
+      }
+      startLoop();
+    };
 
     resizeAll();
 
@@ -933,10 +944,16 @@ export default function PeaceBackground() {
     glCanvas.addEventListener("webglcontextlost", handleContextLost);
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    startLoop();
+    // Let browser commit first paint of hero text, cards & background before starting animation work
+    bootRaf = window.requestAnimationFrame(() => {
+      if (disposed) return;
+      bootTimer = setTimeout(bootstrapEffects, 40);
+    });
 
     return () => {
       disposed = true;
+      if (bootRaf) window.cancelAnimationFrame(bootRaf);
+      if (bootTimer) clearTimeout(bootTimer);
       stopLoop();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
@@ -965,6 +982,7 @@ export default function PeaceBackground() {
           alt=""
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-[center_85%]"
         />

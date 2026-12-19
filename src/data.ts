@@ -106,7 +106,7 @@ export const QUOTES: Quote[] = [
   // },
 ];
 
-const womenempowerment = "/images/womenempowerment.jfif";
+const womenempowerment = "/images/womenempowerment.webp";
 export const WORKING_AREAS = [
   {
     id: "healthcare",
@@ -160,7 +160,7 @@ export const WORKING_AREAS = [
   },
 ];
 
-const bloodonations = "/images/bloodonations.jpeg";
+const bloodonations = "/images/bloodonations.webp";
 
 export const ACTIVITIES: Activity[] = [
   {
@@ -293,10 +293,10 @@ export const ACTIVITIES: Activity[] = [
   },
 ];
 
-const hospital = "/images/hospital.png";
-const medicalcamp = "/images/medicalcamp.jpg";
-const canopy = "/images/canopy.png";
-const kalyani = "/images/kalyani.png";
+const hospital = "/images/hospital.webp";
+const medicalcamp = "/images/medicalcamp.webp";
+const canopy = "/images/canopy.webp";
+const kalyani = "/images/kalyani.webp";
 export const PROJECTS: Project[] = [
   {
     id: "proj-1",
@@ -349,9 +349,9 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-const thakur = "/images/thakur.jpg";
-const shob = "/images/shob.jpg";
-const birendra = "/images/birendra.png";
+const thakur = "/images/thakur.webp";
+const shob = "/images/shob.webp";
+const birendra = "/images/birendra.webp";
 
 export const FOUNDERS: TeamMember[] = [
   {
@@ -552,17 +552,17 @@ export const FOUNDERS: TeamMember[] = [
 export const TEAM: TeamMember[] = [...FOUNDERS];
 
 
-const gal1 = "/images/gal1.jpg";
-const gal2 = "/images/gal2.jpg";
-const gal3 = "/images/gal3.png";
-const gal4 = "/images/gal4.jpg";
-const gal5 = "/images/gal5.jpg";
-const gal6 = "/images/gal6.jpg";
-const gal7 = "/images/gal7.png";
-const gal8 = "/images/gal8.jpg";
-const gal9 = "/images/gal1.jpg";
-const gal10 = "/images/gal10.jpg";
-const gal11 = "/images/gal11.jpg";
+const gal1 = "/images/gal1.webp";
+const gal2 = "/images/gal2.webp";
+const gal3 = "/images/gal3.webp";
+const gal4 = "/images/gal4.webp";
+const gal5 = "/images/gal5.webp";
+const gal6 = "/images/gal6.webp";
+const gal7 = "/images/gal7.webp";
+const gal8 = "/images/gal8.webp";
+const gal9 = "/images/gal1.webp";
+const gal10 = "/images/gal10.webp";
+const gal11 = "/images/gal11.webp";
 
 export const GALLERY_IMAGES = [
   {
@@ -738,7 +738,7 @@ export const BENEFICIARY_STORIES: BeneficiaryStory[] = [
       "Learning tailoring and joining the Self-Help Group helped me support my children's school fees without taking high-interest loans.",
     story:
       "After completing a 4-month vocational sewing and micro-enterprise workshop at Dev Prabha Foundation, Sunita started a home tailoring unit and now mentors five neighboring women.",
-    image: "/images/womenempowerment.jfif",
+    image: "/images/womenempowerment.webp",
     outcome: "Consistent monthly household income & 5 women mentored",
   },
   {
@@ -750,7 +750,7 @@ export const BENEFICIARY_STORIES: BeneficiaryStory[] = [
       "The free diagnostic camp caught my father's blood pressure and vision issues early, and we received free medicines and glasses on the spot.",
     story:
       "Through DPF's Sanjeevani Medical Camp, over 180 elderly residents in Bangra received blood sugar screening, eye checkups, and follow-up referrals at zero cost.",
-    image: "/images/medicalcamp.jpg",
+    image: "/images/medicalcamp.webp",
     outcome: "Early diagnosis & free corrective treatment",
   },
   {
@@ -762,7 +762,7 @@ export const BENEFICIARY_STORIES: BeneficiaryStory[] = [
       "Having an evening study center and textbooks nearby kept me in school through Class 10.",
     story:
       "First-generation learner Anjali attended Anil Educational Center's evening study circle, received syllabus books and career counseling, and topped her block's secondary school batch.",
-    image: "/images/gal2.jpg",
+    image: "/images/gal2.webp",
     outcome: "98% attendance & secondary school merit",
   },
 ];
@@ -808,7 +808,7 @@ export const GALLERY_VIDEOS: GalleryVideo[] = [
     title: "DevPrabha Memorial Hospital Foundation Ceremony",
     description:
       "Highlights from the community gathering and bhoomi pujan for the 200-bed multispecialty hospital in Sugauli, East Champaran.",
-    thumbnail: "/images/hospital.png",
+    thumbnail: "/images/hospital.webp",
     duration: "03:45",
     category: "Flagship Project",
   },
@@ -817,7 +817,7 @@ export const GALLERY_VIDEOS: GalleryVideo[] = [
     title: "Sanjeevani Free Medical Camp in Rural Bihar",
     description:
       "On-ground coverage of doctors conducting free health screenings, eye checkups, and medicine distribution.",
-    thumbnail: "/images/medicalcamp.jpg",
+    thumbnail: "/images/medicalcamp.webp",
     duration: "02:50",
     category: "Healthcare",
   },
@@ -826,7 +826,7 @@ export const GALLERY_VIDEOS: GalleryVideo[] = [
     title: "Women Vocational Skilling & SHG Showcase",
     description:
       "Stories from rural women trained at DPF tailoring and digital literacy centers.",
-    thumbnail: "/images/womenempowerment.jfif",
+    thumbnail: "/images/womenempowerment.webp",
     duration: "04:10",
     category: "Livelihood",
   },
@@ -840,7 +840,7 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     location: "Sugauli, East Champaran",
     description:
       "Full-day multispecialty medical camp with volunteer physicians, free medicines, and pediatric nutrition kits.",
-    image: "/images/medicalcamp.jpg",
+    image: "/images/medicalcamp.webp",
     category: "Healthcare Event",
   },
   {
@@ -850,7 +850,7 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     location: "Bangra & Sugauli Schools",
     description:
       "Students, panchayat leaders, and DPF volunteers planted native Neem, Peepal, and fruit saplings.",
-    image: "/images/gal4.jpg",
+    image: "/images/gal4.webp",
     category: "Environment Event",
   },
   {
@@ -860,7 +860,7 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     location: "East Champaran District",
     description:
       "Youth volunteers partnered with district blood banks to address emergency maternity and trauma shortages.",
-    image: "/images/bloodonations.jpeg",
+    image: "/images/bloodonations.webp",
     category: "Community Event",
   },
 ];
@@ -874,7 +874,7 @@ export const NEWS_UPDATES: NewsItem[] = [
     date: "December 2026",
     type: "news",
     tag: "Flagship Project",
-    image: "/images/hospital.png",
+    image: "/images/hospital.webp",
   },
   {
     id: "news-2",
@@ -884,7 +884,7 @@ export const NEWS_UPDATES: NewsItem[] = [
     date: "November 2026",
     type: "update",
     tag: "Field Update",
-    image: "/images/medicalcamp.jpg",
+    image: "/images/medicalcamp.webp",
   },
   {
     id: "news-3",
@@ -894,7 +894,7 @@ export const NEWS_UPDATES: NewsItem[] = [
     date: "October 2026",
     type: "update",
     tag: "Education",
-    image: "/images/gal2.jpg",
+    image: "/images/gal2.webp",
   },
   {
     id: "news-4",
@@ -904,7 +904,7 @@ export const NEWS_UPDATES: NewsItem[] = [
     date: "September 2026",
     type: "news",
     tag: "Partnership",
-    image: "/images/Aboutus.jpeg",
+    image: "/images/Aboutus.webp",
   },
 ];
 

@@ -64,19 +64,19 @@ export default function HomePage() {
 
   const heroSlides = [
     {
-      image: "/images/slider1.jpg",
+      image: "/images/slider1.webp",
       alt: "Dev Prabha Foundation Rural Education & Student Retention",
     },
     {
-      image: "/images/slider3.png?v=2",
+      image: "/images/slider3.webp",
       alt: "Women Skilling and Self-Help Group Livelihood Program",
     },
     {
-      image: "/images/slider4.png",
+      image: "/images/slider4.webp",
       alt: "Dev Prabha Foundation Community Outreach & Social Welfare",
     },
     {
-      image: "/images/slider5.png",
+      image: "/images/slider5.webp",
       alt: "DevPrabha Memorial 200-Bed Hospital & Rural Empowerment",
     },
   ];

@@ -105,7 +105,7 @@ export default function Preloader() {
           {/* Central White Badge with logo.png */}
           <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-soft-lg flex items-center justify-center p-2.5 border border-stone-200/90 transition-transform">
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Dev Prabha Foundation"
               className="w-14 h-14 sm:w-16 sm:h-16 object-contain animate-pulse"
             />

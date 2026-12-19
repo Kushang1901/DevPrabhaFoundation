@@ -25,8 +25,8 @@ export default function StructuredData() {
       height: 192,
     },
     image: [
-      `${BASE_URL}/images/Aboutus.jpeg`,
-      `${BASE_URL}/images/logo_title.png`,
+      `${BASE_URL}/images/Aboutus.webp`,
+      `${BASE_URL}/images/logo_title.webp`,
     ],
     description:
       "Dev Prabha Foundation (dpf.org.in) is a registered Public Charitable Trust (Reg: 2034/2017, 12A & 80G Certified, NITI Aayog Darpan: BR/2018/0207803) headquartered in Sugauli, East Champaran, Bihar, advancing Healthcare, Education, Livelihood, and inPartnership (HELP), including the 200-bed DevPrabha Memorial Hospital.",

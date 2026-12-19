@@ -33,10 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
       images: [
-        `${BASE_URL}/images/logo_title.png`,
-        `${BASE_URL}/images/Aboutus.jpeg`,
-        `${BASE_URL}/images/slider1.jpg`,
-        `${BASE_URL}/images/medicalcamp.jpg`,
+        `${BASE_URL}/images/logo_title.webp`,
+        `${BASE_URL}/images/Aboutus.webp`,
+        `${BASE_URL}/images/slider1.webp`,
+        `${BASE_URL}/images/medicalcamp.webp`,
       ],
     },
     {
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.95,
-      images: [`${BASE_URL}/images/logo_title.png`],
+      images: [`${BASE_URL}/images/logo_title.webp`],
     },
     {
       url: `${BASE_URL}/projects`,
@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
-      images: [`${BASE_URL}/images/Aboutus.jpeg`],
+      images: [`${BASE_URL}/images/Aboutus.webp`],
     },
     {
       url: `${BASE_URL}/activities`,

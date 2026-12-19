@@ -1129,7 +1129,7 @@ export default function DonationModal({
               <div>
                 <div className="mb-2">
                   <img
-                    src="/images/logo_title.png"
+                    src="/images/logo_title.webp"
                     alt="Dev Prabha Foundation"
                     className="h-12 sm:h-14 w-auto object-contain"
                   />

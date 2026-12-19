@@ -1,13 +1,43 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import { Plus_Jakarta_Sans, Inter, Lora, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
-import Preloader from "@/components/Preloader";
 import TranslationLoader from "@/components/TranslationLoader";
 import BackToTop from "@/components/BackToTop";
 import StructuredData from "@/components/StructuredData";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-plus-jakarta",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-lora",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-playfair",
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dpf.org.in";
 
@@ -125,7 +155,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${inter.variable} ${lora.variable} ${playfairDisplay.variable}`}
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -165,7 +199,6 @@ export default function RootLayout({
           }}
         />
         <Suspense fallback={null}>
-          <Preloader />
           <TranslationLoader />
         </Suspense>
         <StructuredData />
