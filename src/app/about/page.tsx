@@ -141,38 +141,69 @@ export default function AboutPage() {
 
           {/* Vision & Mission */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-[#123B60] text-white rounded-3xl p-7 shadow-soft space-y-3 border border-[#0c2944]">
-              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-[#D5A64A]">
-                <Eye size={22} />
+            {/* Vision — Navy → Smooth White Curtain on Hover */}
+            <div className="group relative overflow-hidden bg-[#123B60] text-white rounded-3xl p-7 shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-[#0c2944] hover:border-[#123B60]/40">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+              <div className="relative z-10 space-y-3">
+                <div className="w-11 h-11 rounded-2xl bg-white/10 group-hover:bg-[#123B60] flex items-center justify-center text-[#D5A64A] group-hover:text-white group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <Eye size={22} />
+                </div>
+                <h3 className="font-display font-bold text-xl text-white group-hover:text-[#123B60] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  {VISION_MISSION.vision.title}
+                </h3>
+                <p className="text-blue-100 group-hover:text-slate-600 text-sm leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  &ldquo;{VISION_MISSION.vision.description}&rdquo;
+                </p>
               </div>
-              <h3 className="font-display font-bold text-xl">{VISION_MISSION.vision.title}</h3>
-              <p className="text-blue-100 text-sm leading-relaxed">
-                &ldquo;{VISION_MISSION.vision.description}&rdquo;
-              </p>
             </div>
-            <div className="bg-[#26966A] text-white rounded-3xl p-7 shadow-soft space-y-3 border border-[#1d7a55]">
-              <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-white">
-                <Compass size={22} />
+
+            {/* Mission — Green → Smooth White Curtain on Hover */}
+            <div className="group relative overflow-hidden bg-[#26966A] text-white rounded-3xl p-7 shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-[#1d7a55] hover:border-[#26966A]/50">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+              <div className="relative z-10 space-y-3">
+                <div className="w-11 h-11 rounded-2xl bg-white/15 group-hover:bg-[#26966A] flex items-center justify-center text-white group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <Compass size={22} />
+                </div>
+                <h3 className="font-display font-bold text-xl text-white group-hover:text-[#26966A] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  {VISION_MISSION.mission.title}
+                </h3>
+                <p className="text-emerald-50 group-hover:text-slate-600 text-sm leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  &ldquo;{VISION_MISSION.mission.description}&rdquo;
+                </p>
               </div>
-              <h3 className="font-display font-bold text-xl">{VISION_MISSION.mission.title}</h3>
-              <p className="text-emerald-50 text-sm leading-relaxed">
-                &ldquo;{VISION_MISSION.mission.description}&rdquo;
-              </p>
             </div>
           </div>
 
-          {/* All 7 Strategic Objectives */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D5A64A]/50 shadow-soft space-y-4">
-            <h3 className="font-display font-bold text-xl text-[#123B60]">
-              Our Key Objectives
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
-              {VISION_MISSION.objectivesList.map((obj, idx) => (
-                <div key={idx} className="flex items-start space-x-2.5 bg-[#f8fafc] p-3.5 rounded-2xl border border-slate-200">
-                  <CheckCircle2 size={16} className="text-[#26966A] shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{obj}</span>
-                </div>
-              ))}
+          {/* All 7 Strategic Objectives — White → Smooth Rich Gold Curtain on Hover */}
+          <div className="group relative overflow-hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D5A64A]/50 hover:border-[#9a6f1e] shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#9a6f1e] via-[#b88628] to-[#cfa03d] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+            <div className="relative z-10 space-y-4">
+              <h3 className="font-display font-bold text-xl text-[#123B60] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                Our Key Objectives
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                {VISION_MISSION.objectivesList.map((obj, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start space-x-2.5 bg-[#f8fafc] group-hover:bg-white/15 p-3.5 rounded-2xl border border-slate-200 group-hover:border-white/30 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  >
+                    <CheckCircle2
+                      size={16}
+                      className="text-[#26966A] group-hover:text-white shrink-0 mt-0.5 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                    <span className="leading-relaxed">{obj}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -183,46 +214,67 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft hover:shadow-soft-lg transition-all space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-[#EA580C]">
-                <HeartPulse size={24} />
+            {/* Health Objectives — White → Smooth Orange Curtain on Hover */}
+            <div className="group relative overflow-hidden bg-white rounded-3xl p-7 border border-slate-200 hover:border-[#ea580c] shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#c2410c] via-[#ea580c] to-[#f59e0b] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+              <div className="relative z-10 space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-orange-50 group-hover:bg-white flex items-center justify-center text-[#EA580C] group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <HeartPulse size={24} />
+                </div>
+                <h3 className="font-display font-bold text-lg text-[#071A57] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Health Objectives
+                </h3>
+                <p className="text-slate-600 group-hover:text-white/95 text-xs leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Strengthening local health systems, organizing diagnostic mega
+                  camps, providing pediatric vitamins, and building the upcoming
+                  200-bed multispecialty hospital in Sugauli.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg text-[#071A57]">
-                Health Objectives
-              </h3>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                Strengthening local health systems, organizing diagnostic mega
-                camps, providing pediatric vitamins, and building the upcoming
-                200-bed multispecialty hospital in Sugauli.
-              </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft hover:shadow-soft-lg transition-all space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-[#071A57]">
-                <BookOpen size={24} />
+            {/* Educational Objectives — White → Smooth Navy Curtain on Hover */}
+            <div className="group relative overflow-hidden bg-white rounded-3xl p-7 border border-slate-200 hover:border-[#071A57] shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05123d] via-[#071A57] to-[#123B60] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+              <div className="relative z-10 space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-white flex items-center justify-center text-[#071A57] group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <BookOpen size={24} />
+                </div>
+                <h3 className="font-display font-bold text-lg text-[#071A57] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Educational Objectives
+                </h3>
+                <p className="text-slate-600 group-hover:text-white/95 text-xs leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Empowering children through digitized reading materials,
+                  girl-child school retention bicycles, evening study circles,
+                  and technical career guidance for rural youth.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg text-[#071A57]">
-                Educational Objectives
-              </h3>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                Empowering children through digitized reading materials,
-                girl-child school retention bicycles, evening study circles,
-                and technical career guidance for rural youth.
-              </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft hover:shadow-soft-lg transition-all space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-[#15803D]">
-                <Sprout size={24} />
+            {/* Livelihood Objectives — White → Smooth Emerald Curtain on Hover */}
+            <div className="group relative overflow-hidden bg-white rounded-3xl p-7 border border-slate-200 hover:border-[#15803D] shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14532d] via-[#15803D] to-[#26966A] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+              <div className="relative z-10 space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 group-hover:bg-white flex items-center justify-center text-[#15803D] group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <Sprout size={24} />
+                </div>
+                <h3 className="font-display font-bold text-lg text-[#071A57] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Livelihood Objectives
+                </h3>
+                <p className="text-slate-600 group-hover:text-white/95 text-xs leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  Creating sustainable livelihood opportunities through women
+                  tailoring centers, organic composting agro-cooperatives, and
+                  micro-lending self-help groups.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg text-[#071A57]">
-                Livelihood Objectives
-              </h3>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                Creating sustainable livelihood opportunities through women
-                tailoring centers, organic composting agro-cooperatives, and
-                micro-lending self-help groups.
-              </p>
             </div>
           </div>
         </section>

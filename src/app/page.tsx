@@ -437,62 +437,74 @@ export default function HomePage() {
 
         {/* Vision Statement (Blue #123B60), Mission Statement (Green #26966A), and All 7 Objectives */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Vision Statement — Blue Background (#123B60) */}
-          <div className="lg:col-span-4 bg-[#123B60] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300 border border-[#0c2944]">
-            <div>
-              <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-[#D5A64A]">
-                {getIconWidget("Eye", "text-[#D5A64A]", 24)}
+          {/* Vision Statement — Blue Background (#123B60) → Smooth White Curtain on Hover */}
+          <div className="group relative overflow-hidden lg:col-span-4 bg-[#123B60] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-[#0c2944] hover:border-[#123B60]/40">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+            <div className="relative z-10">
+              <div className="relative w-12 h-12 bg-white/10 group-hover:bg-[#123B60] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                {getIconWidget("Eye", "text-[#D5A64A] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", 24)}
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#D5A64A] font-bold block mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#D5A64A] group-hover:text-[#b88b32] font-bold block mb-1 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 Vision Statement
               </span>
-              <h3 className="font-display font-bold text-xl tracking-tight mb-3">
+              <h3 className="font-display font-bold text-xl tracking-tight mb-3 text-white group-hover:text-[#123B60] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 {VISION_MISSION.vision.title}
               </h3>
-              <p className="text-blue-100 text-sm leading-relaxed">
+              <p className="text-blue-100 group-hover:text-slate-600 text-sm leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 &ldquo;{VISION_MISSION.vision.description}&rdquo;
               </p>
             </div>
           </div>
 
-          {/* Mission Statement — Foundation Green (#26966A) */}
-          <div className="lg:col-span-4 bg-[#26966A] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300 border border-[#1d7a55]">
-            <div>
-              <div className="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center mb-6 text-white">
-                {getIconWidget("Compass", "text-white", 24)}
+          {/* Mission Statement — Foundation Green (#26966A) → Smooth White Curtain on Hover */}
+          <div className="group relative overflow-hidden lg:col-span-4 bg-[#26966A] text-white rounded-3xl p-8 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-[#1d7a55] hover:border-[#26966A]/50">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+            <div className="relative z-10">
+              <div className="relative w-12 h-12 bg-white/15 group-hover:bg-[#26966A] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                {getIconWidget("Compass", "text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", 24)}
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-100 font-bold block mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-100 group-hover:text-[#1d7a55] font-bold block mb-1 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 Mission Statement
               </span>
-              <h3 className="font-display font-bold text-xl tracking-tight mb-3">
+              <h3 className="font-display font-bold text-xl tracking-tight mb-3 text-white group-hover:text-[#26966A] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 {VISION_MISSION.mission.title}
               </h3>
-              <p className="text-emerald-50 text-sm leading-relaxed">
+              <p className="text-emerald-50 group-hover:text-slate-600 text-sm leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 &ldquo;{VISION_MISSION.mission.description}&rdquo;
               </p>
             </div>
           </div>
 
-          {/* 7 Core Objectives — White with Gold (#D5A64A) & Navy (#123B60) Accent */}
-          <div className="lg:col-span-4 bg-white text-[#123B60] rounded-3xl p-7 shadow-soft-lg flex flex-col justify-between border-2 border-[#D5A64A]/60">
-            <div>
+          {/* 7 Core Objectives — White with Gold Accent → Smooth Rich Gold Curtain on Hover */}
+          <div className="group relative overflow-hidden lg:col-span-4 bg-white text-[#123B60] rounded-3xl p-7 shadow-soft-lg flex flex-col justify-between hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border-2 border-[#D5A64A]/60 hover:border-[#9a6f1e]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#9a6f1e] via-[#b88628] to-[#cfa03d] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+            <div className="relative z-10">
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-[#D5A64A]/15 rounded-xl flex items-center justify-center text-[#b88b32]">
-                  {getIconWidget("Target", "text-[#b88b32]", 22)}
+                <div className="w-10 h-10 bg-[#D5A64A]/15 group-hover:bg-white rounded-xl flex items-center justify-center group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  {getIconWidget("Target", "text-[#b88b32] group-hover:text-[#9a6f1e] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", 22)}
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#b88b32] font-bold block">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#b88b32] group-hover:text-amber-100 font-bold block transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     7 Strategic Pillars
                   </span>
-                  <h3 className="font-display font-bold text-lg tracking-tight text-[#123B60]">
+                  <h3 className="font-display font-bold text-lg tracking-tight text-[#123B60] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     {VISION_MISSION.objectives.title}
                   </h3>
                 </div>
               </div>
-              <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
+              <ul className="space-y-2 text-xs text-slate-600 group-hover:text-white/95 leading-relaxed transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 {VISION_MISSION.objectivesList.map((obj, idx) => (
                   <li key={idx} className="flex items-start space-x-2">
-                    <CheckCircle2 size={14} className="text-[#26966A] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={14} className="text-[#26966A] group-hover:text-white shrink-0 mt-0.5 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                     <span>{obj}</span>
                   </li>
                 ))}
