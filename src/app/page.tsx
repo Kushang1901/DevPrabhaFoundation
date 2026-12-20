@@ -179,53 +179,81 @@ export default function HomePage() {
 
             {/* 4 H.E.L.P. Focus Cards (Official Pillar Names & Brand Icon Colors) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 xl:gap-3 pt-0.5 w-full max-w-2xl mx-auto">
-              <Link
-                href="/activities"
-                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#2e7d32] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-              >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#43a047] to-[#1b5e20] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <HeartPulse size={19} />
-                </div>
-                <span className="font-display font-bold text-xs text-[#123B60]">
-                  Healthcare
-                </span>
-              </Link>
-
-              <Link
-                href="/activities"
-                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#1d4ed8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-              >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <BookOpen size={19} />
-                </div>
-                <span className="font-display font-bold text-xs text-[#123B60]">
-                  Education
-                </span>
-              </Link>
-
-              <Link
-                href="/activities"
-                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#ea580c] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-              >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#f59e0b] via-[#ea580c] to-[#c2410c] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <TrendingUp size={19} />
-                </div>
-                <span className="font-display font-bold text-xs text-[#123B60]">
-                  Livelihood
-                </span>
-              </Link>
-
-              <Link
-                href="/join"
-                className="bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 border-b-[3px] border-b-[#6b21a8] shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all flex flex-col items-center text-center space-y-2 group"
-              >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7e22ce] to-[#4c1d95] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <Handshake size={19} />
-                </div>
-                <span className="font-display font-bold text-xs text-[#123B60]">
-                  inPartnership
-                </span>
-              </Link>
+              {[
+                {
+                  href: "/activities",
+                  label: "Healthcare",
+                  Icon: HeartPulse,
+                  barClass: "bg-[#2e7d32]",
+                  fillClass: "bg-gradient-to-t from-[#1b5e20] via-[#2e7d32] to-[#43a047]",
+                  badgeClass: "bg-gradient-to-br from-[#43a047] to-[#1b5e20]",
+                  hoverIconClass: "group-hover:text-[#2e7d32]",
+                  hoverBorderClass: "hover:border-[#2e7d32]",
+                },
+                {
+                  href: "/activities",
+                  label: "Education",
+                  Icon: BookOpen,
+                  barClass: "bg-[#1d4ed8]",
+                  fillClass: "bg-gradient-to-t from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb]",
+                  badgeClass: "bg-gradient-to-br from-[#2563eb] to-[#1e3a8a]",
+                  hoverIconClass: "group-hover:text-[#1d4ed8]",
+                  hoverBorderClass: "hover:border-[#1d4ed8]",
+                },
+                {
+                  href: "/activities",
+                  label: "Livelihood",
+                  Icon: TrendingUp,
+                  barClass: "bg-[#ea580c]",
+                  fillClass: "bg-gradient-to-t from-[#c2410c] via-[#ea580c] to-[#f59e0b]",
+                  badgeClass: "bg-gradient-to-br from-[#f59e0b] via-[#ea580c] to-[#c2410c]",
+                  hoverIconClass: "group-hover:text-[#ea580c]",
+                  hoverBorderClass: "hover:border-[#ea580c]",
+                },
+                {
+                  href: "/join",
+                  label: "inPartnership",
+                  Icon: Handshake,
+                  barClass: "bg-[#6b21a8]",
+                  fillClass: "bg-gradient-to-t from-[#4c1d95] via-[#6b21a8] to-[#7e22ce]",
+                  badgeClass: "bg-gradient-to-br from-[#7e22ce] to-[#4c1d95]",
+                  hoverIconClass: "group-hover:text-[#6b21a8]",
+                  hoverBorderClass: "hover:border-[#6b21a8]",
+                },
+              ].map(({ href, label, Icon, barClass, fillClass, badgeClass, hoverIconClass, hoverBorderClass }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className={`relative overflow-hidden bg-white/95 rounded-2xl p-3.5 border border-slate-200/80 ${hoverBorderClass} shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col items-center text-center gap-2 group`}
+                >
+                  {/* Resting colored bottom bar */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[3px] ${barClass}`}
+                  />
+                  {/* Rising full-card color curtain on hover */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 ${fillClass} translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                  />
+                  {/* Icon circle: smoothly cross-fades from brand gradient -> white */}
+                  <div
+                    className={`relative z-10 w-10 h-10 rounded-full ${badgeClass} shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                    <Icon
+                      size={19}
+                      className={`relative z-10 text-white ${hoverIconClass} transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                    />
+                  </div>
+                  <span className="relative z-10 font-display font-bold text-xs text-[#123B60] group-hover:text-white transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    {label}
+                  </span>
+                </Link>
+              ))}
             </div>
 
             {/* 2 Corporate CTA Buttons */}
