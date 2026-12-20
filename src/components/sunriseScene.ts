@@ -517,11 +517,14 @@ export interface BranchFallbackAssets {
 }
 
 /**
- * Splits the top-right overhanging branch region of hero-peace-bg.jpg into:
+ * Splits the top-right overhanging branch region of hero-peace-bg.webp into:
  * - cleanSky: seamless sky-infilled plate with frozen leaves erased (zero ghosting!)
  * - branchSprite: alpha-matted real leaves & stems ready to sway smoothly in Canvas 2D
  */
-export function createBranchFallbackAssets(image: HTMLImageElement): BranchFallbackAssets | null {
+export function createBranchFallbackAssets(
+  image: HTMLImageElement,
+  maxWidth = 0
+): BranchFallbackAssets | null {
   const nw = image.naturalWidth;
   const nh = image.naturalHeight;
   if (!nw || !nh) return null;
@@ -533,8 +536,12 @@ export function createBranchFallbackAssets(image: HTMLImageElement): BranchFallb
 
   const sx = Math.floor(nw * u0);
   const sy = Math.floor(nh * v0);
-  const w = Math.max(1, Math.ceil(nw * (u1 - u0)));
-  const h = Math.max(1, Math.ceil(nh * (v1 - v0)));
+  const sw = Math.max(1, Math.ceil(nw * (u1 - u0)));
+  const sh = Math.max(1, Math.ceil(nh * (v1 - v0)));
+
+  const scale = maxWidth > 0 && sw > maxWidth ? maxWidth / sw : 1;
+  const w = Math.max(1, Math.round(sw * scale));
+  const h = Math.max(1, Math.round(sh * scale));
 
   const cleanSky = document.createElement("canvas");
   cleanSky.width = w;
@@ -548,7 +555,7 @@ export function createBranchFallbackAssets(image: HTMLImageElement): BranchFallb
 
   if (!skyCtx || !brCtx) return null;
 
-  skyCtx.drawImage(image, sx, sy, w, h, 0, 0, w, h);
+  skyCtx.drawImage(image, sx, sy, sw, sh, 0, 0, w, h);
   const srcData = skyCtx.getImageData(0, 0, w, h);
   const d = srcData.data;
 
@@ -570,43 +577,65 @@ export function createBranchFallbackAssets(image: HTMLImageElement): BranchFallb
     const lum = r * 0.299 + g * 0.587 + b * 0.114;
 
     // Bright sky pixels have high blue & low green-minus-blue excess
-    const greenScore = (greenExcess - 6) / 34;
+    const greenScore = (greenExcess - 4) / 28;
     const darkTwigScore = (165 - lum) / 72;
-    const raw = Math.max(greenScore, b < 155 ? darkTwigScore : 0);
+    const raw = Math.max(greenScore, b < 158 ? darkTwigScore : 0);
     const a = Math.max(0, Math.min(1, raw));
     foliageAlpha[i] = a;
-    if (a > 0.08 || (b < 185 && g > b + 4)) {
+    if (a > 0.05 || (b < 188 && g > b + 3)) {
       isFoliage[i] = 1;
     }
   }
 
-  // Dilate foliage mask slightly (2px) for sky infill so zero halo fringes remain in cleanSky
+  // Fast sparse 1px dilation (writes only around foliage pixels, ultra-fast on mobile!)
   const eraseMask = new Uint8Array(w * h);
+  const dilateR = maxWidth > 0 ? 1 : 2;
   for (let y = 0; y < h; y++) {
+    const rowOff = y * w;
     for (let x = 0; x < w; x++) {
-      let hit = 0;
-      for (let dy = -2; dy <= 2 && !hit; dy++) {
-        const ny = y + dy;
-        if (ny < 0 || ny >= h) continue;
-        for (let dx = -2; dx <= 2; dx++) {
-          const nx = x + dx;
-          if (nx >= 0 && nx < w && isFoliage[ny * w + nx]) {
-            hit = 1;
-            break;
-          }
+      if (!isFoliage[rowOff + x]) continue;
+      const yMin = Math.max(0, y - dilateR);
+      const yMax = Math.min(h - 1, y + dilateR);
+      const xMin = Math.max(0, x - dilateR);
+      const xMax = Math.min(w - 1, x + dilateR);
+      for (let ny = yMin; ny <= yMax; ny++) {
+        const nr = ny * w;
+        for (let nx = xMin; nx <= xMax; nx++) {
+          eraseMask[nr + nx] = 1;
         }
       }
-      eraseMask[y * w + x] = hit;
     }
   }
 
-  // Compute reference clean sky pixel per column (bottom-most clean sky sample)
-  const colSkyR = new Float32Array(w);
-  const colSkyG = new Float32Array(w);
-  const colSkyB = new Float32Array(w);
+  // Sample altitude-matched sky on the left edge + local clean sky below each column
   const rowSkyR = new Float32Array(h);
   const rowSkyG = new Float32Array(h);
   const rowSkyB = new Float32Array(h);
+  const colSkyR = new Float32Array(w);
+  const colSkyG = new Float32Array(w);
+  const colSkyB = new Float32Array(w);
+
+  for (let y = 0; y < h; y++) {
+    let found = false;
+    const rowOff = y * w;
+    for (let x = 0; x < w; x++) {
+      const idx = rowOff + x;
+      if (!eraseMask[idx]) {
+        const p = idx * 4;
+        rowSkyR[y] = d[p];
+        rowSkyG[y] = d[p + 1];
+        rowSkyB[y] = d[p + 2];
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      const t = y / Math.max(1, h - 1);
+      rowSkyR[y] = 178 + t * 46;
+      rowSkyG[y] = 207 + t * 24;
+      rowSkyB[y] = 235 + t * 6;
+    }
+  }
 
   for (let x = 0; x < w; x++) {
     let found = false;
@@ -622,48 +651,27 @@ export function createBranchFallbackAssets(image: HTMLImageElement): BranchFallb
       }
     }
     if (!found) {
-      colSkyR[x] = 205;
-      colSkyG[x] = 224;
-      colSkyB[x] = 240;
+      colSkyR[x] = rowSkyR[Math.min(h - 1, Math.floor(h * 0.8))];
+      colSkyG[x] = rowSkyG[Math.min(h - 1, Math.floor(h * 0.8))];
+      colSkyB[x] = rowSkyB[Math.min(h - 1, Math.floor(h * 0.8))];
     }
   }
 
-  for (let y = 0; y < h; y++) {
-    let found = false;
-    for (let x = 0; x < w; x++) {
-      const idx = y * w + x;
-      if (!eraseMask[idx]) {
-        const p = idx * 4;
-        rowSkyR[y] = d[p];
-        rowSkyG[y] = d[p + 1];
-        rowSkyB[y] = d[p + 2];
-        found = true;
-        break;
-      }
-    }
-    if (!found) {
-      const t = y / Math.max(1, h - 1);
-      rowSkyR[y] = 175 + t * 52;
-      rowSkyG[y] = 207 + t * 28;
-      rowSkyB[y] = 236 + t * 6;
-    }
-  }
-
-  // Fill cleanSky & alpha-matted branchSprite
+  // Smooth altitude-preserving sky infill (eliminates pale cutout halos behind swaying leaves!)
   for (let y = 0; y < h; y++) {
     const ty = y / Math.max(1, h - 1);
+    const rowOff = y * w;
     for (let x = 0; x < w; x++) {
-      const idx = y * w + x;
+      const idx = rowOff + x;
       const p = idx * 4;
-      const tx = x / Math.max(1, w - 1);
 
       if (eraseMask[idx]) {
-        // Blend vertical row sky + column bottom sky smoothly for natural morning gradient
-        const wRow = Math.max(0.2, 1 - tx * 0.72);
-        const wCol = 1 - wRow;
-        const rr = rowSkyR[y] * wRow + colSkyR[x] * wCol - (1 - ty) * 6;
-        const gg = rowSkyG[y] * wRow + colSkyG[x] * wCol - (1 - ty) * 2;
-        const bb = rowSkyB[y] * wRow + colSkyB[x] * wCol + (1 - ty) * 3;
+        // Weight heavily toward exact same-row blue sky, blending into bottom column near the lower edge
+        const wCol = ty * ty * 0.45;
+        const wRow = 1 - wCol;
+        const rr = rowSkyR[y] * wRow + colSkyR[x] * wCol;
+        const gg = rowSkyG[y] * wRow + colSkyG[x] * wCol;
+        const bb = rowSkyB[y] * wRow + colSkyB[x] * wCol;
         sd[p] = Math.max(0, Math.min(255, rr));
         sd[p + 1] = Math.max(0, Math.min(255, gg));
         sd[p + 2] = Math.max(0, Math.min(255, bb));
@@ -678,11 +686,10 @@ export function createBranchFallbackAssets(image: HTMLImageElement): BranchFallb
       // Feathered foliage cutout so leaves sway sharply with zero rectangular border
       const a = foliageAlpha[idx];
       if (a > 0.02) {
-        // Gently de-halo sky-contaminated rim pixels slightly toward lush natural leaf green
         bd[p] = d[p];
         bd[p + 1] = d[p + 1];
-        bd[p + 2] = Math.min(d[p + 2], d[p + 1] * 0.88);
-        bd[p + 3] = Math.round(Math.min(1, a * 1.18) * 255);
+        bd[p + 2] = Math.min(d[p + 2], d[p + 1] * 0.86);
+        bd[p + 3] = Math.round(Math.min(1, a * 1.2) * 255);
       }
     }
   }

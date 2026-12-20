@@ -457,8 +457,9 @@ export default function PeaceBackground() {
     let height = container.clientHeight || 720;
     let cover: CoverTransform = computeCoverTransform(width, height);
     let isMobile = width < 768;
-    // Mobile browsers (especially iOS WebKit) open much faster & reliably without WebGL or large pixel scans
-    const allowHeavyBackdropEffects = !isMobile;
+    // Mobile browsers (especially iOS WebKit) skip WebGL so there is zero black-screen risk,
+    // while still running the fast downsampled Canvas 2D swaying tree branch smoothly!
+    const allowWebGL = !isMobile;
 
     let targetMouseX = 0;
     let targetMouseY = 0;
@@ -808,16 +809,21 @@ export default function PeaceBackground() {
     const bgImg = new window.Image();
     let fallbackAssets: BranchFallbackAssets | null = null;
 
-    const initWebGL = () => {
-      if (disposed || glController || !allowHeavyBackdropEffects) return;
-      const controller = createSunriseWebGL(glCanvas, bgImg);
-      if (controller) {
-        glController = controller;
-        cover = controller.resize(width, height, Math.min(window.devicePixelRatio || 1, 1.25));
-        controller.render(elapsed, smoothMouseX, smoothMouseY);
-        setLiveReady(true);
-      } else if (!fallbackAssets) {
-        fallbackAssets = createBranchFallbackAssets(bgImg);
+    const initBackdrop = () => {
+      if (disposed || glController) return;
+      if (allowWebGL) {
+        const controller = createSunriseWebGL(glCanvas, bgImg);
+        if (controller) {
+          glController = controller;
+          cover = controller.resize(width, height, Math.min(window.devicePixelRatio || 1, 1.25));
+          controller.render(elapsed, smoothMouseX, smoothMouseY);
+          setLiveReady(true);
+          return;
+        }
+      }
+      if (!fallbackAssets) {
+        // Downsample branch sprite to 480px wide on mobile (<2ms CPU, zero WebGL needed!)
+        fallbackAssets = createBranchFallbackAssets(bgImg, isMobile ? 480 : 0);
       }
     };
 
@@ -833,7 +839,13 @@ export default function PeaceBackground() {
         const br = imageUvToScreen(u1, v1, width, height, cover);
         const bw = Math.max(1, br.x - tl.x);
         const bh = Math.max(1, br.y - tl.y);
-        const pivot = imageUvToScreen(1.03, -0.02, width, height, cover);
+        const rawPivot = imageUvToScreen(1.03, -0.02, width, height, cover);
+        // On narrow portrait phones keep the pivot near the top-right edge so leaves
+        // swing smoothly without detaching downward from the navbar edge
+        const pivot = {
+          x: Math.min(rawPivot.x, width + 36),
+          y: Math.max(-24, rawPivot.y),
+        };
 
         // Erase frozen photo leaves cleanly with zero ghosting
         fxCtx.drawImage(cleanSky, tl.x, tl.y, bw, bh);
@@ -844,11 +856,11 @@ export default function PeaceBackground() {
           Math.sin(t * 2.18 + 1.1) * 0.26 +
           Math.sin(t * 0.62 + 2.4) * 0.22 +
           breezeBias * 0.35;
-        const angle = baseWave * 0.042;
-        const shearX = Math.sin(t * 2.05 + 0.6) * 0.022;
+        const angle = baseWave * (isMobile ? 0.036 : 0.042);
+        const shearX = Math.sin(t * 2.05 + 0.6) * (isMobile ? 0.032 : 0.022);
         const shearY = Math.cos(t * 1.72 + 1.1) * 0.012;
-        const bobX = Math.sin(t * 1.85) * 3.5;
-        const bobY = Math.cos(t * 1.55 + 0.4) * 2.4;
+        const bobX = Math.sin(t * 1.85) * (isMobile ? 4.5 : 3.5);
+        const bobY = Math.cos(t * 1.55 + 0.4) * (isMobile ? 1.8 : 2.4);
 
         fxCtx.save();
         fxCtx.translate(pivot.x + bobX, pivot.y + bobY);
@@ -899,16 +911,14 @@ export default function PeaceBackground() {
       fxCtx.globalAlpha = 1;
     };
 
-    // Load texture only on desktop/tablet; defer canvas boot slightly so LCP paints instantaneously on mobile
+    // Reuse cached 63KB hero-peace-bg.webp after first paint so mobile opens instantly AND animates the tree!
     const bootstrapEffects = () => {
       if (disposed) return;
-      if (allowHeavyBackdropEffects) {
-        bgImg.src = HERO_BG_SRC;
-        if (bgImg.complete && bgImg.naturalWidth > 0) {
-          initWebGL();
-        } else {
-          bgImg.addEventListener("load", initWebGL, { once: true });
-        }
+      bgImg.src = HERO_BG_SRC;
+      if (bgImg.complete && bgImg.naturalWidth > 0) {
+        initBackdrop();
+      } else {
+        bgImg.addEventListener("load", initBackdrop, { once: true });
       }
       startLoop();
     };
@@ -961,7 +971,7 @@ export default function PeaceBackground() {
       heroSection.removeEventListener("pointerleave", handlePointerLeave);
       glCanvas.removeEventListener("webglcontextlost", handleContextLost);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      bgImg.removeEventListener("load", initWebGL);
+      bgImg.removeEventListener("load", initBackdrop);
       if (glController) {
         glController.dispose();
         glController = null;
